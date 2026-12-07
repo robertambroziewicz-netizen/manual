@@ -30,7 +30,7 @@
     <div class="hero-inner">
       <div>
         <p class="brand">MICROBike</p>
-        <h1>Android Auto sul display Yamaha NMAX</h1>
+        <h1>Navigazione sul display Yamaha NMAX</h1>
         <p class="intro">Ricevi Android Auto localmente sul telefono, proietta la navigazione sul quadro TFT della Yamaha NMAX 125 Tech Max e controlla mappe, musica e chiamate dal manubrio.</p>
         <div class="hero-actions">
           <a class="button" href="#quick-start">Avvio rapido (5 minuti)</a>
@@ -49,7 +49,9 @@
       <a href="#cluster-connect">3. Connessione al quadro</a>
 
       <p class="nav-group">Tutte le funzioni</p>
-      <a href="#stream-calibration">Flusso mappa e calibrazione</a>
+      <a href="#osm-navigation">Navigazione OpenStreetMap (OSM)</a>
+      <a href="#ride-routes">Percorsi e file GPX</a>
+      <a href="#stream-calibration">Modalità Android Auto e calibrazione del tocco</a>
       <a href="#cluster-display">Schermo TFT dello scooter</a>
       <a href="#handlebar-osd">Comandi manubrio e OSD</a>
       <a href="#moto-connect">Moto Connect e Avvio automatico</a>
@@ -72,10 +74,11 @@
         <p>Per iniziare ti servono:</p>
         <ul>
           <li><strong>Uno smartphone con Android 12 o successivo</strong> (API 31+).</li>
-          <li><strong>Android Auto installato e attivo</strong> (già integrato nella maggior parte dei telefoni recenti).</li>
+          <li><strong>Android Auto installato e attivo</strong> (già integrato nella maggior parte dei telefoni recenti; per la modalità AA).</li>
           <li><strong>L’app MICROBike installata</strong>.</li>
           <li><strong>Yamaha NMAX 125 Tech Max (2025/2026)</strong> con modulo <strong>YCCU / Garmin CCU</strong>. Puoi comunque provare l’anteprima di Android Auto sul telefono anche a casa, senza scooter né Bluetooth.</li>
         </ul>
+        <p>Android Auto è una delle due modalità di navigazione. Per l’altra, consulta <a href="#osm-navigation">Navigazione OpenStreetMap</a>.</p>
         <p class="callout"><strong>Sicurezza prima di tutto:</strong> esegui configurazione, abbinamento Bluetooth e calibrazione del punto di centratura sempre a veicolo fermo.</p>
         <p class="tip"><strong>Nota sulla lingua dell’app:</strong> al momento l’interfaccia di MICROBike è disponibile in inglese e polacco (altre lingue arriveranno in seguito). In questa guida trovi quindi i nomi dei pulsanti in italiano con il corrispondente testo inglese tra parentesi.</p>
 
@@ -247,28 +250,66 @@
 
       <p class="part-heading">Parte 2 · Guida completa alle funzioni</p>
 
-      <section id="stream-calibration">
-        <h2>Flusso di navigazione e calibrazione del tocco</h2>
-        <p>La scheda <strong>NAVIGATION STREAM</strong> (<code>LIVE PREVIEW · 1280 × 720</code>) mostra l’interfaccia Android Auto interattiva con tocco completo. Nell’intestazione due indicatori riassumono lo stato: il <strong>pallino</strong> indica Android Auto e l’<strong>icona Bluetooth</strong> il quadro Yamaha (ciano = connesso, ambra = connessione/tentativo, rosso = errore, grigio = disconnesso).</p>
+      <section id="osm-navigation">
+        <h2>Navigazione OpenStreetMap (OSM)</h2>
+        <p>Tocca <kbd>&gt;&gt; OSM</kbd> nell’intestazione o scegli OpenStreetMap nelle impostazioni della sorgente mappa. OSM usa Internet per caricare la mappa, cercare luoghi e calcolare percorsi. Puoi usarlo sul telefono e proiettarlo sul quadro dopo la connessione Moto Connect.</p>
+        <ol class="steps">
+          <li>Consenti la posizione precisa. Cerca una destinazione o scegli un luogo salvato, un punto sulla mappa o un distributore. Scegli un risultato e il profilo del percorso, quindi tocca <kbd>Avvia</kbd>.</li>
+          <li>Le indicazioni vengono mostrate sullo schermo. Per ascoltarle serve una voce di sistema installata per la lingua scelta. Usa il comando di arresto della navigazione per terminare il percorso.</li>
+        </ol>
 
+        <!-- SCREENSHOT: manual/images/19-osm-nawigacja.png -->
+        <figure class="shot">
+          <img src="images/19-osm-nawigacja.png"
+               alt="Modalità Navigazione OpenStreetMap (OSM) in MICROBike con mappa, ricerca destinazione e ricerche recenti"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Screenshot 19</span>
+            <code class="shot-file">images/19-osm-nawigacja.png</code>
+            <span class="shot-desc">Scheda “NAVIGATION OSM” con mappa OpenStreetMap, ricerca destinazione e ricerche recenti.</span>
+          </div>
+          <figcaption>Navigazione integrata <strong>OpenStreetMap (OSM)</strong> con ricerca della destinazione e ricerche recenti.</figcaption>
+        </figure>
+      </section>
+
+      <section id="ride-routes">
+        <h2>Percorsi e file GPX</h2>
+        <p>Espandi <strong>PERCORSI</strong> per registrare un viaggio in AA o OSM. Puoi anche attivare la registrazione automatica durante la marcia con quadro connesso e GPS attivo. La registrazione funziona anche a schermo bloccato.</p>
+        <p>Le registrazioni sono raggruppate per data. Apri la mappa o esporta un viaggio oppure tutti quelli della giornata. Puoi aprire un GPX dal menu di condivisione di Android o sceglierlo dai tuoi file. Controlla l’anteprima prima di salvarlo tra i percorsi importati.</p>
+
+        <!-- SCREENSHOT: manual/images/18-trasy-gpx.png -->
+        <figure class="shot">
+          <img src="images/18-trasy-gpx.png"
+               alt="Sezione ROUTES in MICROBike con registrazione viaggi, registrazione automatica e importazione GPX"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Screenshot 18</span>
+            <code class="shot-file">images/18-trasy-gpx.png</code>
+            <span class="shot-desc">Scheda “ROUTES” con registrazione automatica, Record ride e Import GPX.</span>
+          </div>
+          <figcaption>Registrazione dei viaggi, registrazione automatica opzionale e importazione <strong>GPX</strong> nella sezione <strong>ROUTES</strong>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="stream-calibration">
+        <h2>Modalità Android Auto e calibrazione del tocco</h2>
+        <p>La scheda <strong>NAVIGAZIONE AA</strong> mostra l’interfaccia Android Auto interattiva con tocco completo. Nell’intestazione due indicatori riassumono lo stato: il <strong>pallino</strong> indica Android Auto e l’<strong>icona Bluetooth</strong> il quadro Yamaha (ciano = connesso, ambra = connessione/tentativo, rosso = errore, grigio = disconnesso).</p>
+
+        <p>I tasti ↑ e ↓ e il secondo microfono sono nella sezione espandibile di anteprima del quadro. Alcune immagini mostrano una versione precedente dell’interfaccia.</p>
         <h3>Pulsanti sotto l’anteprima</h3>
         <dl class="controls">
           <dt>Schermo intero</dt>
           <dd>Espande l’anteprima interattiva Android Auto a tutto schermo (con supporto alla rotazione senza interrompere lo stream). Esci con <strong>Close full-screen view</strong>.</dd>
-          <dt><kbd>↑</kbd> e <kbd>↓</kbd></dt>
-          <dd>Pulsanti virtuali del manubrio con gli stessi gesti (1×, 2×, 3×) e le stesse modalità OSD dei tasti fisici dello scooter.</dd>
-          <dt><kbd>BACK</kbd></dt>
-          <dd>Invia <em>Indietro</em> e subito dopo tocca il punto salvato <strong>CENTRE</strong> per tornare centrati sulla mappa.</dd>
-          <dt><kbd>MAP</kbd></dt>
-          <dd>Riporta subito in primo piano l’app di navigazione in Android Auto.</dd>
+          <dt>App di mappe</dt>
+          <dd>Apre sul telefono l’app di navigazione scelta nelle impostazioni.</dd>
           <dt>Microfono</dt>
           <dd>Attiva l’assistente vocale di Android Auto.</dd>
-          <dt><kbd>CENTRE</kbd></dt>
-          <dd>Tocca le coordinate salvate del pulsante di centratura/bussola sulla mappa.</dd>
-          <dt><kbd>Set the map centre point</kbd></dt>
-          <dd>Avvia la calibrazione: toccalo, poi tocca l’icona bussola/ricentra nell’anteprima attiva di Android Auto. Ripeti la calibrazione se cambi app di navigazione o <strong>DPI</strong>.</dd>
           <dt><kbd>START</kbd> / <kbd>STOP</kbd> / <kbd>SET</kbd></dt>
           <dd><strong>START</strong> riavvia la connessione ad Android Auto, <strong>STOP</strong> ferma manualmente la proiezione e <strong>SET</strong> apre le impostazioni Android Auto. Se uno stream attivo si interrompe da solo, MICROBike tenta automaticamente fino a 3 ripristini (<kbd>STOP</kbd> manuale annulla il ripristino).</dd>
+          <dt><kbd>CENTRA</kbd></dt>
+          <dd>Tocca le coordinate salvate del pulsante di centratura/bussola sulla mappa.</dd>
+          <dt><kbd>Calibra centratura</kbd></dt>
+          <dd>Avvia la calibrazione: toccalo, poi tocca l’icona bussola/ricentra nell’anteprima attiva di Android Auto. Ripeti la calibrazione se cambi app di navigazione o <strong>DPI</strong>.</dd>
         </dl>
 
         <!-- SCREENSHOT: manual/images/10-kalibracja-wysrodkuj.png -->
@@ -450,7 +491,7 @@
           <dt>1. Modalità immagine sullo scooter (<em>Scooter display mode</em>)</dt>
           <dd><strong>No dock</strong> (predefinita) rimuove la barra laterale sinistra di Android Auto per massimizzare la mappa sul TFT; <strong>Full screen</strong> mantiene l’intera vista con la barra app.</dd>
 
-          <dt>2. Mappe sullo scooter e sul telefono</dt>
+          <dt>2. App di mappe sul telefono</dt>
           <dd>L’app di navigazione sullo scooter si sceglie direttamente nel menu di Android Auto. L’opzione <strong>Also open the map app on your phone</strong> può aprire automaticamente sul telefono una delle app installate supportate (<strong>Google Maps, Yanosik, Waze, Organic Maps, OsmAnd, OsmAnd+</strong>) al collegamento con Android Auto, senza cambiare la mappa attiva in Android Auto.</dd>
 
           <dt>3. Luminosità / Tema giorno-notte (<em>Brightness</em>)</dt>
@@ -476,7 +517,7 @@
 
       <section id="saved-places">
         <h2>Casa, Lavoro, Preferiti e condivisione da Google Maps</h2>
-        <p>MICROBike collega il menu di navigazione del quadro Yamaha a <strong>Google Maps</strong> sul telefono. Tutti gli indirizzi restano salvati solo sul tuo dispositivo.</p>
+        <p>In modalità AA, il menu del quadro apre le destinazioni in Google Maps. In modalità OSM, la navigazione integrata gestisce i luoghi salvati e i distributori. Salva gli indirizzi in LUOGHI.</p>
 
         <h3>Salvare un luogo direttamente da Google Maps</h3>
         <ol class="steps">
@@ -510,7 +551,7 @@
 
       <section id="gps-stats">
         <h2>Velocità GPS e statistiche di guida</h2>
-        <p>La scheda <strong>GPS speed → Android Auto</strong> utilizza il GPS del telefono (attivo di default una volta concessa la posizione precisa; la disattivazione manuale viene ricordata).</p>
+        <p>La scheda <strong>GPS</strong> utilizza il GPS del telefono (attivo di default una volta concessa la posizione precisa; la disattivazione manuale viene ricordata).</p>
         <ul>
           <li><strong>Velocità verso Android Auto:</strong> le letture recenti (≤5 s) vengono inviate ad Android Auto per lo zoom dinamico della mappa. L’assenza di segnale non viene segnalata come veicolo fermo.</li>
           <li><strong>Statistiche sulla barra inferiore:</strong> calcola <strong>tempo di guida</strong> (&gt;2 km/h) e <strong>velocità media</strong> in tutte le modalità OSD. Azzerabili con <kbd>Reset ride statistics</kbd>.</li>
@@ -519,7 +560,7 @@
       </section>
 
       <section id="battery-alerts">
-        <h2>Batteria dello scooter e avvisi di alimentazione</h2>
+        <h2>TELEMETRIA · Batteria dello scooter e avvisi di alimentazione</h2>
         <p>La scheda <strong>SCOOTER BATTERY</strong> legge la tensione della batteria (in volt) dal modulo CCU via Bluetooth Low Energy, <strong>senza bisogno di GPS</strong>.</p>
         <ul>
           <li><strong>Lettura automatica:</strong> inizia 2 s dopo l’autenticazione del quadro e si aggiorna ogni <strong>30 secondi</strong> (valida per 10 minuti).</li>
@@ -597,7 +638,7 @@
               </tr>
               <tr>
                 <td><strong>Posizione precisa (GPS)</strong></td>
-                <td>Velocità GPS per Android Auto, statistiche, tema Auto, modalità MENU da fermo e avviso ricarica.</td>
+                <td>Navigazione OSM e registrazione GPX. Velocità GPS per Android Auto, statistiche, tema Auto, modalità MENU da fermo e avviso ricarica.</td>
                 <td>Proiezione mappa e quadro funzionano; tema Chiaro/Scuro selezionabile a mano.</td>
               </tr>
               <tr>
@@ -626,8 +667,8 @@
 
         <h3>Privacy e lingua</h3>
         <ul>
-          <li><strong>Elaborazione locale:</strong> le coordinate GPS non vengono mai salvate; i dati di chiamate e brani restano solo in memoria RAM mentre l’app è aperta.</li>
-          <li><strong>Lingua dell’app:</strong> attualmente sono disponibili <strong>inglese</strong> e <strong>polacco</strong> (altre lingue sono in programma). Su Android 13+ puoi cambiare lingua in <em>Impostazioni → App → MICROBike → Lingua</em>.</li>
+          <li>L’<a href="#privacy-policy">informativa sulla privacy</a> descrive i dati locali, i file GPX e le richieste OSM.</li>
+          <li><strong>Lingua dell’app:</strong> Inglese, polacco, italiano, spagnolo e francese. Android 13+: <em>Impostazioni → App → MICROBike → Lingua</em>.</li>
         </ul>
       </section>
 
@@ -703,16 +744,16 @@
 
       <section id="privacy-policy">
         <h2>Informativa sulla privacy — MICROBike</h2>
-        <p class="lead">Data di entrata in vigore: 27 novembre 2026</p>
-        <p>MICROBike («l’App») è un’applicazione di utilità indipendente creata per motociclisti e scooteristi. Rispettiamo la tua privacy: l’App non richiede account utente, non contiene pubblicità, non utilizza SDK di analisi o tracciamento e non raccoglie profili personali né cronologie di guida.</p>
+        <p class="lead">Aggiornamento per la versione 1.0 (codice versione 12)</p>
+        <p>MICROBike è un’app indipendente per motociclisti e scooteristi. Funziona senza account, pubblicità e strumenti di analisi o tracciamento.</p>
 
-        <h3>1. Elaborazione esclusivamente locale sul tuo dispositivo</h3>
-        <p>Tutte le funzioni principali di MICROBike operano localmente sul tuo smartphone Android. Le coordinate GPS, le statistiche di guida, i luoghi salvati (Casa, Lavoro, Preferiti) e gli identificativi Bluetooth dello scooter restano strettamente sul tuo dispositivo.</p>
+        <h3>1. Dati sul telefono e sul quadro strumenti</h3>
+        <p>Le impostazioni, i luoghi salvati, le ricerche OSM recenti e i dati dei veicoli abbinati sono conservati sul telefono. MICROBike trasmette le immagini della navigazione e le informazioni OSD al quadro collegato via Bluetooth. I metadati delle chiamate e dei contenuti multimediali sono elaborati in memoria per l’OSD. Durante la registrazione, i punti GPS e i relativi orari vengono scritti in un file GPX locale. I GPX importati vengono salvati in locale dopo la conferma.</p>
 
         <h3>2. Autorizzazioni Android e finalità</h3>
         <ul>
           <li><strong>Dispositivi nelle vicinanze (Bluetooth):</strong> utilizzata esclusivamente per connettersi al quadro strumenti compatibile del tuo scooter (YCCU) al fine di mostrare i fotogrammi di navigazione, la telemetria di marcia e la tensione della batteria.</li>
-          <li><strong>Posizione precisa (GPS — opzionale):</strong> elaborata esclusivamente in tempo reale in memoria volatile per inoltrare la velocità attuale ad Android Auto, calcolare durata del tragitto e velocità media, verificare la condizione di veicolo fermo (0 km/h) per il blocco di sicurezza del menu e calcolare l’alba e il tramonto locali per i temi automatici giorno/notte della mappa. Le coordinate non vengono mai salvate su disco né trasmesse.</li>
+          <li><strong>Posizione precisa (GPS — opzionale):</strong> Serve per la navigazione OSM, la registrazione GPX, la velocità in Android Auto, le statistiche, il rilevamento della sosta e il tema automatico giorno/notte. Il servizio GPS può continuare durante la navigazione o la registrazione anche a schermo bloccato. La sezione 4 descrive le richieste OSM.</li>
           <li><strong>Notifiche (Android 13+ — opzionale):</strong> utilizzata solo per mostrare le notifiche locali sullo stato dei servizi in primo piano mentre i servizi Bluetooth o GPS sono attivi.</li>
           <li><strong>Accesso alle notifiche e Stato telefono (opzionali):</strong> utilizzati localmente in memoria per mostrare i dettagli delle chiamate in arrivo e il titolo del brano multimediale in riproduzione sull’OSD del quadro strumenti. L’App non legge mai i tuoi contatti né il registro chiamate e non memorizza mai il contenuto delle notifiche.</li>
           <li><strong>Mostra sopra altre app (opzionale):</strong> utilizzata solo per avviare gli intent di navigazione verso la tua app di mappe preferita quando attivati dal menu del manubrio dello scooter mentre MICROBike è in esecuzione in background.</li>
@@ -720,12 +761,19 @@
 
         <h3>3. Segnalazioni volontarie di bug</h3>
         <p>Se scegli di utilizzare la funzione opzionale «Report a bug to the developer» all’interno dell’App, viene trasmesso esclusivamente il messaggio di testo digitato esplicitamente da te (fino a 1500 caratteri) affinché lo sviluppatore possa esaminare il problema. Non vengono allegati automaticamente log diagnostici, coordinate GPS né identificativi del veicolo. Ti preghiamo di non includere dati personali o password nelle segnalazioni di bug.</p>
+        <p>Se la versione usa un intermediario Cloudflare Workers, il testo viene inoltrato tramite il servizio a un canale Discord dedicato alle segnalazioni.</p>
 
-        <h3>4. Applicazioni di terze parti</h3>
-        <p>MICROBike interagisce localmente sul tuo dispositivo con Android Auto e con le applicazioni di navigazione installate (come Google Maps, Waze o Yanosik). L’utilizzo di tali applicazioni di terze parti è disciplinato dalle rispettive informative sulla privacy.</p>
+        <h3>4. Servizi di navigazione OSM e altre app</h3>
+        <p>Il telefono carica le risorse della mappa tramite HTTPS anche quando visualizzi l’anteprima di un GPX. In modalità OSM, altre richieste gestiscono la ricerca e il calcolo del percorso:</p>
+        <ul>
+          <li>Valhalla (server pubblico di FOSSGIS e.V.) riceve le coordinate di partenza e destinazione per calcolare il percorso. Per ricalcolarlo, usa la posizione corrente come partenza.</li>
+          <li>Photon (server pubblico di Komoot) riceve il testo cercato, per esempio un indirizzo o il nome di un luogo. Per cercare distributori riceve le coordinate della posizione usata nella ricerca.</li>
+          <li>OpenFreeMap (Hyperknot Software Kft.) fornisce stili, tasselli e altre risorse cartografiche. Gli identificativi dei tasselli richiesti indicano l’area visualizzata. Le richieste di rete rendono visibile ai fornitori anche il tuo indirizzo IP. Consulta l’<a href="https://openfreemap.org/privacy/">informativa sulla privacy di OpenFreeMap</a>.</li>
+        </ul>
+        <p>Quando avvii un percorso in un’app di mappe esterna, MICROBike le trasmette la destinazione selezionata. Android Auto e app esterne come Google Maps, Waze o Yanosik trattano i dati secondo le proprie informative sulla privacy.</p>
 
         <h3>5. Conservazione ed eliminazione dei dati</h3>
-        <p>Tutte le impostazioni dell’App e le destinazioni salvate sono memorizzate localmente nello spazio di archiviazione dell’app su Android. Puoi eliminare tutti i dati locali in qualsiasi momento cancellando i dati dell’App nelle impostazioni di sistema di Android o disinstallando l’App. Se hai inviato una segnalazione volontaria di bug e desideri che quel messaggio venga eliminato, contattaci utilizzando l’indirizzo e-mail indicato di seguito.</p>
+        <p>MICROBike conserva le tre registrazioni manuali più recenti e le registrazioni automatiche delle sette date più recenti con almeno una registrazione. Puoi eliminare i percorsi importati dalla sezione PERCORSI. Per eliminare i dati locali dell’app, cancella i dati nelle impostazioni di Android oppure disinstalla l’app. Elimina le copie GPX esportate o condivise dalla destinazione selezionata o dall’app che le ha ricevute. I servizi esterni conservano le richieste secondo le proprie regole. Per richiedere l’eliminazione di una segnalazione volontaria, contatta lo sviluppatore all’indirizzo indicato sotto.</p>
 
         <h3>6. Privacy dei minori</h3>
         <p>MICROBike è destinata a conducenti adulti (18+) e non è rivolta ai minori.</p>
