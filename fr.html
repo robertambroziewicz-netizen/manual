@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Guide complet MICROBike : démarrage rapide, autorisations, activation du serveur développeur Android Auto, connexion au compteur Yamaha NMAX 125 Tech Max et description détaillée de toutes les fonctions.">
-  <title>MICROBike · Manuel d’utilisation</title>
+  <title>MICROBike · Navigation sur le compteur Yamaha NMAX / XMAX</title>
   <link rel="icon" href="microbike.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" hreflang="en" href="index.html">
@@ -30,7 +30,7 @@
     <div class="hero-inner">
       <div>
         <p class="brand">MICROBike</p>
-        <h1>Navigation sur le compteur Yamaha NMAX</h1>
+        <h1>Navigation sur le compteur Yamaha NMAX / XMAX</h1>
         <p class="intro">Recevez Android Auto localement sur votre téléphone, projetez la carte sur l’écran TFT du Yamaha NMAX 125 Tech Max et pilotez navigation, musique et appels depuis le guidon.</p>
         <div class="hero-actions">
           <a class="button" href="#quick-start">Démarrage rapide (5 min)</a>
@@ -63,6 +63,7 @@
 
       <p class="nav-group">Aide</p>
       <a href="#troubleshooting">Dépannage</a>
+      <a href="#disclaimers">Fonctions expérimentales et services tiers</a>
       <a href="#privacy-policy">Politique de confidentialité</a>
     </nav>
 
@@ -742,9 +743,20 @@
         </details>
       </section>
 
+      <section id="disclaimers">
+        <h2>Fonctions expérimentales, services tiers et avertissements</h2>
+        <ul>
+          <li><strong>Fonctions expérimentales :</strong> le <strong>mode de projection Android Auto</strong> (qui exige l’activation manuelle du serveur local dans les paramètres développeur d’Android Auto) et la <strong>lecture de la tension de la batterie du scooter (BLE/CCU)</strong> sont des fonctions expérimentales. La mesure de tension est indicative et le fonctionnement de ces deux fonctions dépend du modèle de téléphone, de la version d’Android, de l’application Android Auto et du micrologiciel du compteur.</li>
+          <li><strong>Services OSM externes :</strong> la navigation OpenStreetMap et l’aperçu cartographique GPX s’appuient sur des serveurs publics indépendants — <strong>OpenFreeMap</strong> (Hyperknot Software Kft.), <strong>Valhalla</strong> (FOSSGIS e.V.) et <strong>Photon</strong> (Komoot) — fournis sans garantie SLA. Leurs opérateurs peuvent imposer des limites de requêtes, subir des pannes, modifier leurs API ou interrompre leurs services à tout moment.</li>
+          <li><strong>Applications tierces, système Android et micrologiciel du véhicule :</strong> MICROBike interagit avec Android Auto, des applications de navigation externes (telles que Google Maps, Waze ou Yanosik), le système Android et le micrologiciel YCCU / Garmin CCU du scooter. Les changements et mises à jour de leurs fournisseurs échappent au contrôle du développeur de MICROBike et peuvent restreindre ou empêcher le fonctionnement de certaines fonctions.</li>
+          <li><strong>Absence de garantie sur les services tiers :</strong> dans la limite autorisée par la loi applicable, la disponibilité ininterrompue des services tiers et le maintien de la compatibilité après des changements externes, des pannes ou de futures mises à jour ne peuvent être garantis. Aucune disposition du présent avertissement ne limite les droits légaux impératifs du consommateur.</li>
+          <li><strong>Logiciel indépendant :</strong> MICROBike est un projet indépendant et n’est ni affiliée, ni approuvée, ni sponsorisée par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd.</li>
+        </ul>
+      </section>
+
       <section id="privacy-policy">
         <h2>Politique de confidentialité — MICROBike</h2>
-        <p class="lead">Mise à jour pour la version 1.0 (code de version 12)</p>
+        <p class="lead">Mise à jour pour la version 1.0 (code de version 13)</p>
         <p>MICROBike est une application indépendante pour les conducteurs de motos et de scooters. Elle fonctionne sans compte, sans publicité et sans outil d’analyse ou de suivi.</p>
 
         <h3>1. Données sur le téléphone et le compteur</h3>
@@ -770,18 +782,21 @@
           <li>Photon (serveur public de Komoot) reçoit le texte de la recherche, par exemple une adresse ou le nom d’un lieu. Pour rechercher des stations-service, il reçoit les coordonnées de la position utilisée pour la recherche.</li>
           <li>OpenFreeMap (Hyperknot Software Kft.) fournit les styles, les tuiles et d’autres ressources cartographiques. Les identifiants des tuiles demandées indiquent la zone visible. Les requêtes réseau révèlent aussi votre adresse IP aux fournisseurs. Consultez la <a href="https://openfreemap.org/privacy/">politique de confidentialité d’OpenFreeMap</a>.</li>
         </ul>
-        <p>Lorsque vous lancez un itinéraire dans une application cartographique externe, MICROBike lui transmet la destination choisie. Android Auto et les applications externes comme Google Maps, Waze ou Yanosik traitent les données selon leurs propres politiques de confidentialité.</p>
+        <p>Lorsque vous lancez un itinéraire dans une application cartographique externe, MICROBike lui transmet la destination choisie. Android Auto et les applications externes comme Google Maps, Waze ou Yanosik traitent les données selon leurs propres politiques de confidentialité. Tous ces services et applications tiers fonctionnent indépendamment de MICROBike ; consultez la section <a href="#disclaimers">Fonctions expérimentales et services tiers</a> pour les détails de disponibilité et de compatibilité.</p>
 
-        <h3>5. Conservation et suppression des données</h3>
-        <p>MICROBike conserve les trois derniers enregistrements manuels et les enregistrements automatiques des sept dates les plus récentes pour lesquelles un trajet a été enregistré. Vous pouvez supprimer les itinéraires importés dans ITINÉRAIRES. Pour effacer les données locales de l’application, effacez son stockage dans les paramètres Android ou désinstallez-la. Supprimez les copies GPX exportées ou partagées à leur destination ou depuis l’application qui les a reçues. Les services externes conservent les requêtes selon leurs propres règles. Pour demander la suppression d’un signalement volontaire, contactez le développeur par courriel à l’adresse ci-dessous.</p>
+        <h3>5. Essai gratuit de 14 jours et achats Google Play</h3>
+        <p>Les nouvelles installations bénéficient d’un essai illimité de 14 jours pour la projection sur l’écran TFT, suivi d’un cycle gratuit de 15 minutes de projection active et 10 minutes de pause jusqu’au déblocage unique de la version complète via Google Play Billing (achat unique ou code promotionnel). Lorsque la version utilise le service d’essai Cloudflare Workers + D1, l’Application calcule sur le téléphone une empreinte SHA-256 à sens unique avec sel de l’identifiant d’appareil Android (<code>ANDROID_ID</code>) et n’envoie par HTTPS que cette empreinte de 64 caractères afin d’enregistrer la date de premier lancement. Aucun nom, adresse e-mail, position ni identifiant brut n’est transmis. Une fois la version complète débloquée, l’Application cesse de contacter ce service. Les achats et codes promotionnels sont traités directement par Google Play conformément à sa politique de confidentialité.</p>
 
-        <h3>6. Protection de la vie privée des enfants</h3>
+        <h3>6. Conservation et suppression des données</h3>
+        <p>MICROBike conserve les trois derniers enregistrements manuels et les enregistrements automatiques des sept dates les plus récentes pour lesquelles un trajet a été enregistré. Vous pouvez supprimer les itinéraires importés dans ITINÉRAIRES. Pour effacer les données locales de l’application, effacez son stockage dans les paramètres Android ou désinstallez-la. Supprimez les copies GPX exportées ou partagées à leur destination ou depuis l’application qui les a reçues. L’empreinte à sens unique de l’appareil et la date de premier lancement dans la table optionnelle Cloudflare D1 sont conservées uniquement pour préserver le début de l’essai de 14 jours après réinstallation et ne permettent pas de vous identifier. Les services externes conservent les requêtes selon leurs propres règles. Pour demander la suppression d’un signalement volontaire, contactez le développeur par courriel à l’adresse ci-dessous.</p>
+
+        <h3>7. Protection de la vie privée des enfants</h3>
         <p>MICROBike s’adresse aux conducteurs adultes (18+) et ne s’adresse pas aux enfants.</p>
 
-        <h3>7. Contact</h3>
+        <h3>8. Contact</h3>
         <p>Développeur : Robert Ambroziewicz<br>E-mail de contact : <a href="mailto:rambro@o2.pl">rambro@o2.pl</a></p>
 
-        <p><strong>Avertissement :</strong> MICROBike est un projet communautaire indépendant et n’est ni affiliée, ni approuvée, ni sponsorisée par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd.</p>
+        <p><strong>Avertissement :</strong> MICROBike est un projet indépendant et n’est ni affiliée, ni approuvée, ni sponsorisée par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd. Le mode de projection Android Auto et la lecture de tension BLE/CCU sont des fonctions expérimentales ; voir <a href="#disclaimers">Fonctions expérimentales et services tiers</a>.</p>
       </section>
     </main>
   </div>

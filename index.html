@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Complete MICROBike user guide: quick start, app permissions, enabling the Android Auto developer head unit server, connecting to a Yamaha NMAX 125 Tech Max instrument cluster and full feature reference.">
-  <title>MICROBike · User Guide</title>
+  <title>MICROBike · Navigation on your Yamaha NMAX / XMAX display</title>
   <link rel="icon" href="microbike.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" hreflang="en" href="index.html">
@@ -59,7 +59,7 @@
     <div class="hero-inner">
       <div>
         <p class="brand">MICROBike</p>
-        <h1>Navigation on your Yamaha NMAX display</h1>
+        <h1>Navigation on your Yamaha NMAX / XMAX display</h1>
         <p class="intro">Receive Android Auto locally on your phone, project navigation onto the Yamaha NMAX 125 Tech Max TFT cluster, and control maps, music and calls from the handlebar.</p>
         <div class="hero-actions">
           <a class="button" href="#quick-start">Quick start (5 minutes)</a>
@@ -92,6 +92,7 @@
 
       <p class="nav-group">Support</p>
       <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#disclaimers">Experimental features &amp; third-party services</a>
       <a href="#privacy-policy">Privacy Policy</a>
     </nav>
 
@@ -792,9 +793,20 @@
         </details>
       </section>
 
+      <section id="disclaimers">
+        <h2>Experimental features, third-party services and disclaimers</h2>
+        <ul>
+          <li><strong>Experimental features:</strong> <strong>Android Auto projection mode</strong> (which requires manually enabling the local head unit server in Android Auto developer settings) and <strong>scooter battery voltage reading (BLE/CCU)</strong> are experimental features. Battery readings are indicative only, and both features depend on your phone model, Android version, Android Auto app and instrument cluster firmware.</li>
+          <li><strong>Third-party OSM services:</strong> OpenStreetMap navigation and GPX map previews rely on independent public services — <strong>OpenFreeMap</strong> (Hyperknot Software Kft.), <strong>Valhalla</strong> (FOSSGIS e.V.) and <strong>Photon</strong> (Komoot) — provided without an SLA. Their operators may introduce rate limits, experience outages, change APIs or discontinue service at any time.</li>
+          <li><strong>External apps, OS and vehicle updates:</strong> MICROBike interoperates with Android Auto, external navigation apps (such as Google Maps, Waze or Yanosik), the Android operating system and the scooter’s YCCU / Garmin CCU firmware. Changes or updates released by their respective vendors are outside the developer’s control and may restrict or prevent selected features from working.</li>
+          <li><strong>No guarantee of third-party availability:</strong> To the extent permitted by applicable law, MICROBike does not guarantee uninterrupted availability of third-party services or continued compatibility after external changes, outages or future updates. Nothing in this notice limits mandatory consumer rights under applicable law.</li>
+          <li><strong>Independent software:</strong> MICROBike is an independent project and is not affiliated with, endorsed or sponsored by Yamaha Motor Co., Ltd., Google LLC or Garmin Ltd.</li>
+        </ul>
+      </section>
+
       <section id="privacy-policy">
         <h2>Privacy Policy — MICROBike</h2>
-        <p class="lead">Updated for release 1.0 (version code 12)</p>
+        <p class="lead">Updated for release 1.0 (version code 13)</p>
         <p>MICROBike is an independent app for motorcyclists and scooter riders. It runs without a user account, advertising, analytics or tracking tools.</p>
 
         <h3>1. Data on your phone and instrument cluster</h3>
@@ -820,18 +832,21 @@
           <li>Photon (the public Komoot server) receives your search text, such as an address or place name. When you look for fuel stations, it receives the coordinates of the position used for the search.</li>
           <li>OpenFreeMap (Hyperknot Software Kft.) provides map styles, tiles and other map resources. The requested tile identifiers indicate the area on screen. Network requests also reveal your IP address to providers. See the <a href="https://openfreemap.org/privacy/">OpenFreeMap Privacy Policy</a>.</li>
         </ul>
-        <p>When you start a route in an external map app, MICROBike passes your selected destination to that app. Android Auto and external apps such as Google Maps, Waze or Yanosik handle data under their own privacy policies.</p>
+        <p>When you start a route in an external map app, MICROBike passes your selected destination to that app. Android Auto and external apps such as Google Maps, Waze or Yanosik handle data under their own privacy policies. All third-party services and apps operate independently of MICROBike; see <a href="#disclaimers">Experimental features &amp; third-party services</a> for availability and compatibility details.</p>
 
-        <h3>5. Data Retention and Deletion</h3>
-        <p>MICROBike keeps the three most recent manual recordings and automatic recordings from the seven most recent dates with a recording. You can delete imported routes from ROUTES. To delete the app’s local data, clear its storage in Android settings or uninstall it. Delete exported or shared GPX copies from the destination you selected or the receiving app. External services handle request retention under their own policies. To request deletion of a voluntary bug report, contact the developer at the email address below.</p>
+        <h3>5. 14-day trial period and Google Play purchases</h3>
+        <p>New installations include a 14-day unrestricted trial of TFT cluster projection, followed by a free 15-minute active projection / 10-minute pause cycle unless you unlock the full version via Google Play Billing (one-time purchase or promo code). Where the release uses the Cloudflare Workers + D1 trial service, the App computes a one-way salted SHA-256 hash of Android’s app-scoped device identifier (<code>ANDROID_ID</code>) on the phone and sends only that 64-character hash over HTTPS to store the first-seen timestamp. No name, email address, location or raw device identifier is transmitted. Once the full version is unlocked, the App stops contacting this service. Purchases and promo codes are processed directly by Google Play under Google’s privacy policy.</p>
 
-        <h3>6. Children’s Privacy</h3>
+        <h3>6. Data Retention and Deletion</h3>
+        <p>MICROBike keeps the three most recent manual recordings and automatic recordings from the seven most recent dates with a recording. You can delete imported routes from ROUTES. To delete the app’s local data, clear its storage in Android settings or uninstall it. Delete exported or shared GPX copies from the destination you selected or the receiving app. The one-way device hash and first-seen timestamp in the optional Cloudflare D1 trial table are retained solely to preserve the 14-day trial start date across reinstalls and cannot identify you personally. External services handle request retention under their own policies. To request deletion of a voluntary bug report, contact the developer at the email address below.</p>
+
+        <h3>7. Children’s Privacy</h3>
         <p>MICROBike is intended for adult riders (18+) and is not directed at children.</p>
 
-        <h3>7. Contact</h3>
+        <h3>8. Contact</h3>
         <p>Developer: Robert Ambroziewicz<br>Contact email: <a href="mailto:rambro@o2.pl">rambro@o2.pl</a></p>
 
-        <p><strong>Disclaimer:</strong> MICROBike is an independent community project and is not affiliated with, endorsed, or sponsored by Yamaha Motor Co., Ltd., Google LLC, or Garmin Ltd.</p>
+        <p><strong>Disclaimer:</strong> MICROBike is an independent project and is not affiliated with, endorsed or sponsored by Yamaha Motor Co., Ltd., Google LLC or Garmin Ltd. Android Auto projection mode and BLE/CCU battery voltage reading are experimental features; see <a href="#disclaimers">Experimental features &amp; third-party services</a>.</p>
       </section>
     </main>
   </div>
