@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guide complet MICROBike : démarrage rapide, autorisations, activation du serveur développeur Android Auto, connexion au compteur Yamaha NMAX 125 Tech Max et description détaillée de toutes les fonctions.">
+  <meta name="description" content="Guide complet MICROBike : démarrage rapide, assistant de configuration, autorisations, serveur développeur Android Auto, navigation OpenStreetMap, connexion au compteur Yamaha NMAX 125 Tech Max et toutes les fonctions.">
   <title>MICROBike · Navigation sur le compteur Yamaha NMAX / XMAX</title>
   <link rel="icon" href="microbike.png" type="image/png">
   <link rel="stylesheet" href="style.css">
@@ -15,6 +15,11 @@
   <link rel="alternate" hreflang="x-default" href="index.html">
 </head>
 <body>
+  <!--
+    Captures d’écran partagées pour toutes les langues dans manual/images/
+    (01-ekran-powitalny.png .. 22-ustawienia-glowne.png).
+  -->
+
   <a class="skip-link" href="#content">Aller au manuel</a>
 
   <header class="hero">
@@ -31,7 +36,7 @@
       <div>
         <p class="brand">MICROBike</p>
         <h1>Navigation sur le compteur Yamaha NMAX / XMAX</h1>
-        <p class="intro">Recevez Android Auto localement sur votre téléphone, projetez la carte sur l’écran TFT du Yamaha NMAX 125 Tech Max et pilotez navigation, musique et appels depuis le guidon.</p>
+        <p class="intro">Recevez Android Auto localement sur votre téléphone ou utilisez la navigation OpenStreetMap intégrée, projetez la carte sur l’écran TFT du Yamaha NMAX 125 Tech Max et pilotez navigation, musique et appels depuis le guidon.</p>
         <div class="hero-actions">
           <a class="button" href="#quick-start">Démarrage rapide (5 min)</a>
           <a class="button-secondary" href="#stream-calibration">Toutes les fonctions</a>
@@ -44,21 +49,21 @@
   <div class="layout">
     <nav class="toc" aria-label="Sommaire">
       <p class="nav-group">Démarrage rapide</p>
-      <a href="#quick-start">1. Prérequis et autorisations</a>
+      <a href="#quick-start">1. Prérequis, autorisations et assistant</a>
       <a href="#aa-server">2. Serveur Android Auto</a>
       <a href="#cluster-connect">3. Connexion au compteur</a>
 
       <p class="nav-group">Toutes les fonctions</p>
       <a href="#osm-navigation">Navigation OpenStreetMap (OSM)</a>
-      <a href="#ride-routes">Itinéraires et fichiers GPX</a>
-      <a href="#stream-calibration">Mode Android Auto et calibration tactile</a>
+      <a href="#ride-routes">Trajets et fichiers GPX</a>
+      <a href="#stream-calibration">Cockpit, Android Auto et calibration</a>
       <a href="#cluster-display">Affichage sur l’écran TFT</a>
       <a href="#handlebar-osd">Guidon et modes OSD</a>
       <a href="#moto-connect">Moto Connect et Auto-start</a>
-      <a href="#display-settings">Affichage, cartes, thème et DPI</a>
-      <a href="#saved-places">Domicile, Travail et Favoris</a>
-      <a href="#gps-stats">Vitesse GPS et statistiques</a>
-      <a href="#battery-alerts">Batterie scooter et alertes</a>
+      <a href="#display-settings">Réglages, thèmes, affichage et DPI</a>
+      <a href="#saved-places">Lieux, Domicile, Travail et Stationnement</a>
+      <a href="#gps-stats">GPS, statistiques et inclinaison</a>
+      <a href="#battery-alerts">Télémétrie, batterie et alertes</a>
       <a href="#permissions">Autorisations et confidentialité</a>
 
       <p class="nav-group">Aide</p>
@@ -71,33 +76,36 @@
       <p class="part-heading">Partie 1 · Démarrage rapide</p>
 
       <section id="quick-start">
-        <h2>1. Prérequis, premier lancement et autorisations</h2>
+        <h2>1. Prérequis, premier lancement, autorisations et assistant</h2>
         <p>Avant de commencer, préparez :</p>
         <ul>
           <li><strong>Un smartphone sous Android 12 ou plus récent</strong> (API 31+).</li>
-          <li><strong>Android Auto installé et activé</strong> (préinstallé sur la plupart des appareils récents; pour le mode AA).</li>
+          <li><strong>Android Auto installé et activé</strong> (préinstallé sur la plupart des appareils récents ; requis pour le mode AA).</li>
           <li><strong>L’application MICROBike installée</strong>.</li>
-          <li><strong>Un Yamaha NMAX 125 Tech Max (2025/2026)</strong> équipé du module <strong>YCCU / Garmin CCU</strong>. Vous pouvez également tester l’aperçu Android Auto chez vous sans scooter ni Bluetooth.</li>
+          <li><strong>Un Yamaha NMAX 125 Tech Max (2025/2026)</strong> équipé du module <strong>YCCU / Garmin CCU</strong>. Vous pouvez également tester l’aperçu Android Auto et la navigation OpenStreetMap chez vous sans scooter ni Bluetooth.</li>
         </ul>
-        <p>Android Auto est l’un des deux modes de navigation. Pour l’autre, consultez <a href="#osm-navigation">Navigation OpenStreetMap</a>.</p>
+        <p>Android Auto est l’une des deux sources de carte. Si vous préférez la navigation intégrée sans Android Auto, consultez <a href="#osm-navigation">Navigation OpenStreetMap (OSM)</a>.</p>
         <p class="callout"><strong>Sécurité avant tout :</strong> effectuez toujours la configuration, l’appairage Bluetooth et la calibration du point de centrage à l’arrêt.</p>
-        <p class="tip"><strong>Langue de l’application :</strong> l’interface de MICROBike est actuellement disponible en anglais et en polonais (d’autres langues suivront). Les libellés anglais des boutons figurent donc entre parenthèses dans ce guide.</p>
+        <p class="tip"><strong>Langue et captures :</strong> MICROBike est traduite en français, anglais, polonais, italien et espagnol. Les captures de ce guide sont présentées en anglais comme référence commune.</p>
+
+        <h3>Organisation de l’interface (4 onglets en bas)</h3>
+        <p>MICROBike s’articule autour de quatre onglets : <strong>Cockpit</strong> (navigation AA ou OSM, barre de destinations rapides et barre compacte Moto Connect), <strong>Trajets</strong> (Lieux, enregistrement des trajets et import/export GPX), <strong>Scooter</strong> (aperçu du compteur TFT, Moto Connect, GPS/statistiques et Télémétrie ECU/batterie) et <strong>Réglages</strong> (options quotidiennes, section dépliable Avancé, autorisations, signalement de bug et guide). En haut à droite, la pastille <strong>AA / OSM</strong> ramène au Cockpit et l’<strong>icône Bluetooth</strong> ouvre l’onglet Scooter.</p>
 
         <ol class="steps">
-          <li><strong>Acceptez l’écran d’accueil.</strong> Au premier lancement, lisez les consignes de sécurité (<em>Important information before riding</em>) et appuyez sur <kbd>I understand and accept</kbd>.</li>
-          <li><strong>Suivez l’assistant d’autorisations (<em>App permissions</em>).</strong> Chaque autorisation peut être accordée tout de suite ou ignorée avec <kbd>Skip</kbd> puis modifiée plus tard :
+          <li><strong>Acceptez l’écran d’accueil.</strong> Lisez les consignes de sécurité au premier lancement puis confirmez.</li>
+          <li><strong>Suivez l’assistant d’autorisations.</strong> Chaque autorisation peut être accordée tout de suite ou modifiée plus tard dans <strong>Réglages → AUTORISATIONS</strong> :
             <ul>
-              <li><strong>Appareils à proximité</strong> (<em>Nearby devices</em>) <span class="badge badge-req">pour le compteur</span> — indispensable pour détecter et connecter le YCCU et lire la tension de batterie.</li>
-              <li><strong>Position précise (GPS)</strong> (<em>Precise location</em>) <span class="badge badge-req">recommandée</span> — active la vitesse GPS vers Android Auto, les statistiques de trajet, le thème jour/nuit automatique et le mode <strong>MENU</strong> à l’arrêt.</li>
-              <li><strong>Notifications MICROBike</strong> <span class="badge badge-opt">Android 13+</span> — affiche les notifications Bluetooth et GPS avec boutons d’arrêt rapide.</li>
-              <li><strong>État du téléphone</strong> (<em>Phone state</em>) et <strong>Accès aux notifications (OSD)</strong> <span class="badge badge-opt">optionnels</span> — affichent le nom de l’appelant, la durée d’appel et le titre du morceau sur l’écran TFT.</li>
-              <li><strong>Affichage par-dessus d’autres applis</strong> (<em>Display over other apps</em>) <span class="badge badge-opt">optionnel</span> — permet de lancer un itinéraire depuis le menu du compteur (Domicile, Travail, Favoris) lorsque MICROBike est en arrière-plan.</li>
+              <li><strong>Appareils à proximité</strong> <span class="badge badge-req">pour le compteur</span> — indispensable pour détecter et connecter le YCCU ainsi que lire la télémétrie et la batterie.</li>
+              <li><strong>Position précise (GPS)</strong> <span class="badge badge-req">recommandée</span> — active la navigation OSM, l’enregistrement GPX, la vitesse GPS pour Android Auto, les statistiques, le thème automatique jour/nuit et le mode <strong>MENU</strong> à l’arrêt.</li>
+              <li><strong>Notifications MICROBike</strong> <span class="badge badge-opt">Android 13+</span> — affiche les notifications permanentes Bluetooth et GPS avec boutons d’arrêt rapide.</li>
+              <li><strong>État du téléphone</strong> et <strong>Accès aux notifications (OSD)</strong> <span class="badge badge-opt">optionnelles</span> — affichent le nom de l’appelant, la durée d’appel, le titre musical et les messages sélectionnés sur le compteur.</li>
+              <li><strong>Affichage par-dessus d’autres applis</strong> <span class="badge badge-opt">optionnelle</span> — permet de lancer les trajets du menu compteur et l’assistant vocal lorsque MICROBike est en arrière-plan.</li>
             </ul>
           </li>
+          <li><strong>Terminez l’assistant « Première configuration » (4 étapes : AA · Moto · GPS · Départ).</strong> Il vérifie pas à pas Android Auto, la connexion au scooter (avec activation immédiate de l’auto-start si souhaité) et le GPS pour la carte et l’enregistrement des trajets. Vous pouvez le rouvrir depuis la bannière <strong>Terminer la configuration</strong> du Cockpit ou avec <kbd>Lancer l’assistant</kbd> en haut des <strong>Réglages</strong>.</li>
         </ol>
 
-        <div class="shot-grid shot-grid--2">
-          <!-- SCREENSHOT: manual/images/01-ekran-powitalny.png -->
+        <div class="shot-grid">
           <figure class="shot">
             <img src="images/01-ekran-powitalny.png"
                  alt="Écran d’accueil MICROBike avec consignes de sécurité"
@@ -105,276 +113,270 @@
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 01</span>
               <code class="shot-file">images/01-ekran-powitalny.png</code>
-              <span class="shot-desc">Écran d’accueil avec les consignes de sécurité et le bouton d’acceptation.</span>
+              <span class="shot-desc">Écran d’accueil sécurité au premier lancement.</span>
             </div>
-            <figcaption><strong>Étape 1a.</strong> Validation des consignes au premier lancement.</figcaption>
+            <figcaption><strong>Étape 1a.</strong> Consignes de sécurité au premier lancement.</figcaption>
           </figure>
 
-          <!-- SCREENSHOT: manual/images/02-uprawnienia-kreator.png -->
           <figure class="shot">
             <img src="images/02-uprawnienia-kreator.png"
-                 alt="Assistant App permissions dans MICROBike"
+                 alt="Assistant d’autorisations MICROBike"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 02</span>
               <code class="shot-file">images/02-uprawnienia-kreator.png</code>
-              <span class="shot-desc">Assistant “App permissions” (étape 1 sur 6 — Nearby devices).</span>
+              <span class="shot-desc">Assistant d’autorisations étape par étape.</span>
             </div>
-            <figcaption><strong>Étape 1b.</strong> Assistant d’autorisations étape par étape.</figcaption>
+            <figcaption><strong>Étape 1b.</strong> Assistant d’autorisations — chaque élément peut être accepté ou ignoré.</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <img src="images/20-kreator-konfiguracji.png"
+                 alt="Assistant Première configuration MICROBike (AA, Moto, GPS, Départ)"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Capture 20</span>
+              <code class="shot-file">images/20-kreator-konfiguracji.png</code>
+              <span class="shot-desc">Assistant « Première configuration » (AA, Moto, GPS, Départ).</span>
+            </div>
+            <figcaption><strong>Étape 1c.</strong> Assistant <strong>Première configuration</strong> vérifiant AA, Moto Connect et GPS.</figcaption>
           </figure>
         </div>
       </section>
 
       <section id="aa-server">
         <h2>2. Activer le serveur développeur Android Auto</h2>
-        <p>MICROBike reçoit le flux vidéo directement depuis le serveur local intégré à Android Auto sur votre téléphone. Le mode développeur ne s’active qu’<strong>une seule fois</strong> ; le serveur de l’unité principale doit être démarré avant de rouler s’il a été arrêté ou après un redémarrage du téléphone.</p>
+        <p>MICROBike reçoit l’image directement depuis le serveur local intégré à Android Auto sur votre téléphone. Le mode développeur ne s’active qu’<strong>une seule fois</strong>. Démarrez le serveur de l’unité principale avant de rouler s’il a été arrêté ou après un redémarrage.</p>
 
         <ol class="steps">
-          <li><strong>Ouvrez les paramètres Android Auto depuis MICROBike.</strong> Dans la carte supérieure <strong>NAVIGATION STREAM</strong>, touchez <kbd>SET</kbd>. Si Android Auto n’est pas installé, touchez d’abord <kbd>Open Google Play</kbd>.</li>
-          <li><strong>Débloquez le mode développeur (une seule fois).</strong> Faites défiler jusqu’en bas des paramètres Android Auto et <strong>appuyez 10 fois sur « Version »</strong>.</li>
-          <li><strong>Confirmez la boîte de dialogue.</strong> À la question <em>« Autoriser les paramètres développeur ? »</em>, appuyez sur <strong>OK</strong>.</li>
-          <li><strong>Démarrez le serveur de l’unité principale.</strong> Ouvrez le menu <kbd>⋮</kbd> en haut à droite et choisissez <strong>Démarrer le serveur de l’unité principale</strong> (<em>Start head unit server</em>). Une notification confirme son lancement.</li>
-          <li><strong>Revenez dans MICROBike.</strong> L’application détecte le serveur et se connecte automatiquement (le voyant supérieur passe au cyan et l’aperçu de la carte s’affiche). Si vous aviez arrêté la projection manuellement, appuyez sur <kbd>START</kbd>.</li>
+          <li><strong>Ouvrez les paramètres Android Auto depuis MICROBike.</strong> Dans l’onglet <strong>Cockpit</strong>, sur la carte <strong>NAVIGATION AA</strong>, appuyez sur <kbd>SET</kbd>.</li>
+          <li><strong>Débloquez le mode développeur (une seule fois).</strong> Descendez tout en bas et <strong>touchez « Version » 10 fois</strong>.</li>
+          <li><strong>Confirmez.</strong> À la question <em>« Autoriser les paramètres développeur ? »</em>, appuyez sur <strong>OK</strong>.</li>
+          <li><strong>Démarrez le serveur de l’unité principale.</strong> Ouvrez le menu <kbd>⋮</kbd> en haut à droite et choisissez <strong>Démarrer le serveur de l’unité principale</strong>. Une notification confirme son lancement.</li>
+          <li><strong>Revenez dans MICROBike.</strong> L’application se connecte automatiquement (l’indicateur <strong>AA</strong> passe au vert/cyan et la carte s’affiche en direct). Si vous aviez arrêté manuellement la projection, appuyez sur <kbd>START</kbd>.</li>
         </ol>
 
         <div class="shot-grid">
-          <!-- SCREENSHOT: manual/images/03-aa-przycisk-set.png -->
           <figure class="shot">
             <img src="images/03-aa-przycisk-set.png"
-                 alt="Carte NAVIGATION STREAM dans MICROBike avec le bouton SET"
+                 alt="Carte Navigation AA sur le Cockpit avec les boutons START et SET"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 03</span>
               <code class="shot-file">images/03-aa-przycisk-set.png</code>
-              <span class="shot-desc">Carte “NAVIGATION STREAM” avec le bouton SET en bas.</span>
+              <span class="shot-desc">Carte Navigation AA dans le Cockpit avec les boutons START et SET.</span>
             </div>
-            <figcaption><strong>Étape 2.1.</strong> Appuyez sur <kbd>SET</kbd> dans Navigation Stream.</figcaption>
+            <figcaption><strong>Étape 2.1.</strong> Appuyez sur <kbd>SET</kbd> dans la carte Navigation AA du Cockpit.</figcaption>
           </figure>
 
-          <!-- SCREENSHOT: manual/images/04-aa-ustawienia-wersja.png -->
           <figure class="shot">
             <img src="images/04-aa-ustawienia-wersja.png"
-                 alt="Bas des paramètres Android Auto avec la ligne Version"
+                 alt="Bas des paramètres Android Auto avec Version mis en évidence"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 04</span>
               <code class="shot-file">images/04-aa-ustawienia-wersja.png</code>
-              <span class="shot-desc">Bas des paramètres Android Auto mettant en évidence “Version” (10 appuis).</span>
+              <span class="shot-desc">Bas des paramètres Android Auto — « Version » (toucher 10 fois).</span>
             </div>
-            <figcaption><strong>Étape 2.2.</strong> Allez en bas et appuyez 10 fois sur <strong>Version</strong>.</figcaption>
+            <figcaption><strong>Étape 2.2.</strong> Descendez et touchez <strong>Version</strong> 10 fois.</figcaption>
           </figure>
 
-          <!-- SCREENSHOT: manual/images/05-aa-tryb-programisty.png -->
           <figure class="shot">
             <img src="images/05-aa-tryb-programisty.png"
-                 alt="Confirmation du mode développeur Android Auto"
+                 alt="Boîte de dialogue d’activation du mode développeur Android Auto"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 05</span>
               <code class="shot-file">images/05-aa-tryb-programisty.png</code>
-              <span class="shot-desc">Fenêtre Android Auto autorisant les paramètres développeur (OK).</span>
+              <span class="shot-desc">Confirmation « Autoriser les paramètres développeur ? » (OK).</span>
             </div>
-            <figcaption><strong>Étape 2.3.</strong> Validez l’activation du mode développeur (OK).</figcaption>
+            <figcaption><strong>Étape 2.3.</strong> Confirmez le mode développeur (OK).</figcaption>
           </figure>
 
-          <!-- SCREENSHOT: manual/images/06-aa-uruchom-serwer.png -->
           <figure class="shot">
             <img src="images/06-aa-uruchom-serwer.png"
-                 alt="Menu trois points d’Android Auto avec Démarrer le serveur de l’unité principale"
+                 alt="Menu trois points Android Auto avec Démarrer le serveur de l’unité principale"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 06</span>
               <code class="shot-file">images/06-aa-uruchom-serwer.png</code>
-              <span class="shot-desc">Menu ⋮ en haut à droite avec “Démarrer le serveur de l’unité principale / Start head unit server”.</span>
+              <span class="shot-desc">Menu ⋮ dans Android Auto avec « Démarrer le serveur de l’unité principale ».</span>
             </div>
             <figcaption><strong>Étape 2.4.</strong> Ouvrez <kbd>⋮</kbd> puis <strong>Démarrer le serveur de l’unité principale</strong>.</figcaption>
           </figure>
 
-          <!-- SCREENSHOT: manual/images/07-aa-podglad-live.png -->
           <figure class="shot">
             <img src="images/07-aa-podglad-live.png"
-                 alt="Aperçu en direct Android Auto dans MICROBike"
+                 alt="Aperçu Android Auto en direct dans l’onglet Cockpit de MICROBike"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 07</span>
               <code class="shot-file">images/07-aa-podglad-live.png</code>
-              <span class="shot-desc">Retour dans MICROBike : carte Android Auto visible en direct.</span>
+              <span class="shot-desc">Onglet Cockpit avec carte en direct, barre de destinations rapides et barre Moto Connect.</span>
             </div>
-            <figcaption><strong>Étape 2.5.</strong> De retour dans MICROBike, l’aperçu démarre tout seul.</figcaption>
+            <figcaption><strong>Étape 2.5.</strong> De retour dans MICROBike, la carte en direct démarre automatiquement.</figcaption>
           </figure>
         </div>
 
-        <p class="tip"><strong>Bon à savoir :</strong> le serveur Android Auto fonctionne uniquement en local sur votre téléphone (<code>127.0.0.1</code>) et ne nécessite aucun câble USB.</p>
-        <p class="support-link"><a href="https://developer.android.com/training/cars/testing/dhu#running-dhu">Documentation officielle Google sur le serveur d’unité principale Android Auto</a></p>
+        <p class="tip"><strong>Bon à savoir :</strong> le serveur Android Auto tourne uniquement en local sur le téléphone (<code>127.0.0.1</code>) et ne nécessite aucun câble USB.</p>
+        <p class="support-link"><a href="https://developer.android.com/training/cars/testing/dhu#running-dhu">Documentation officielle Google sur le serveur de l’unité principale Android Auto</a></p>
       </section>
 
       <section id="cluster-connect">
         <h2>3. Appairage et connexion au compteur Yamaha</h2>
         <ol class="steps">
-          <li><strong>Appairez le scooter dans Android.</strong> Mettez le contact du scooter et activez le Bluetooth sur le téléphone. Dans les paramètres Bluetooth d’Android, appairez le module dont le nom commence par <strong>YCCU</strong>.</li>
-          <li><strong>Fermez les applications concurrentes.</strong> Fermez <strong>StreetCross</strong> (et <strong>Yamaha MyRide</strong> si vous utilisez le relevé batterie), car le compteur n’accepte qu’une seule connexion de navigation à la fois.</li>
-          <li><strong>Ajoutez votre véhicule dans MICROBike.</strong> Dans la carte <strong>MOTO CONNECT</strong>, appuyez sur <kbd>+ Add vehicle</kbd>. La recherche YCCU dure jusqu’à 15 secondes.</li>
-          <li><strong>Sélectionnez le YCCU détecté.</strong> Le véhicule est enregistré (jusqu’à 3 véhicules) et MICROBike se connecte aussitôt.</li>
-          <li><strong>Vérifiez l’écran TFT.</strong> Après authentification, l’écran d’attente MICROBike s’affiche puis laisse place à la carte dès la première image Android Auto.</li>
+          <li><strong>Appairez le scooter dans Android.</strong> Mettez le contact et activez le Bluetooth. Dans les réglages Bluetooth du téléphone, appairez le module dont le nom commence par <strong>YCCU</strong>.</li>
+          <li><strong>Fermez les applis concurrentes.</strong> Fermez <strong>StreetCross</strong> (un seul lien de navigation actif à la fois). Si vous souhaitez laisser <strong>Yamaha MyRide</strong> en arrière-plan au lieu de la télémétrie MICROBike, réglez <em>Source de télémétrie</em> sur <strong>Usine / MyRide</strong> dans <strong>Scooter → TÉLÉMÉTRIE</strong>.</li>
+          <li><strong>Ajoutez votre véhicule dans MICROBike.</strong> Ouvrez l’onglet <strong>Scooter</strong> (ou touchez l’icône Bluetooth en haut à droite), ouvrez <strong>MOTO CONNECT</strong> et ajoutez votre véhicule (recherche jusqu’à 15 secondes).</li>
+          <li><strong>Sélectionnez le YCCU détecté.</strong> Il est enregistré (jusqu’à 3 véhicules) et MICROBike se connecte. Par la suite, reconnectez-vous en un geste depuis la barre compacte en bas du <strong>Cockpit</strong>.</li>
+          <li><strong>Vérifiez l’écran TFT.</strong> Après authentification, l’écran d’attente MICROBike apparaît puis laisse place à la carte AA ou OSM.</li>
         </ol>
 
         <div class="shot-grid shot-grid--2">
-          <!-- SCREENSHOT: manual/images/08-bluetooth-parowanie-yccu.png -->
           <figure class="shot">
             <img src="images/08-bluetooth-parowanie-yccu.png"
-                 alt="Module YCCU appairé dans les paramètres Bluetooth d’Android"
+                 alt="Module YCCU appairé dans les réglages Bluetooth d’Android"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 08</span>
               <code class="shot-file">images/08-bluetooth-parowanie-yccu.png</code>
-              <span class="shot-desc">Paramètres Bluetooth d’Android montrant l’appareil “YCCU...” appairé.</span>
+              <span class="shot-desc">Réglages Bluetooth Android montrant un module « YCCU... » appairé.</span>
             </div>
-            <figcaption><strong>Étape 3.1.</strong> Module <strong>YCCU</strong> appairé en Bluetooth.</figcaption>
+            <figcaption><strong>Étape 3.1.</strong> Module <strong>YCCU</strong> appairé dans Bluetooth Android.</figcaption>
           </figure>
 
-          <!-- SCREENSHOT: manual/images/09-moto-connect-polaczono.png -->
           <figure class="shot">
             <img src="images/09-moto-connect-polaczono.png"
-                 alt="Carte MOTO CONNECT dans MICROBike avec véhicule connecté"
+                 alt="Carte Moto Connect dans MICROBike avec un véhicule YCCU connecté"
                  loading="lazy">
             <div class="shot-placeholder" hidden>
               <span class="shot-badge">Capture 09</span>
               <code class="shot-file">images/09-moto-connect-polaczono.png</code>
-              <span class="shot-desc">Carte “MOTO CONNECT” avec véhicule enregistré et statut “Connected”.</span>
+              <span class="shot-desc">Carte MOTO CONNECT avec véhicule YCCU connecté.</span>
             </div>
-            <figcaption><strong>Étape 3.4.</strong> Véhicule connecté dans <strong>MOTO CONNECT</strong>.</figcaption>
+            <figcaption><strong>Étape 3.4.</strong> Véhicule connecté dans la carte <strong>MOTO CONNECT</strong>.</figcaption>
           </figure>
         </div>
 
-        <p class="tip"><strong>Prêt à rouler !</strong> Avant votre premier trajet, choisissez votre application de navigation dans l’aperçu Android Auto (Google Maps, Waze, etc.), testez <kbd>CENTRE</kbd> et activez si souhaité <strong>Auto-start with ignition</strong>.</p>
+        <p class="tip"><strong>Prêt à rouler !</strong> Avant le premier trajet en mode AA, choisissez votre application de cartes dans l’aperçu (Google Maps, Waze, etc.), calibrez le point de centrage via l’icône de viseur et activez éventuellement l’<strong>Auto-start au contact</strong>.</p>
       </section>
 
       <p class="part-heading">Partie 2 · Guide détaillé des fonctions</p>
 
       <section id="osm-navigation">
         <h2>Navigation OpenStreetMap (OSM)</h2>
-        <p>Touchez <kbd>&gt;&gt; OSM</kbd> dans l’en-tête ou sélectionnez OpenStreetMap dans les paramètres de la source cartographique. OSM utilise Internet pour charger la carte, chercher des lieux et calculer les itinéraires. Vous pouvez l’utiliser sur le téléphone et l’afficher sur le compteur une fois Moto Connect connecté.</p>
+        <p>Touchez le bouton <kbd>OSM</kbd> dans l’en-tête de navigation du Cockpit (ou <kbd>AA</kbd> pour revenir) ou sélectionnez <strong>OpenStreetMap</strong> dans <strong>Réglages → Source de carte</strong>. OSM fonctionne sans Android Auto et utilise Internet pour les cartes vectorielles, la recherche et le calcul d’itinéraire, sur le téléphone comme sur le TFT.</p>
         <ol class="steps">
-          <li>Autorisez la position précise. Recherchez une destination ou choisissez un lieu enregistré, un point sur la carte ou une station-service. Choisissez un résultat et un profil, puis touchez <kbd>Démarrer</kbd>.</li>
-          <li>Les indications s’affichent à l’écran. Les instructions vocales nécessitent une voix système installée pour la langue choisie. Utilisez la commande d’arrêt du guidage pour terminer le trajet.</li>
+          <li><strong>Choisissez une destination.</strong> Autorisez la position précise. Saisissez une adresse, choisissez une recherche récente, touchez la carte ou utilisez les raccourcis (<em>Carburant, Domicile, Travail, Favoris</em>). Vous pouvez aussi suivre n’importe quelle trace GPX enregistrée ou importée (jusqu’à 9 points clés, dans les deux sens).</li>
+          <li><strong>Choisissez le profil et démarrez.</strong> Sélectionnez le profil d’itinéraire et lancez le guidage. En cours de route, vous pouvez ajouter une station-service proche en étape intermédiaire à tout moment.</li>
+          <li><strong>Guidage TFT et voix.</strong> Sur le TFT, OSM affiche de grandes flèches vectorielles (mises en évidence avant le virage), les thèmes jour et nuit (avec bâtiments 3D la nuit), masque le tronçon déjà parcouru et alimente les vues natives Yamaha <strong>Virages</strong>, <strong>Multi-virages</strong> et ETA. Le guidage vocal nécessite une voix système installée.</li>
         </ol>
 
-        <!-- SCREENSHOT: manual/images/19-osm-nawigacja.png -->
         <figure class="shot">
           <img src="images/19-osm-nawigacja.png"
-               alt="Mode Navigation OpenStreetMap (OSM) dans MICROBike avec carte, recherche de destination et recherches récentes"
+               alt="Mode Navigation OpenStreetMap (OSM) dans l’onglet Cockpit de MICROBike"
                loading="lazy">
           <div class="shot-placeholder" hidden>
             <span class="shot-badge">Capture 19</span>
             <code class="shot-file">images/19-osm-nawigacja.png</code>
-            <span class="shot-desc">Carte “NAVIGATION OSM” avec vue OpenStreetMap, recherche de destination et recherches récentes.</span>
+            <span class="shot-desc">Carte Navigation OSM dans le Cockpit avec carte vectorielle, commandes et recherche.</span>
           </div>
-          <figcaption>Navigation intégrée <strong>OpenStreetMap (OSM)</strong> avec recherche de destination et recherches récentes.</figcaption>
+          <figcaption>Navigation intégrée <strong>OpenStreetMap (OSM)</strong> avec bascule <kbd>AA</kbd>, barre de commande et recherche.</figcaption>
         </figure>
       </section>
 
       <section id="ride-routes">
-        <h2>Itinéraires et fichiers GPX</h2>
-        <p>Développez <strong>ITINÉRAIRES</strong> pour enregistrer un trajet en mode AA ou OSM. Vous pouvez activer l’enregistrement automatique pendant la conduite avec le compteur connecté et le GPS actif. L’enregistrement continue avec l’écran verrouillé.</p>
-        <p>Les enregistrements sont regroupés par date. Ouvrez la carte ou exportez un trajet ou tous ceux d’une journée. Ouvrez un fichier GPX depuis le menu de partage Android ou depuis vos fichiers. Vérifiez l’aperçu avant de l’ajouter aux itinéraires importés.</p>
+        <h2>Trajets et fichiers GPX</h2>
+        <p>Ouvrez l’onglet <strong>Trajets</strong> puis <strong>TRAJETS</strong> pour enregistrer vos parcours GPS en mode AA ou OSM. Vous pouvez enregistrer manuellement ou activer l’<strong>enregistrement automatique</strong> (démarre après 5 s au-dessus de ~11 km/h et s’arrête à la déconnexion, coupure du contact, arrêt du GPS ou après 5 min d’arrêt). Le fichier GPX 1.1 est écrit de manière atomique en roulant, même écran verrouillé.</p>
+        <p>Le calendrier regroupe les trajets par date (conserve les 3 derniers enregistrements manuels et les 7 dernières dates automatiques). Vous pouvez aussi importer des fichiers GPX depuis le téléphone ou le menu <em>Partager</em> d’Android (jusqu’à 8 Mio et 100 000 points ; aperçu routier calculé pour les traces clairsemées). Chaque trajet, journée ou GPX importé propose : <strong>naviguer dans OSM</strong> (Départ → Arrivée ou Arrivée → Départ), <strong>voir sur la carte</strong>, <strong>enregistrer le GPX</strong> et <strong>ouvrir dans une autre appli de cartes</strong>.</p>
 
-        <!-- SCREENSHOT: manual/images/18-trasy-gpx.png -->
         <figure class="shot">
           <img src="images/18-trasy-gpx.png"
-               alt="Section ROUTES dans MICROBike avec enregistrement de trajets, mode automatique et import GPX"
+               alt="Onglet Trajets dans MICROBike avec Lieux, enregistrement automatique, enregistrement manuel et calendrier"
                loading="lazy">
           <div class="shot-placeholder" hidden>
             <span class="shot-badge">Capture 18</span>
             <code class="shot-file">images/18-trasy-gpx.png</code>
-            <span class="shot-desc">Carte “ROUTES” avec enregistrement automatique, Record ride et Import GPX.</span>
+            <span class="shot-desc">Onglet « Trajets » avec Lieux, enregistrement auto/manuel, calendrier et import GPX.</span>
           </div>
-          <figcaption>Enregistrement des trajets, enregistrement automatique en option et import <strong>GPX</strong> dans <strong>ROUTES</strong>.</figcaption>
+          <figcaption>Onglet <strong>Trajets</strong> : accès rapide aux <strong>Lieux</strong>, enregistrement auto/manuel, calendrier et import <strong>GPX</strong>.</figcaption>
         </figure>
       </section>
 
       <section id="stream-calibration">
-        <h2>Mode Android Auto et calibration tactile</h2>
-        <p>La carte <strong>NAVIGATION AA</strong> affiche l’interface interactive Android Auto. En haut de l’application, deux voyants indiquent l’état : le <strong>point</strong> pour Android Auto et l’<strong>icône Bluetooth</strong> pour le compteur Yamaha (cyan = connecté, ambre = connexion/tentative, rouge = erreur, gris = déconnecté).</p>
+        <h2>Cockpit, mode Android Auto et calibration tactile</h2>
+        <p>L’onglet <strong>Cockpit</strong> est l’écran principal de conduite. En haut se trouve la carte interactive <strong>NAVIGATION AA</strong>, juste en dessous (en mode AA) la barre horizontale de <strong>destinations rapides en 1 clic</strong> (Domicile, Travail, Carburant, Favoris et raccourci <code>[P]</code> du dernier stationnement) et en bas une <strong>barre compacte Moto Connect</strong> indiquant l’état du compteur, la tension batterie et un bouton rapide Connecter/Déconnecter.</p>
+        <p>En haut à droite de l’app, la pastille <strong>AA / OSM</strong> indique l’état de la projection (touchez pour revenir au Cockpit) et l’<strong>icône Bluetooth</strong> l’état du compteur Yamaha (touchez pour ouvrir l’onglet Scooter).</p>
 
-        <p>Les flèches ↑ et ↓ et le second microphone se trouvent dans la section dépliable d’aperçu du compteur. Certaines captures montrent une présentation antérieure.</p>
-        <h3>Boutons sous l’aperçu</h3>
+        <h3>Commandes sous l’aperçu</h3>
         <dl class="controls">
-          <dt>Plein écran</dt>
-          <dd>Affiche l’aperçu interactif en plein écran (avec rotation de l’écran sans couper le flux). Quittez via <strong>Close full-screen view</strong>.</dd>
-          <dt>Application de cartes</dt>
-          <dd>Ouvre sur le téléphone l’application cartographique choisie dans les paramètres.</dd>
-          <dt>Microphone</dt>
-          <dd>Déclenche l’assistant vocal Android Auto.</dd>
-          <dt><kbd>START</kbd> / <kbd>STOP</kbd> / <kbd>SET</kbd></dt>
-          <dd><strong>START</strong> relance la connexion Android Auto, <strong>STOP</strong> arrête manuellement la projection et <strong>SET</strong> ouvre les paramètres Android Auto. En cas de coupure imprévue, MICROBike tente automatiquement jusqu’à 3 reconnexions (<kbd>STOP</kbd> manuel annule la reprise).</dd>
-          <dt><kbd>CENTRER</kbd></dt>
-          <dd>Appuie aux coordonnées enregistrées du bouton boussole/recentrage sur la carte.</dd>
-          <dt><kbd>Calibrer le centrage</kbd></dt>
-          <dd>Lance la calibration : appuyez dessus puis touchez l’icône de recentrage/boussole dans l’aperçu actif. Recalibrez après un changement d’application de carte ou de <strong>DPI</strong>.</dd>
+          <dt>Ligne 1 : Plein écran · <kbd>GM</kbd> · <kbd>↑</kbd> · <kbd>↓</kbd> · Microphone</dt>
+          <dd>
+            <ul>
+              <li><strong>Plein écran</strong> — affiche l’aperçu interactif en plein écran (avec prise en charge tactile et rotation sans coupure).</li>
+              <li><kbd>GM</kbd> — ouvre Google Maps (ou l’appli de cartes choisie) sur le téléphone.</li>
+              <li><kbd>↑</kbd> et <kbd>↓</kbd> — flèches virtuelles reproduisant exactement les gestes du guidon.</li>
+              <li><strong>Microphone</strong> — lance l’assistant vocal (Android Auto ou l’assistant système en OSM).</li>
+            </ul>
+          </dd>
+          <dt>Ligne 2 (mode AA) : <kbd>START</kbd> / <kbd>STOP</kbd> · <kbd>SET</kbd> · Viseur · <kbd>?</kbd></dt>
+          <dd>
+            <ul>
+              <li><kbd>START</kbd> / <kbd>STOP</kbd> — bouton contextuel pour démarrer ou arrêter manuellement la projection AA (jusqu’à 3 tentatives de récupération auto en cas de coupure imprévue ; <kbd>STOP</kbd> manuel annule la reprise).</li>
+              <li><kbd>SET</kbd> — ouvre les réglages Android Auto.</li>
+              <li><strong>Icône viseur (Calibrer le centrage)</strong> — active la calibration (encadrement ambre) : touchez le bouton boussole/recentrage sur la carte pour enregistrer ses coordonnées. À refaire après changement d’appli de carte ou de <strong>DPI</strong>.</li>
+              <li><kbd>?</kbd> — ouvre la légende intégrée de tous les boutons et icônes.</li>
+            </ul>
+          </dd>
         </dl>
 
-        <!-- SCREENSHOT: manual/images/10-kalibracja-wysrodkuj.png -->
         <figure class="shot">
           <img src="images/10-kalibracja-wysrodkuj.png"
-               alt="Boutons de contrôle et calibration CENTRE dans MICROBike"
+               alt="Carte Navigation AA en mode calibration du point de centrage"
                loading="lazy">
           <div class="shot-placeholder shot-placeholder--wide" hidden>
             <span class="shot-badge">Capture 10</span>
             <code class="shot-file">images/10-kalibracja-wysrodkuj.png</code>
-            <span class="shot-desc">Carte “NAVIGATION STREAM” avec la rangée de boutons et “Set the map centre point”.</span>
+            <span class="shot-desc">Carte Navigation AA en mode calibration avec les deux lignes de commandes.</span>
           </div>
-          <figcaption>Commandes à l’écran et calibration du point <strong>CENTRE</strong>.</figcaption>
+          <figcaption>Carte Navigation AA en mode actif de <strong>calibration du centrage</strong> (icône viseur).</figcaption>
         </figure>
       </section>
 
       <section id="cluster-display">
-        <h2>Aperçu compteur et affichage sur l’écran TFT</h2>
-        <p>La carte <strong>INSTRUMENT CLUSTER PREVIEW</strong> reflète fidèlement l’image envoyée au TFT de votre Yamaha NMAX. Touchez l’aperçu pour l’ouvrir en plein écran.</p>
+        <h2>Aperçu du compteur et affichage sur l’écran TFT Yamaha</h2>
+        <p>En haut de l’onglet <strong>Scooter</strong>, la carte d’<strong>aperçu du compteur</strong> est ouverte par défaut et montre le cadre exact envoyé au TFT du Yamaha NMAX, avec les touches virtuelles <kbd>↑</kbd>, <kbd>↓</kbd> et micro en dessous. Touchez l’aperçu pour l’agrandir en plein écran.</p>
 
         <dl class="features">
           <dt>Écran d’attente MICROBike</dt>
-          <dd>Lorsque le compteur est authentifié mais qu’Android Auto n’envoie pas encore d’image (ou que la projection est arrêtée), l’écran TFT affiche le bandeau d’attente MICROBike jusqu’à la première image carte.</dd>
+          <dd>Lorsque le compteur est authentifié mais que la source choisie (AA ou OSM) n’envoie pas encore d’image ou est arrêtée, l’écran d’attente MICROBike s’affiche puis disparaît dès la première image carte.</dd>
 
-          <dt>Barre latérale de télémétrie (alimentation)</dt>
-          <dd>Dans la marge gauche, au-dessus et au-dessous des flèches d’origine du compteur :
-            <ul>
-              <li><strong>En haut — tension de la batterie du scooter</strong>, ex. <code>14.1V</code> (ou <code>--.-V</code> blanc sans mesure récente).</li>
-              <li><strong>En bas — batterie du téléphone</strong>, ex. <code>82%</code> (vert en niveau normal ; éclair jaune à gauche pendant la charge ; <code>--%</code> blanc si indisponible).</li>
-              <li>Sous le seuil configuré la couleur change ; en alerte critique l’indicateur <strong>clignote en rouge toutes les 0,5 s</strong> (voir <a href="#battery-alerts">Batterie et alertes</a>).</li>
-            </ul>
-          </dd>
+          <dt>Barre latérale gauche (énergie)</dt>
+          <dd>Affiche en haut la <strong>tension batterie du scooter</strong> (ex. <code>14.1V</code>) et en bas le <strong>niveau de batterie du téléphone</strong> (ex. <code>82%</code>, vert normal, éclair jaune en charge). En situation critique, l’indicateur <strong>clignote en rouge toutes les 0,5 s</strong>.</dd>
 
           <dt>Carte OSD contextuelle (coin supérieur droit)</dt>
-          <dd>En modes <strong>MEDIA</strong>, <strong>MENU</strong> et <strong>CALL</strong>, une carte compacte rappelle l’action de <kbd>↑</kbd> et <kbd>↓</kbd>. En appel actif, elle affiche l’état réel du micro Android : <strong>MIC</strong> cyan (actif), micro barré rouge (coupé) ou <strong>MIC ?</strong> gris (inconnu). Chaque action carte affiche une confirmation pendant 2 secondes.</dd>
+          <dd>En mode <strong>MEDIA</strong>, <strong>MENU</strong> ou <strong>APPEL</strong>, indique l’action actuelle de <kbd>↑</kbd> et <kbd>↓</kbd>. Les changements de volume affichent une <strong>barre de volume à 12 segments</strong>. Avec la télémétrie MICROBike active, les appels entrants peuvent aussi utiliser l’écran natif Yamaha (au choix dans Réglages) et les notifications choisies apparaissent dans la liste native <strong>Messages</strong> du compteur.</dd>
 
-          <dt>Barre de statut inférieure du compteur</dt>
-          <dd>Remplace le texte d’origine sous la carte par une télémétrie contextuelle :
-            <ul>
-              <li><strong>Modes MAP et MENU :</strong> temps de roulage (<code>Time:</code> au-dessus de 2 km/h) et vitesse moyenne (<code>Avg:</code>). Vide si le GPS téléphone est coupé.</li>
-              <li><strong>Mode MEDIA :</strong> statut <code>[PLAY]</code> / <code>[PAUSE]</code> et titre du morceau (nécessite l’Accès aux notifications).</li>
-              <li><strong>Mode CALL :</strong> nom ou numéro de l’appelant et durée d’appel, ou alerte d’appel entrant.</li>
-              <li><strong>Alerte défaut de charge (priorité absolue) :</strong> avec GPS &gt;30 km/h et tension &lt;13,8 V, affiche <strong><code>! NOT CHARGING.</code></strong> avec le voltage mesuré.</li>
-            </ul>
-          </dd>
+          <dt>Barre inférieure de statut</dt>
+          <dd>Affiche le temps de conduite et la vitesse moyenne en <strong>CARTE/MENU</strong>, <code>[PLAY]/[PAUSE]</code> et le titre en <strong>MEDIA</strong>, les infos d’appel en <strong>APPEL</strong>, et en priorité absolue <strong><code>! NOT CHARGING.</code></strong> au-dessus de 30 km/h si la tension passe sous 13,8 V.</dd>
         </dl>
 
-        <!-- SCREENSHOT: manual/images/11-podglad-licznika-tft.png -->
         <figure class="shot">
           <img src="images/11-podglad-licznika-tft.png"
-               alt="Aperçu de l’écran TFT Yamaha NMAX avec télémétrie et OSD"
+               alt="Aperçu du compteur TFT dans l’onglet Scooter"
                loading="lazy">
           <div class="shot-placeholder shot-placeholder--wide" hidden>
             <span class="shot-badge">Capture 11</span>
             <code class="shot-file">images/11-podglad-licznika-tft.png</code>
-            <span class="shot-desc">Aperçu TFT Yamaha NMAX : carte, barre latérale tension/batterie, carte OSD et barre inférieure.</span>
+            <span class="shot-desc">Aperçu du compteur TFT en haut de l’onglet Scooter avec touches virtuelles du guidon.</span>
           </div>
-          <figcaption>Affichage sur le TFT : carte, barre latérale d’alimentation, carte OSD et barre inférieure.</figcaption>
+          <figcaption>Aperçu du <strong>compteur TFT</strong> en haut de l’onglet <strong>Scooter</strong> avec touches virtuelles du guidon.</figcaption>
         </figure>
       </section>
 
       <section id="handlebar-osd">
         <h2>Commandes au guidon et modes OSD</h2>
-        <p>Les boutons physiques <kbd>↑</kbd> et <kbd>↓</kbd> du guidon (ainsi que les flèches virtuelles) gèrent les appuis simples, doubles et triples dans une fenêtre de <strong>650 ms</strong>, sur quatre modes contextuels.</p>
+        <p>Les touches physiques <kbd>↑</kbd> et <kbd>↓</kbd> du guidon (ainsi que les flèches à l’écran) reconnaissent les appuis simples, doubles et triples dans une fenêtre de <strong>650 ms</strong> selon quatre modes contextuels.</p>
 
         <div class="table-wrap">
           <table>
@@ -388,146 +390,179 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>MAP</strong> (par défaut)</td>
-                <td>Par défaut : <strong>Cycle zoom</strong> (+ / − / centrer)*</td>
-                <td>Par défaut : <strong>Back + centrer</strong>*</td>
-                <td>Mode de base</td>
+                <td><strong>CARTE</strong> (défaut, 1× fixes)</td>
+                <td><strong>Dézoomer</strong> (AA et OSM)</td>
+                <td><strong>Retour + centrer</strong> (AA) / <strong>Réinitialiser centre et zoom</strong> (OSM)</td>
+                <td>Mode principal</td>
               </tr>
               <tr>
                 <td><strong>MEDIA</strong></td>
-                <td>Piste suivante</td>
-                <td>Lecture / Pause</td>
-                <td>Après <strong>20 s</strong> d’inactivité → MAP</td>
+                <td>Piste suivante (3× : volume +12%)</td>
+                <td>Lecture / Pause (3× : volume −12%)</td>
+                <td>Après <strong>20 s</strong> d’inactivité → CARTE</td>
               </tr>
               <tr>
                 <td><strong>MENU</strong> (Accueil AA)</td>
-                <td>Élément suivant (rotary +1)</td>
-                <td>Valider (SELECT)</td>
-                <td>Après <strong>60 s</strong> ou en roulant → MAP</td>
+                <td>Élément suivant</td>
+                <td>Sélectionner</td>
+                <td>Après <strong>60 s</strong> ou au démarrage → CARTE</td>
               </tr>
               <tr>
-                <td><strong>CALL</strong> (entrant)</td>
+                <td><strong>APPEL</strong> (entrant)</td>
                 <td><strong>Décrocher</strong></td>
                 <td><strong>Refuser</strong></td>
-                <td>En fin d’appel → MAP</td>
+                <td>À la fin / refus → CARTE</td>
               </tr>
               <tr>
-                <td><strong>CALL</strong> (en cours)</td>
-                <td><strong>Couper / réactiver le micro</strong></td>
-                <td><strong>Raccrocher</strong></td>
-                <td>En fin d’appel → MAP</td>
+                <td><strong>APPEL</strong> (en cours)</td>
+                <td><strong>Volume +</strong> (+10% immédiatement)</td>
+                <td><strong>Volume −</strong> (−10% immédiatement)</td>
+                <td>À la fin de l’appel → CARTE</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p><small>* Les appuis simples (<kbd>↑ 1×</kbd> et <kbd>↓ 1×</kbd>) en mode <strong>MAP</strong> sont personnalisables dans les paramètres.</small></p>
+        <p><small>En mode <strong>CARTE</strong>, les appuis simples (<kbd>↑ 1×</kbd> et <kbd>↓ 1×</kbd>) sont fixes pour la carte sélectionnée afin de rester parfaitement prévisibles en roulant.</small></p>
 
-        <h3>Gestes globaux (actifs dans tous les modes)</h3>
+        <h3>Gestes globaux et personnalisables</h3>
         <dl class="controls">
-          <dt><kbd>↑</kbd> deux fois (2×)</dt>
-          <dd>Fait défiler les modes OSD : <strong>MAP → MEDIA → MENU → CALL</strong> (CALL n’apparaît que pendant un appel).</dd>
-          <dt><kbd>↓</kbd> deux fois (2×)</dt>
-          <dd>Lance l’<strong>assistant vocal (Voice)</strong> Android Auto.</dd>
+          <dt><kbd>↑</kbd> deux fois (2×) — fixe</dt>
+          <dd>Hors APPEL, fait défiler les modes OSD : <strong>CARTE → MEDIA → MENU → APPEL</strong> en AA (ou <strong>CARTE ↔ MEDIA</strong> en OSM).</dd>
+          <dt><kbd>↓</kbd> deux fois (2×) — personnalisable</dt>
+          <dd>Hors APPEL, exécute l’action choisie — par défaut l’<strong>Assistant vocal</strong> (partagé entre AA et OSM).</dd>
           <dt><kbd>↑</kbd> ou <kbd>↓</kbd> trois fois (3×)</dt>
-          <dd>Désactivés par défaut (<em>No action</em>). Vous pouvez leur attribuer une action globale ; cela ajoute un délai de 650 ms sur le double-clic correspondant.</dd>
+          <dd>En <strong>MEDIA</strong>, règlent le volume média par paliers de <strong>12%</strong> (avec barre 12 segments). En <strong>CARTE</strong> et <strong>MENU</strong>, ils sont désactivés par défaut (<em>Aucune action</em>) et personnalisables. Affecter un triple appui ajoute 650 ms de délai au double appui du même bouton.</dd>
         </dl>
 
-        <h3>Points clés</h3>
         <ul>
-          <li><strong>Cycle zoom (+ / − / centrer) :</strong> enchaîne zoom avant, zoom arrière, puis retour + centrage (réinitialisé après 10 s de pause).</li>
-          <li><strong>Mode MENU (à l’arrêt uniquement) :</strong> par sécurité, MENU n’est accessible qu’avec le <strong>GPS téléphone actif et 0 km/h confirmé</strong>. L’entrée ouvre l’accueil Android Auto ; démarrer, perdre le GPS ou le couper ramène automatiquement sur la carte.</li>
-          <li><strong>Personnalisation (<em>5. Handlebar buttons</em>) :</strong> modifiez 1× en mode MAP et les 3× globaux, avec réinitialisation par <kbd>Restore default buttons</kbd>.</li>
+          <li><strong>Cycle de zoom (affectable aux gestes personnalisés) :</strong> dézoomer, dézoomer encore, puis recentrer.</li>
+          <li><strong>Mode MENU (à l’arrêt uniquement, mode AA) :</strong> accessible seulement avec <strong>GPS téléphone actif et 0 km/h</strong>. Dès que vous repartez, l’écran revient à la carte.</li>
+          <li><strong>Personnalisation (Réglages → Avancé → Boutons du guidon) :</strong> affiche les gestes fixes de CARTE et permet de régler <kbd>↓ 2×</kbd>, <kbd>↑ 3×</kbd> et <kbd>↓ 3×</kbd>.</li>
         </ul>
 
-        <!-- SCREENSHOT: manual/images/12-przyciski-kierownicy.png -->
         <figure class="shot">
           <img src="images/12-przyciski-kierownicy.png"
-               alt="Section 5. Handlebar buttons dans les paramètres MICROBike"
+               alt="Section Boutons du guidon dans Réglages → Avancé"
                loading="lazy">
           <div class="shot-placeholder" hidden>
             <span class="shot-badge">Capture 12</span>
             <code class="shot-file">images/12-przyciski-kierownicy.png</code>
-            <span class="shot-desc">Section “5. Handlebar buttons” avec les gestes UP/DOWN 1×, 2×, 3×.</span>
+            <span class="shot-desc">Section « Boutons du guidon » dans Réglages → Avancé.</span>
           </div>
-          <figcaption>Personnalisation des gestes dans <strong>5. Handlebar buttons</strong>.</figcaption>
+          <figcaption>Personnalisation des gestes dans <strong>Réglages → Avancé → Boutons du guidon</strong>.</figcaption>
         </figure>
       </section>
 
       <section id="moto-connect">
-        <h2>Moto Connect et démarrage automatique au contact</h2>
+        <h2>Moto Connect et Auto-start au contact</h2>
         <h3>Moto Connect (véhicules enregistrés)</h3>
+        <p>La carte <strong>MOTO CONNECT</strong> se trouve dans l’onglet <strong>Scooter</strong> (avec accès rapide Connecter/Déconnecter en bas du <strong>Cockpit</strong>) :</p>
         <ul>
-          <li>Enregistrez jusqu’à <strong>3 modules YCCU</strong> et reconnectez-vous d’un simple geste.</li>
-          <li>Le bouton <kbd>X</kbd> retire le véhicule de MICROBike sans supprimer son appairage Bluetooth dans Android.</li>
-          <li><kbd>Disconnect</kbd> met fin à la connexion active (et désactive l’Auto-start éventuel).</li>
+          <li>Enregistrez jusqu’à <strong>3 véhicules YCCU</strong> et reconnectez-vous en un geste.</li>
+          <li><kbd>X</kbd> retire un véhicule de MICROBike sans supprimer son appairage Bluetooth Android.</li>
+          <li>Déconnecter met fin à la session active (et désactive l’Auto-start).</li>
         </ul>
 
-        <h3>Démarrage automatique au contact (<em>Auto-start with ignition</em>)</h3>
+        <h3>Auto-start au contact</h3>
+        <p>Dans <strong>MOTO CONNECT</strong> (et à l’étape 2 de l’assistant initial), activez la veille Bluetooth en arrière-plan pour connecter automatiquement votre scooter dès la mise du contact.</p>
         <ul>
-          <li><strong>Désactivé par défaut :</strong> choisissez un véhicule enregistré puis activez l’interrupteur.</li>
-          <li><strong>Fonctionnement :</strong> un service Bluetooth en arrière-plan avec notification réessaie environ toutes les 30 s (8 s max par tentative) ; les événements Bluetooth accélèrent la tentative suivante.</li>
-          <li><strong>Après redémarrage du téléphone :</strong> la veille reprend automatiquement après le premier déverrouillage (selon les règles batterie du système). Utilisez <kbd>Resume standby</kbd> si nécessaire.</li>
-          <li><strong>Prérequis en arrière-plan :</strong> le <strong>serveur d’unité principale Android Auto doit déjà tourner</strong>. La projection démarre après l’authentification YCCU.</li>
+          <li><strong>Désactivé par défaut :</strong> activez l’interrupteur après avoir choisi un véhicule enregistré.</li>
+          <li><strong>Fonctionnement :</strong> tente de se connecter toutes les ~30 s (max 8 s par essai), avec reprise accélérée lors des événements Bluetooth.</li>
+          <li><strong>Après redémarrage :</strong> reprend automatiquement après déverrouillage de l’écran, selon les règles de batterie du téléphone.</li>
+          <li><strong>Condition en mode AA :</strong> le <strong>serveur de l’unité principale Android Auto</strong> doit déjà être lancé. La projection en arrière-plan démarre après authentification du YCCU.</li>
         </ul>
-        <p class="callout"><strong>Important :</strong> appuyer sur <kbd>Disconnect</kbd> désactive l’Auto-start. Désactivez-le toujours avant d’ouvrir <strong>Yamaha MyRide</strong> ou <strong>StreetCross</strong>.</p>
+        <p class="callout"><strong>Important :</strong> une déconnexion manuelle coupe l’Auto-start. Désactivez-le avant d’ouvrir <strong>StreetCross</strong>. Pour utiliser <strong>Yamaha MyRide</strong> en parallèle, choisissez <strong>Usine / MyRide</strong> dans <strong>Scooter → TÉLÉMÉTRIE</strong>.</p>
 
-        <!-- SCREENSHOT: manual/images/13-autostart-po-zaplonie.png -->
         <figure class="shot">
           <img src="images/13-autostart-po-zaplonie.png"
-               alt="Carte Auto-start with ignition dans MICROBike"
+               alt="Carte Moto Connect et Auto-start au contact dans l’onglet Scooter"
                loading="lazy">
           <div class="shot-placeholder shot-placeholder--wide" hidden>
             <span class="shot-badge">Capture 13</span>
             <code class="shot-file">images/13-autostart-po-zaplonie.png</code>
-            <span class="shot-desc">Carte “Auto-start with ignition” activée avec un scooter YCCU sélectionné.</span>
+            <span class="shot-desc">Carte MOTO CONNECT dans l’onglet Scooter avec le véhicule enregistré et l’Auto-start.</span>
           </div>
-          <figcaption>Reconnexion automatique au scooter enregistré dès la mise du contact.</figcaption>
+          <figcaption>Véhicule enregistré et <strong>Auto-start au contact</strong> dans <strong>Scooter → MOTO CONNECT</strong>.</figcaption>
         </figure>
       </section>
 
       <section id="display-settings">
-        <h2>Affichage, applications de carte, thème et DPI</h2>
+        <h2>Réglages, thèmes de l’application, affichage et DPI</h2>
+        <p>L’onglet <strong>Réglages</strong> rassemble les préférences quotidiennes en haut et regroupe les options techniques Android Auto et guidon dans la section dépliable <strong>Avancé</strong>.</p>
+
+        <h3>Réglages quotidiens</h3>
         <dl class="features">
-          <dt>1. Mode d’affichage sur le scooter (<em>Scooter display mode</em>)</dt>
-          <dd><strong>No dock</strong> (par défaut) masque la barre d’applications gauche d’Android Auto pour maximiser la carte sur le TFT ; <strong>Full screen</strong> conserve toute l’interface avec sa barre latérale.</dd>
+          <dt>Lancer l’assistant</dt>
+          <dd>Rouvre à tout moment l’assistant de première configuration en 4 étapes (AA, Moto Connect, GPS, Départ).</dd>
 
-          <dt>2. Application de cartes sur le téléphone</dt>
-          <dd>L’application de navigation affichée sur le scooter se choisit dans le menu Android Auto. L’option <strong>Also open the map app on your phone</strong> peut ouvrir automatiquement sur le téléphone une application installée prise en charge (<strong>Google Maps, Yanosik, Waze, Organic Maps, OsmAnd, OsmAnd+</strong>) lors de la connexion Android Auto, sans changer la carte active sur le scooter.</dd>
+          <dt>Source de carte</dt>
+          <dd>Choisissez entre <strong>Android Auto</strong> et <strong>OpenStreetMap</strong> intégré (également basculable depuis le Cockpit).</dd>
 
-          <dt>3. Luminosité / Thème jour-nuit (<em>Brightness</em>)</dt>
-          <dd>Choisissez <strong>Light</strong> (jour), <strong>Dark</strong> (nuit) ou <strong>Auto</strong>, qui calcule localement l’aube et le crépuscule civils à partir de la dernière position GPS et de l’heure du téléphone toutes les 10 minutes (hors ligne ; nécessite Position précise).</dd>
+          <dt>Luminosité (thème jour / nuit de la carte)</dt>
+          <dd><strong>Clair</strong>, <strong>Sombre</strong> (en OSM : style nuit avec bâtiments 3D) ou <strong>Auto</strong> (calcule localement l’aube et le crépuscule civil selon la position GPS et l’horloge, hors ligne ; nécessite la position précise).</dd>
 
-          <dt>4. Densité d’affichage (<em>Display density · DPI</em>)</dt>
-          <dd>Choisissez entre <strong>120, 140, 160 (par défaut) et 180 DPI</strong>. Un DPI élevé agrandit boutons et textes ; un DPI bas élargit la carte. La modification reconnecte brièvement Android Auto : vérifiez ensuite la calibration de <strong>CENTRE</strong>.</dd>
+          <dt>Thème de l’application</dt>
+          <dd>Cinq habillages inspirés de Yamaha : <strong>Avio Blue</strong> (par défaut), <strong>MICROBike Cyan</strong>, <strong>Crystal Graphite</strong>, <strong>Ceramic Grey</strong> (clair) et <strong>Dark Magma</strong>.</dd>
+
+          <dt>Unités de vitesse</dt>
+          <dd>Basculez entre <strong>km/h</strong> et <strong>mph</strong> (statistiques GPS, 0–100 km/h / 0–60 mph et barre inférieure du compteur).</dd>
+
+          <dt>Appels entrants et Messages sur le tableau de bord</dt>
+          <dd>Avec la télémétrie MICROBike active, choisissez entre <strong>Superposition OSD</strong> et <strong>Écran natif</strong> Yamaha pour les appels entrants. Dans <strong>Messages sur le tableau de bord</strong>, cochez les applis (SMS/MMS/RCS, WhatsApp, Messenger, Signal, Telegram) à relayer vers la liste native des messages du compteur (désactivé par défaut ; nécessite l’Accès aux notifications).</dd>
+
+          <dt>Alertes d’alimentation et version complète</dt>
+          <dd>Seuils batterie téléphone (10–50%) et scooter (12,0–12,5 V), ainsi que la gestion de l’essai gratuit de 14 jours ou du déverrouillage unique Google Play (codes promo pris en charge).</dd>
         </dl>
 
-        <!-- SCREENSHOT: manual/images/14-ustawienia-obrazu-dpi.png -->
+        <figure class="shot">
+          <img src="images/22-ustawienia-glowne.png"
+               alt="Onglet Réglages dans MICROBike : assistant, source de carte, luminosité et thème Avio Blue"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Capture 22</span>
+            <code class="shot-file">images/22-ustawienia-glowne.png</code>
+            <span class="shot-desc">Haut de l’onglet Réglages : assistant, source de carte, luminosité et thème de l’app.</span>
+          </div>
+          <figcaption>Options quotidiennes dans <strong>Réglages</strong> : assistant, source de carte, luminosité et thèmes Yamaha.</figcaption>
+        </figure>
+
+        <h3>Section « Avancé »</h3>
+        <dl class="features">
+          <dt>Mode d’affichage sur le scooter (Android Auto)</dt>
+          <dd><strong>Sans barre latérale</strong> (par défaut, recadre la barre gauche d’AA pour maximiser la carte) ou <strong>Plein écran</strong> (conserve toute l’interface AA proportionnellement).</dd>
+
+          <dt>Densité d’affichage (DPI)</dt>
+          <dd>Choisissez <strong>120, 140, 160 (défaut) ou 180 DPI</strong>. Une valeur plus élevée agrandit textes et boutons ; une valeur plus basse affiche plus de carte. Vérifiez ensuite la calibration du centrage.</dd>
+
+          <dt>Boutons du guidon et Carte sur le téléphone</dt>
+          <dd>Configuration des gestes 2×/3× et option d’ouverture automatique de votre appli de navigation (Google Maps, Waze, Yanosik, Organic Maps, OsmAnd, OsmAnd+) sur le téléphone lors de la connexion Android Auto.</dd>
+        </dl>
+
         <figure class="shot">
           <img src="images/14-ustawienia-obrazu-dpi.png"
-               alt="Paramètres mode d’affichage, thème et densité DPI"
+               alt="Section Avancé dans Réglages : mode d’affichage et curseur DPI"
                loading="lazy">
           <div class="shot-placeholder" hidden>
             <span class="shot-badge">Capture 14</span>
             <code class="shot-file">images/14-ustawienia-obrazu-dpi.png</code>
-            <span class="shot-desc">Carte SETTINGS : No dock / Full screen, Brightness (Light / Dark / Auto) et curseur DPI (120–180).</span>
+            <span class="shot-desc">Section « Avancé » ouverte avec mode d’affichage et curseur DPI (120–180).</span>
           </div>
-          <figcaption>Mode d’affichage, thème jour/nuit et densité <strong>DPI</strong>.</figcaption>
+          <figcaption>Section <strong>Avancé</strong> : mode d’affichage sur le scooter et curseur de densité <strong>DPI</strong>.</figcaption>
         </figure>
       </section>
 
       <section id="saved-places">
-        <h2>Domicile, Travail, Favoris et partage Google Maps</h2>
-        <p>En mode AA, le menu du compteur ouvre les destinations dans Google Maps. En mode OSM, la navigation intégrée gère les lieux enregistrés et les stations-service. Enregistrez les adresses dans LIEUX.</p>
+        <h2>Lieux : Domicile, Travail, Favoris et dernier stationnement</h2>
+        <p>Retrouvez tous vos lieux dans <strong>Trajets → LIEUX</strong> et lancez-les en un geste depuis la <strong>barre de destinations rapides</strong> du <strong>Cockpit</strong> (en mode AA). En mode AA ils s’ouvrent dans Google Maps ; en mode OSM la navigation intégrée prend le relais.</p>
 
-        <h3>Enregistrer un lieu directement depuis Google Maps</h3>
+        <h3>Le plus simple : partager depuis Google Maps</h3>
         <ol class="steps">
-          <li>Ouvrez un lieu ou un repère dans <strong>Google Maps</strong>.</li>
-          <li>Appuyez sur <strong>Partager</strong> puis choisissez <strong>MICROBike</strong>.</li>
-          <li>Sélectionnez <strong>Save as Home</strong> (Domicile), <strong>Save as Work</strong> (Travail), <strong>Add to favourites</strong> (jusqu’à 5 Favoris) ou <strong>Navigate to this place</strong>.</li>
+          <li>Ouvrez un lieu ou repère dans <strong>Google Maps</strong>.</li>
+          <li>Touchez <strong>Partager</strong> puis choisissez <strong>MICROBike</strong>.</li>
+          <li>Modifiez le nom si besoin puis choisissez <strong>Enregistrer comme Domicile</strong>, <strong>Travail</strong>, <strong>Ajouter aux favoris</strong> (jusqu’à 5) ou <strong>Naviguer</strong> immédiatement.</li>
         </ol>
 
-        <!-- SCREENSHOT: manual/images/15-google-maps-udostepnij.png -->
         <figure class="shot">
           <img src="images/15-google-maps-udostepnij.png"
                alt="Écran de lieu partagé depuis Google Maps dans MICROBike"
@@ -535,47 +570,65 @@
           <div class="shot-placeholder" hidden>
             <span class="shot-badge">Capture 15</span>
             <code class="shot-file">images/15-google-maps-udostepnij.png</code>
-            <span class="shot-desc">Écran “PLACE FROM GOOGLE MAPS” après Partager → MICROBike.</span>
+            <span class="shot-desc">Écran après Partager depuis Google Maps → MICROBike.</span>
           </div>
-          <figcaption>Enregistrement rapide d’une destination depuis Google Maps.</figcaption>
+          <figcaption>Enregistrer une destination depuis Google Maps vers Domicile, Travail ou Favoris.</figcaption>
         </figure>
 
-        <h3>Utilisation depuis l’application et le menu du compteur</h3>
+        <h3>Menu du compteur et position de stationnement</h3>
         <ul>
-          <li><strong>Domicile et Travail :</strong> aussi modifiables dans les Paramètres (<kbd>Ride home</kbd> / <kbd>Ride to work</kbd>) et accessibles depuis le menu du compteur.</li>
-          <li><strong>Favoris (5 max) :</strong> nom et adresse synchronisés dans le menu <em>Favoris</em> du compteur (sans calcul de distance ni d’orientation dans la liste).</li>
-          <li><strong>Station-service la plus proche (<em>Nearest petrol station</em>) :</strong> lance la recherche des stations-service proches dans Google Maps, y compris depuis le compteur.</li>
-          <li><strong>Arrêt d’itinéraire :</strong> la commande d’arrêt du compteur demande à Google Maps de quitter la navigation en cours.</li>
+          <li><strong>Domicile et Travail :</strong> accessibles depuis le Cockpit, Trajets → LIEUX et le menu <em>Domicile / Travail</em> du compteur Yamaha.</li>
+          <li><strong>Favoris (max 5) et stations-service :</strong> vos favoris complets ainsi que jusqu’à 5 stations proches réelles s’affichent sur le compteur avec la <strong>distance</strong> et la <strong>direction</strong> calculées par rapport au GPS actuel.</li>
+          <li><strong>Dernière position de stationnement <code>[P]</code> :</strong> avec la télémétrie MICROBike active, l’application mémorise automatiquement votre place à la coupure du contact (si le signal GPS est précis). Le raccourci <strong><code>[P]</code></strong> ouvre une carte avec l’icône du scooter et un itinéraire piéton pour le retrouver.</li>
+          <li><strong>Arrêter l’itinéraire :</strong> depuis le compteur arrête le guidage OSM ou demande à Google Maps de quitter la navigation.</li>
         </ul>
-        <p class="tip"><strong>Astuce :</strong> accordez <strong>Affichage par-dessus d’autres applis</strong> pour lancer les itinéraires du compteur lorsque MICROBike tourne en arrière-plan. Si Google Maps a déjà un itinéraire actif ne pouvant être fermé automatiquement, arrêtez-le manuellement pour éviter que la nouvelle destination ne soit ajoutée en étape.</p>
       </section>
 
       <section id="gps-stats">
-        <h2>Vitesse GPS et statistiques de trajet</h2>
-        <p>La carte <strong>GPS</strong> utilise le GPS du téléphone (activé automatiquement une fois la position précise accordée ; toute désactivation manuelle via <kbd>Phone GPS</kbd> est mémorisée).</p>
+        <h2>GPS, statistiques de trajet et angle d’inclinaison</h2>
+        <p>La carte <strong>GPS, STATISTIQUES</strong> de l’onglet <strong>Scooter</strong> utilise le GPS et les capteurs du téléphone (activée par défaut après autorisation de la position précise).</p>
         <ul>
-          <li><strong>Vitesse vers Android Auto :</strong> les mesures récentes (≤5 s) sont transmises à Android Auto pour adapter automatiquement le zoom de la carte. Une perte de signal n’est jamais envoyée comme 0 km/h.</li>
-          <li><strong>Statistiques dans la barre inférieure :</strong> calcule le <strong>temps de roulage</strong> (&gt;2 km/h) et la <strong>vitesse moyenne</strong> dans tous les modes OSD. Remise à zéro via <kbd>Reset ride statistics</kbd>.</li>
-          <li><strong>Sécurité MENU et contrôle de charge :</strong> déverrouille MENU à 0 km/h et active l’alerte de charge au-dessus de 30 km/h.</li>
+          <li><strong>Vitesse et distance :</strong> distance parcourue, vitesse max (<code>Vmax</code>), vitesse moyenne en mouvement (<code>Vavg</code>), temps total, en mouvement (&gt;2 km/h) et à l’arrêt.</li>
+          <li><strong>Dynamique et inclinaison :</strong> chrono <code>0–100 km/h</code> (ou <code>0–60 mph</code>), accélération et freinage max (<code>g</code>), angle d’inclinaison en direct et max gauche/droite. Montez le téléphone droit face à la route, arrêtez-vous, touchez <kbd>Calibrer 0°</kbd> puis repartez avec le GPS actif.</li>
+          <li><strong>Altitude :</strong> altitude actuelle, <code>ALT min</code>, <code>ALT max</code> et dénivelé. Tout peut être remis à zéro à tout moment.</li>
+          <li><strong>Vitesse pour Android Auto, MENU et charge :</strong> transmet la vitesse récente (≤5 s) à Android Auto, déverrouille <strong>MENU</strong> uniquement à <strong>0 km/h</strong> et active l’alerte de défaut de charge au-dessus de <strong>30 km/h</strong>.</li>
         </ul>
+
+        <figure class="shot">
+          <img src="images/16-gps-i-akumulator.png"
+               alt="Carte GPS, Statistiques dans l’onglet Scooter avec Vitesse et distance et Dynamique et inclinaison"
+               loading="lazy">
+          <div class="shot-placeholder shot-placeholder--wide" hidden>
+            <span class="shot-badge">Capture 16</span>
+            <code class="shot-file">images/16-gps-i-akumulator.png</code>
+            <span class="shot-desc">Carte « GPS, STATISTIQUES » dans l’onglet Scooter : vitesse, distance, dynamique et inclinaison.</span>
+          </div>
+          <figcaption><strong>GPS, STATISTIQUES</strong> dans l’onglet <strong>Scooter</strong> : vitesse, distance, dynamique et inclinaison (altitude et remise à zéro en dessous).</figcaption>
+        </figure>
       </section>
 
       <section id="battery-alerts">
-        <h2>TÉLÉMÉTRIE · Batterie du scooter et alertes d’alimentation</h2>
-        <p>La carte <strong>SCOOTER BATTERY</strong> lit la tension de batterie (en volts) directement depuis le module CCU en Bluetooth Low Energy, <strong>sans avoir besoin du GPS</strong>.</p>
+        <h2>Télémétrie du véhicule, batterie et alertes d’alimentation</h2>
+        <p>La carte <strong>TÉLÉMÉTRIE</strong> de l’onglet <strong>Scooter</strong> communique avec le module CCU via Bluetooth Low Energy (<strong>sans nécessiter le GPS</strong> pour les paramètres véhicule).</p>
+
         <ul>
-          <li><strong>Mesure automatique :</strong> démarre 2 s après l’authentification du compteur puis se rafraîchit toutes les <strong>30 secondes</strong> (mesure valide pendant 10 minutes).</li>
-          <li><strong>Mesure manuelle :</strong> appuyez sur <kbd>Check voltage</kbd> avec le contact mis et Yamaha MyRide / StreetCross fermés.</li>
-          <li><strong>Seuils personnalisables</strong> (en bas de <em>SETTINGS</em>) : batterie téléphone 10%–50% (par défaut <strong>20%</strong> hors charge) et batterie scooter 12,0–12,5 V (par défaut <strong>12,4 V</strong>).</li>
+          <li><strong>Source de télémétrie (MICROBike vs Usine / MyRide) :</strong>
+            <ul>
+              <li><strong>MICROBike</strong> (défaut) — maintient une session CCU BLE continue après authentification : lit en direct tension batterie, tr/min (RPM), vitesse ECU, gaz %, pression admission/atmosphérique, températures moteur/air, ODO et codes DTC ; synchronise aussi l’horloge, la langue, la météo sur le compteur, les appels/messages natifs et détecte la coupure du contact (fin auto GPX et sauvegarde du stationnement).</li>
+              <li><strong>Usine / MyRide</strong> — stoppe immédiatement la session CCU BLE de MICROBike afin que <strong>Yamaha MyRide</strong> puisse rester connectée en arrière-plan sans coupure.</li>
+            </ul>
+          </li>
+          <li><strong>Lecture manuelle :</strong> hors session continue, appuyez sur <kbd>Lire les paramètres</kbd> contact mis et véhicule connecté.</li>
+          <li><strong>Seuils d’alerte personnalisés :</strong> dans <strong>Réglages → Alertes d’alimentation</strong>, réglez batterie téléphone (10–50%, défaut <strong>20%</strong>) et batterie scooter (12,0–12,5 V, défaut <strong>12,4 V</strong>).</li>
         </ul>
 
-        <h3>Alertes critiques clignotantes sur l’écran TFT</h3>
+        <h3>Alertes critiques clignotantes sur le TFT</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Situation</th>
-                <th>Déclencheur</th>
+                <th>Condition</th>
                 <th>Affichage TFT</th>
               </tr>
             </thead>
@@ -583,44 +636,43 @@
               <tr>
                 <td><strong>Batterie scooter critique</strong></td>
                 <td>Tension ≤ <strong>11,5 V</strong></td>
-                <td>L’indicateur de tension <span class="badge badge-warn">clignote en rouge</span> (toutes les 0,5 s).</td>
+                <td>L’indicateur <span class="badge badge-warn">clignote en rouge</span> (toutes les 0,5 s).</td>
               </tr>
               <tr>
                 <td><strong>Défaut de charge en roulant</strong></td>
-                <td>GPS &gt; <strong>30 km/h</strong> et tension &lt; <strong>13,8 V</strong></td>
-                <td>La tension <span class="badge badge-warn">clignote en rouge</span> et la barre inférieure affiche <strong><code>! NOT CHARGING.</code></strong>.</td>
+                <td>GPS récent &gt; <strong>30 km/h</strong> et tension &lt; <strong>13,8 V</strong></td>
+                <td>Tension <span class="badge badge-warn">clignote en rouge</span> et la barre inférieure affiche <strong><code>! NOT CHARGING.</code></strong>.</td>
               </tr>
               <tr>
                 <td><strong>Batterie téléphone critique</strong></td>
                 <td>Niveau ≤ <strong>10%</strong> (hors charge)</td>
-                <td>La batterie téléphone <span class="badge badge-warn">clignote en rouge</span> (toutes les 0,5 s).</td>
+                <td>L’indicateur téléphone <span class="badge badge-warn">clignote en rouge</span> (toutes les 0,5 s).</td>
               </tr>
               <tr>
-                <td><strong>Normal / En charge</strong></td>
+                <td><strong>Normal / en charge</strong></td>
                 <td>Au-dessus des seuils</td>
-                <td>Affichage fixe ; batterie téléphone <span class="badge badge-ok">verte</span> (avec éclair jaune en charge).</td>
+                <td>Affichage fixe ; batterie téléphone en <span class="badge badge-ok">vert</span> (éclair jaune en charge).</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- SCREENSHOT: manual/images/16-gps-i-akumulator.png -->
         <figure class="shot">
-          <img src="images/16-gps-i-akumulator.png"
-               alt="Cartes GPS speed et SCOOTER BATTERY dans MICROBike"
+          <img src="images/21-telemetria.png"
+               alt="Carte Télémétrie dans l’onglet Scooter avec choix de source et bouton Lire les paramètres"
                loading="lazy">
           <div class="shot-placeholder shot-placeholder--wide" hidden>
-            <span class="shot-badge">Capture 16</span>
-            <code class="shot-file">images/16-gps-i-akumulator.png</code>
-            <span class="shot-desc">Cartes “GPS speed → Android Auto” et “SCOOTER BATTERY” avec tension en V.</span>
+            <span class="shot-badge">Capture 21</span>
+            <code class="shot-file">images/21-telemetria.png</code>
+            <span class="shot-desc">Carte « TÉLÉMÉTRIE » dans l’onglet Scooter avec sélecteur MICROBike / Usine / MyRide et « Lire les paramètres ».</span>
           </div>
-          <figcaption>Vitesse GPS en direct et suivi de la tension batterie du scooter.</figcaption>
+          <figcaption>Carte <strong>TÉLÉMÉTRIE</strong> dans l’onglet <strong>Scooter</strong> (avec le bloc <strong>Altitude</strong> et la remise à zéro au-dessus).</figcaption>
         </figure>
       </section>
 
       <section id="permissions">
         <h2>Autorisations, langue et confidentialité</h2>
-        <p>Vous pouvez vérifier ou modifier chaque autorisation à tout moment dans <strong>App permissions</strong> (<kbd>Manage permissions</kbd>).</p>
+        <p>Vérifiez ou modifiez chaque autorisation dans <strong>Réglages → AUTORISATIONS</strong>.</p>
 
         <div class="table-wrap">
           <table>
@@ -634,33 +686,33 @@
             <tbody>
               <tr>
                 <td><strong>Appareils à proximité</strong></td>
-                <td>Recherche et connexion au compteur YCCU, Auto-start et mesure batterie.</td>
-                <td>L’aperçu Android Auto fonctionne toujours sur le téléphone.</td>
+                <td>Recherche et connexion au compteur Yamaha YCCU, Auto-start et télémétrie CCU / batterie.</td>
+                <td>L’aperçu Android Auto et OSM fonctionnent sur le téléphone.</td>
               </tr>
               <tr>
                 <td><strong>Position précise (GPS)</strong></td>
-                <td>Guidage OSM et enregistrement GPX. Vitesse GPS pour Android Auto, statistiques, thème Auto, mode MENU à l’arrêt et alerte de charge.</td>
-                <td>Projection et compteur fonctionnent ; thème Clair/Sombre manuel.</td>
+                <td>Guidage OSM, enregistrement GPX, stationnement, vitesse AA, statistiques, thème Auto, mode MENU à l’arrêt, alerte de charge et météo compteur.</td>
+                <td>La projection et le lien Bluetooth fonctionnent ; le thème Clair/Sombre se règle manuellement.</td>
               </tr>
               <tr>
-                <td><strong>Notifications MICROBike</strong> (Android 13+)</td>
-                <td>Notifications persistantes Bluetooth et GPS avec boutons d’arrêt.</td>
-                <td>Les services peuvent tourner sans apparaître dans le volet de notifications.</td>
+                <td><strong>Notifications</strong> (Android 13+)</td>
+                <td>Notifications persistantes des services Bluetooth et GPS avec boutons d’arrêt.</td>
+                <td>Les services tournent sans notification visible.</td>
               </tr>
               <tr>
                 <td><strong>État du téléphone</strong></td>
-                <td>Détection plus fiable des sonneries et appels actifs. Aucun accès aux contacts ni à l’historique.</td>
-                <td>Détection d’appel via le mode audio du téléphone.</td>
+                <td>Détection plus fiable des sonneries et appels. Aucun accès aux contacts ni à l’historique.</td>
+                <td>Détection de secours via le mode audio Android.</td>
               </tr>
               <tr>
                 <td><strong>Accès aux notifications (OSD)</strong></td>
-                <td>Nom/numéro de l’appelant, titre du morceau et état de lecture sur le compteur.</td>
-                <td>Les modes CALL et MEDIA fonctionnent avec des libellés génériques.</td>
+                <td>Affiche l’appelant, le titre musical et les messages sélectionnés sur le compteur.</td>
+                <td>APPEL et MEDIA affichent des libellés génériques ; messages désactivés.</td>
               </tr>
               <tr>
                 <td><strong>Affichage par-dessus d’autres applis</strong></td>
-                <td>Lancement d’itinéraires depuis le menu du compteur avec MICROBike en arrière-plan.</td>
-                <td>Connexion compteur et lancement d’itinéraires app ouverte fonctionnent normalement.</td>
+                <td>Lance les trajets du menu compteur et l’assistant vocal en arrière-plan.</td>
+                <td>Connexion et lancement manuel quand l’app est ouverte fonctionnent normalement.</td>
               </tr>
             </tbody>
           </table>
@@ -668,8 +720,8 @@
 
         <h3>Confidentialité et langue</h3>
         <ul>
-          <li>La <a href="#privacy-policy">politique de confidentialité</a> décrit les données locales, les fichiers GPX et les requêtes réseau OSM.</li>
-          <li><strong>Langue de l’app :</strong> Anglais, polonais, italien, espagnol et français. Android 13+: <em>Paramètres → Applications → MICROBike → Langue</em>.</li>
+          <li>Les données locales, fichiers GPX et requêtes OSM/météo sont détaillés dans la <a href="#privacy-policy">politique de confidentialité</a>.</li>
+          <li><strong>Langue de l’application :</strong> Français, anglais, polonais, italien et espagnol (Android 13+ : <em>Paramètres → Applications → MICROBike → Langue</em>).</li>
         </ul>
       </section>
 
@@ -680,128 +732,127 @@
 
         <details>
           <summary>L’aperçu Android Auto n’apparaît pas ou reste bloqué sur la connexion</summary>
-          <p>Vérifiez que le serveur d’unité principale est actif (Paramètres Android Auto → <kbd>⋮</kbd> → <strong>Démarrer le serveur de l’unité principale</strong>). S’il était déjà démarré, choisissez <strong>Arrêter le serveur de l’unité principale</strong>, relancez-le, revenez dans MICROBike et appuyez sur <kbd>START</kbd>.</p>
+          <p>Vérifiez que le serveur de l’unité principale est actif dans Android Auto (<kbd>⋮</kbd> → <strong>Démarrer le serveur de l’unité principale</strong>). S’il l’était déjà, arrêtez-le, relancez-le, revenez sur l’onglet <strong>Cockpit</strong> et touchez <kbd>START</kbd>.</p>
         </details>
 
         <details>
-          <summary>MICROBike ne trouve pas le compteur YCCU ou échoue à se connecter</summary>
-          <p>Vérifiez quatre points : le contact est mis, <strong>YCCU</strong> est appairé dans le Bluetooth d’Android, l’autorisation <strong>Appareils à proximité</strong> est accordée et <strong>StreetCross</strong> ainsi que <strong>Yamaha MyRide</strong> sont totalement fermées. Réessayez ensuite dans <strong>MOTO CONNECT</strong>.</p>
+          <summary>MICROBike ne trouve pas ou ne se connecte pas au compteur YCCU</summary>
+          <p>Vérifiez que le contact est mis, que le <strong>YCCU</strong> est appairé dans Bluetooth Android, que <strong>Appareils à proximité</strong> est accordé et que <strong>StreetCross</strong> est fermé (ainsi que <strong>Yamaha MyRide</strong> si vous utilisez la télémétrie MICROBike). Réessayez dans <strong>Scooter → MOTO CONNECT</strong>.</p>
         </details>
 
         <details>
-          <summary>La projection s’arrête écran éteint (notamment Xiaomi / MIUI / HyperOS)</summary>
-          <p>L’économiseur de batterie peut mettre Android Auto ou MICROBike en veille dès le verrouillage de l’écran :</p>
+          <summary>La projection s’arrête lorsque l’écran s’éteint (surtout Xiaomi / MIUI / HyperOS)</summary>
+          <p>Les économiseurs de batterie agressifs peuvent mettre Android Auto ou MICROBike en veille après verrouillage :</p>
           <ol class="steps">
-            <li>Ouvrez <strong>Paramètres → Applications → Android Auto</strong> (Infos sur l’appli).</li>
-            <li>Si disponible, activez <strong>Démarrage automatique en arrière-plan</strong>.</li>
-            <li>Ouvrez <strong>Économiseur de batterie / Batterie</strong> et choisissez <strong>Aucune restriction</strong>.</li>
-            <li>Si le système arrête aussi MICROBike, répétez ces étapes pour <strong>MICROBike</strong>.</li>
+            <li>Ouvrez <strong>Paramètres → Applications → Android Auto</strong>.</li>
+            <li>Activez <strong>Démarrage automatique en arrière-plan</strong> si disponible.</li>
+            <li>Dans <strong>Économiseur de batterie / Batterie</strong>, sélectionnez <strong>Aucune restriction</strong>.</li>
+            <li>Répétez l’opération pour <strong>MICROBike</strong> si le système la coupe également.</li>
           </ol>
-          <!-- SCREENSHOT: manual/images/17-xiaomi-bateria.png -->
           <figure class="shot">
             <img src="images/17-xiaomi-bateria.png"
-                 alt="Paramètres batterie Aucune restriction sur Xiaomi"
+                 alt="Réglages batterie Aucune restriction et Démarrage auto sur Xiaomi"
                  loading="lazy">
             <div class="shot-placeholder shot-placeholder--wide" hidden>
               <span class="shot-badge">Capture 17</span>
               <code class="shot-file">images/17-xiaomi-bateria.png</code>
-              <span class="shot-desc">Paramètres Android Auto / MICROBike sur Xiaomi : Démarrage auto activé et Batterie “Aucune restriction”.</span>
+              <span class="shot-desc">Configuration batterie Xiaomi : Démarrage automatique et Aucune restriction.</span>
             </div>
-            <figcaption>Exemple de réglage batterie sur Xiaomi (MIUI / HyperOS).</figcaption>
+            <figcaption>Exemple de réglage de batterie sur Xiaomi (MIUI / HyperOS).</figcaption>
           </figure>
           <p class="support-link"><a href="https://www.mi.com/global/support/faq/details/KA-538010/">Aide Xiaomi sur les restrictions de batterie</a></p>
         </details>
 
         <details>
-          <summary>CENTRE ou Back + centre clique à côté du bouton sur la carte</summary>
-          <p>À l’arrêt, ouvrez la carte dans l’aperçu MICROBike, appuyez sur <kbd>Set the map centre point</kbd> puis touchez le centre de l’icône boussole/recentrage dans la zone active de la carte.</p>
+          <summary>Le geste de recentrage (↓ 1× / Retour + centrer) clique à côté du bouton carte</summary>
+          <p>Chaque appli de carte et chaque valeur DPI place le bouton de recentrage différemment. À l’arrêt, ouvrez la carte dans le <strong>Cockpit</strong>, touchez l’icône viseur (<strong>Calibrer le centrage</strong>) et touchez le centre de la boussole/recentrage dans la zone active de la carte.</p>
         </details>
 
         <details>
-          <summary>Impossible de passer en mode MENU depuis le guidon</summary>
-          <p><strong>MENU</strong> est bloqué en roulant par sécurité et exige trois conditions : <strong>Position précise</strong> accordée, <strong>Phone GPS</strong> activé et mesure fraîche à <strong>0 km/h</strong> (en garage sans réception GPS, MENU reste indisponible).</p>
+          <summary>Impossible de passer le guidon en mode MENU (Accueil AA)</summary>
+          <p>Le mode <strong>MENU</strong> n’existe qu’en mode Android Auto et à l’arrêt : il exige la <strong>position précise</strong>, le <strong>GPS téléphone</strong> activé (dans l’onglet <strong>Scooter</strong>) et une mesure récente à <strong>0 km/h</strong>.</p>
         </details>
 
         <details>
-          <summary>Le nom de l’appelant ou le titre du morceau n’apparaît pas sur le compteur</summary>
-          <p>Allez dans <strong>App permissions → Manage permissions</strong> et activez <strong>Accès aux notifications (OSD)</strong> ainsi que <strong>État du téléphone</strong> pour une meilleure détection d’appel.</p>
+          <summary>Le nom de l’appelant, le titre musical ou les messages n’apparaissent pas sur le compteur</summary>
+          <p>Activez <strong>Accès aux notifications (OSD)</strong> (et <strong>État du téléphone</strong>) dans <strong>Réglages → AUTORISATIONS</strong>. Pour les messages du compteur, sélectionnez aussi vos applis dans <strong>Réglages → Messages sur le tableau de bord</strong> et vérifiez que la <em>Source de télémétrie</em> est sur <strong>MICROBike</strong>.</p>
         </details>
 
         <details>
-          <summary>La lecture de tension batterie échoue ou expire</summary>
-          <p>Assurez-vous que le contact est mis, le véhicule connecté dans <strong>MOTO CONNECT</strong> et que <strong>Yamaha MyRide</strong> et <strong>StreetCross</strong> sont fermées, puis appuyez sur <kbd>Check voltage</kbd>.</p>
+          <summary>La lecture batterie ou télémétrie CCU échoue</summary>
+          <p>Vérifiez dans <strong>Scooter → TÉLÉMÉTRIE</strong> que <em>Source de télémétrie</em> est sur <strong>MICROBike</strong> (et non <em>Usine / MyRide</em>), contact mis, véhicule connecté dans <strong>MOTO CONNECT</strong> et <strong>Yamaha MyRide</strong> / <strong>StreetCross</strong> fermées, puis appuyez sur <kbd>Lire les paramètres</kbd>.</p>
         </details>
 
         <details>
-          <summary>Domicile / Travail / Favori ajoute une étape au lieu d’un nouvel itinéraire</summary>
-          <p>Si Google Maps suit déjà un itinéraire qui ne peut être arrêté automatiquement, fermez-le manuellement dans Android Auto ou Google Maps puis relancez votre nouvelle destination.</p>
+          <summary>Une destination Domicile / Travail / Favoris s’ajoute comme étape dans Google Maps</summary>
+          <p>Si un itinéraire est déjà actif dans Google Maps sans pouvoir être annulé automatiquement, terminez-le manuellement dans l’aperçu ou dans Maps puis relancez votre destination.</p>
         </details>
 
         <details>
-          <summary>Comment signaler un bug au développeur</summary>
-          <p>Tout en bas de l’écran principal de MICROBike, appuyez sur <strong>Report a bug to the developer</strong> et décrivez le problème (jusqu’à 1500 caractères) en précisant le modèle de téléphone et la version d’Android. Seul le texte saisi est envoyé (aucun journal ni donnée véhicule) ; n’incluez ni mot de passe ni donnée personnelle.</p>
+          <summary>Comment signaler un bug ou envoyer une suggestion ?</summary>
+          <p>En bas de l’onglet <strong>Réglages</strong>, appuyez sur <strong>Signaler un bug au développeur</strong>. Décrivez le souci (1500 caractères max). Seul le texte saisi est envoyé (sans journaux ni données véhicule) ; n’indiquez ni mots de passe ni données personnelles.</p>
         </details>
       </section>
 
       <section id="disclaimers">
         <h2>Fonctions expérimentales, services tiers et avertissements</h2>
         <ul>
-          <li><strong>Fonctions expérimentales :</strong> le <strong>mode de projection Android Auto</strong> (qui exige l’activation manuelle du serveur local dans les paramètres développeur d’Android Auto) et la <strong>lecture de la tension de la batterie du scooter (BLE/CCU)</strong> sont des fonctions expérimentales. La mesure de tension est indicative et le fonctionnement de ces deux fonctions dépend du modèle de téléphone, de la version d’Android, de l’application Android Auto et du micrologiciel du compteur.</li>
-          <li><strong>Services OSM externes :</strong> la navigation OpenStreetMap et l’aperçu cartographique GPX s’appuient sur des serveurs publics indépendants — <strong>OpenFreeMap</strong> (Hyperknot Software Kft.), <strong>Valhalla</strong> (FOSSGIS e.V.) et <strong>Photon</strong> (Komoot) — fournis sans garantie SLA. Leurs opérateurs peuvent imposer des limites de requêtes, subir des pannes, modifier leurs API ou interrompre leurs services à tout moment.</li>
-          <li><strong>Applications tierces, système Android et micrologiciel du véhicule :</strong> MICROBike interagit avec Android Auto, des applications de navigation externes (telles que Google Maps, Waze ou Yanosik), le système Android et le micrologiciel YCCU / Garmin CCU du scooter. Les changements et mises à jour de leurs fournisseurs échappent au contrôle du développeur de MICROBike et peuvent restreindre ou empêcher le fonctionnement de certaines fonctions.</li>
-          <li><strong>Absence de garantie sur les services tiers :</strong> dans la limite autorisée par la loi applicable, la disponibilité ininterrompue des services tiers et le maintien de la compatibilité après des changements externes, des pannes ou de futures mises à jour ne peuvent être garantis. Aucune disposition du présent avertissement ne limite les droits légaux impératifs du consommateur.</li>
-          <li><strong>Logiciel indépendant :</strong> MICROBike est un projet indépendant et n’est ni affiliée, ni approuvée, ni sponsorisée par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd.</li>
+          <li><strong>Fonctions expérimentales :</strong> le <strong>mode de projection Android Auto</strong> et la <strong>télémétrie / tension batterie (BLE/CCU)</strong> sont expérimentaux et dépendent du smartphone, de la version d’Android, d’Android Auto et du firmware du compteur.</li>
+          <li><strong>Services tiers OSM et météo :</strong> la navigation OpenStreetMap, l’aperçu GPX et la météo compteur optionnelle reposent sur des serveurs publics indépendants — <strong>OpenFreeMap</strong> (Hyperknot Software Kft.), <strong>Valhalla</strong> (FOSSGIS e.V.), <strong>Photon</strong> (Komoot) et <strong>Open-Meteo</strong> — sans garantie de SLA.</li>
+          <li><strong>Applis externes, OS et véhicule :</strong> les mises à jour d’Android Auto, des applis de navigation, d’Android ou du firmware YCCU / Garmin CCU échappent au contrôle du développeur.</li>
+          <li><strong>Aucune garantie de disponibilité tierce :</strong> dans la limite permise par la loi, aucune continuité des services tiers n’est garantie, sans limiter les droits impératifs des consommateurs.</li>
+          <li><strong>Logiciel indépendant :</strong> MICROBike est un projet indépendant non affilié, soutenu ou sponsorisé par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd.</li>
         </ul>
       </section>
 
       <section id="privacy-policy">
         <h2>Politique de confidentialité — MICROBike</h2>
-        <p class="lead">Mise à jour pour la version 1.0 (code de version 14)</p>
-        <p>MICROBike est une application indépendante pour les conducteurs de motos et de scooters. Elle fonctionne sans compte, sans publicité et sans outil d’analyse ou de suivi.</p>
+        <p class="lead">Mise à jour pour la version 1.0 (code de version 18)</p>
+        <p>MICROBike est une application indépendante pour motards et conducteurs de scooter, sans compte, sans publicité et sans outil d’analyse ou de suivi.</p>
 
-        <h3>1. Données sur le téléphone et le compteur</h3>
-        <p>Les paramètres, lieux enregistrés, recherches OSM récentes et données des véhicules appairés sont conservés sur le téléphone. MICROBike envoie l’image de navigation et les informations OSD au compteur connecté en Bluetooth. Les métadonnées des appels et des médias sont traitées en mémoire pour l’OSD. Lors d’un enregistrement de trajet, les points GPS et leurs horodatages sont écrits dans un fichier GPX local. Les fichiers GPX importés sont enregistrés localement après confirmation.</p>
+        <h3>1. Données sur votre téléphone et votre compteur</h3>
+        <p>Les réglages, lieux enregistrés, dernière position de stationnement, recherches OSM récentes et véhicules appairés sont stockés uniquement sur votre téléphone. MICROBike transmet les images de navigation, l’OSD et les notifications sélectionnées au compteur connecté en Bluetooth. Les métadonnées d’appels, de médias et de messages relayés sont traitées uniquement en mémoire vive. Lors de l’enregistrement, les points GPS et horodatages sont écrits dans un fichier GPX local ; les GPX importés sont enregistrés localement après validation.</p>
 
         <h3>2. Autorisations Android et finalité</h3>
         <ul>
-          <li><strong>Appareils à proximité (Bluetooth) :</strong> utilisée uniquement pour se connecter au compteur compatible de votre scooter (YCCU) afin d’afficher les images de navigation, la télémétrie de conduite et la tension de la batterie.</li>
-          <li><strong>Position précise (GPS — optionnelle) :</strong> Sert au guidage OSM, à l’enregistrement GPX, à la vitesse dans Android Auto, aux statistiques, à la détection de l’arrêt et au thème automatique jour/nuit. Le service GPS peut rester actif pendant le guidage ou l’enregistrement avec l’écran verrouillé. La section 4 décrit les requêtes OSM.</li>
-          <li><strong>Notifications (Android 13+ — optionnelles) :</strong> utilisée uniquement pour afficher localement les notifications d’état des services de premier plan lorsque le Bluetooth ou le GPS sont actifs.</li>
-          <li><strong>Accès aux notifications et État du téléphone (optionnels) :</strong> utilisés localement en mémoire pour afficher les informations sur l’appelant entrant et le titre du morceau en cours de lecture sur l’OSD du compteur. L’Application ne lit jamais vos contacts ni votre journal d’appels, et n’enregistre jamais le contenu des notifications.</li>
-          <li><strong>Affichage par-dessus d’autres applis (optionnel) :</strong> utilisé uniquement pour lancer les requêtes de navigation vers votre application de cartographie choisie lorsqu’elles sont déclenchées depuis le menu au guidon pendant que MICROBike s’exécute en arrière-plan.</li>
+          <li><strong>Appareils à proximité (Bluetooth) :</strong> uniquement pour se connecter au compteur compatible (YCCU) et lire la télémétrie/batterie.</li>
+          <li><strong>Position précise (GPS — optionnelle) :</strong> guidage OSM, enregistrement GPX, position de stationnement, vitesse Android Auto, statistiques, détection d’arrêt, thème automatique jour/nuit et météo compteur optionnelle. Peut rester active écran verrouillé pendant le guidage ou l’enregistrement.</li>
+          <li><strong>Notifications (Android 13+ — optionnelle) :</strong> uniquement pour les notifications locales d’état des services Bluetooth/GPS.</li>
+          <li><strong>Accès aux notifications et État du téléphone (optionnelles) :</strong> traités localement en mémoire pour l’OSD d’appels, médias et messages relayés au compteur. Aucun accès aux contacts, aucun historique ni stockage du contenu.</li>
+          <li><strong>Affichage par-dessus d’autres applis (optionnelle) :</strong> uniquement pour lancer une navigation ou l’assistant vocal depuis le guidon en arrière-plan.</li>
         </ul>
 
-        <h3>3. Signalements de bugs volontaires</h3>
-        <p>Si vous choisissez d’utiliser la fonction optionnelle « Report a bug to the developer » dans l’Application, seul le message texte que vous saisissez explicitement (jusqu’à 1500 caractères) est transmis afin que le développeur puisse examiner le problème. Aucun journal de diagnostic automatique, aucune coordonnée GPS et aucun identifiant de véhicule ne sont joints. Veuillez ne pas inclure de données personnelles ni de mots de passe dans les signalements de bugs.</p>
-        <p>Si la version utilise un relais Cloudflare Workers, ce service transmet le texte à un canal Discord dédié au traitement des signalements.</p>
+        <h3>3. Signalements volontaires de bugs</h3>
+        <p>Si vous utilisez « Signaler un bug au développeur », seul le texte que vous saisissez (jusqu’à 1500 caractères) est envoyé, sans journaux automatiques, coordonnées GPS ni identifiants véhicule. Si l’édition utilise un relais Cloudflare Workers, le texte est transmis sur un salon Discord dédié au support.</p>
 
-        <h3>4. Services de navigation OSM et autres applications</h3>
-        <p>Le téléphone charge aussi les ressources cartographiques par HTTPS lors de l’aperçu d’un fichier GPX. En mode OSM, des requêtes distinctes servent à la recherche et au calcul d’itinéraires :</p>
+        <h3>4. Services de navigation OSM, météo et autres applis</h3>
+        <p>Lors de l’aperçu GPX, de la carte de stationnement ou en mode OSM et météo CCU, le téléphone effectue des requêtes HTTPS vers des services tiers :</p>
         <ul>
-          <li>Valhalla (serveur public de FOSSGIS e.V.) reçoit les coordonnées de départ et de destination pour calculer l’itinéraire. Lors d’un nouveau calcul, il utilise la position actuelle comme point de départ.</li>
-          <li>Photon (serveur public de Komoot) reçoit le texte de la recherche, par exemple une adresse ou le nom d’un lieu. Pour rechercher des stations-service, il reçoit les coordonnées de la position utilisée pour la recherche.</li>
-          <li>OpenFreeMap (Hyperknot Software Kft.) fournit les styles, les tuiles et d’autres ressources cartographiques. Les identifiants des tuiles demandées indiquent la zone visible. Les requêtes réseau révèlent aussi votre adresse IP aux fournisseurs. Consultez la <a href="https://openfreemap.org/privacy/">politique de confidentialité d’OpenFreeMap</a>.</li>
+          <li>Valhalla (FOSSGIS e.V.) reçoit les coordonnées de départ, destination et étapes pour calculer un itinéraire moto ou piéton vers votre scooter garé.</li>
+          <li>Photon (Komoot) reçoit le texte recherché ou les coordonnées actuelles pour trouver des stations-service ou le nom de ville pour la météo compteur.</li>
+          <li>OpenFreeMap (Hyperknot Software Kft.) fournit styles et tuiles cartographiques (<a href="https://openfreemap.org/privacy/">Politique de confidentialité OpenFreeMap</a>).</li>
+          <li>Open-Meteo reçoit les coordonnées GPS actuelles (au plus toutes les 20 minutes ou 10 km avec la télémétrie MICROBike active) pour la météo du compteur.</li>
         </ul>
-        <p>Lorsque vous lancez un itinéraire dans une application cartographique externe, MICROBike lui transmet la destination choisie. Android Auto et les applications externes comme Google Maps, Waze ou Yanosik traitent les données selon leurs propres politiques de confidentialité. Tous ces services et applications tiers fonctionnent indépendamment de MICROBike ; consultez la section <a href="#disclaimers">Fonctions expérimentales et services tiers</a> pour les détails de disponibilité et de compatibilité.</p>
+        <p>Les applications externes (Android Auto, Google Maps, Waze, etc.) appliquent leurs propres politiques de confidentialité.</p>
 
-        <h3>5. Essai gratuit de 14 jours et achats Google Play</h3>
-        <p>Les nouvelles installations bénéficient d’un essai illimité de 14 jours pour la projection sur l’écran TFT, suivi d’un cycle gratuit de 15 minutes de projection active et 10 minutes de pause jusqu’au déblocage unique de la version complète via Google Play Billing (achat unique ou code promotionnel). Lorsque la version utilise le service d’essai Cloudflare Workers + D1, l’Application calcule sur le téléphone une empreinte SHA-256 à sens unique avec sel de l’identifiant d’appareil Android (<code>ANDROID_ID</code>) et n’envoie par HTTPS que cette empreinte de 64 caractères afin d’enregistrer la date de premier lancement. Aucun nom, adresse e-mail, position ni identifiant brut n’est transmis. Une fois la version complète débloquée, l’Application cesse de contacter ce service. Les achats et codes promotionnels sont traités directement par Google Play conformément à sa politique de confidentialité.</p>
+        <h3>5. Essai de 14 jours et achats Google Play</h3>
+        <p>Les nouvelles installations incluent 14 jours d’essai illimité sur l’écran TFT puis un cycle gratuit de 15 min actives / 10 min de pause jusqu’au déverrouillage unique via Google Play Billing (achat ou code promo). Lorsque l’édition utilise Cloudflare Workers + D1, l’application calcule localement un hachage SHA-256 salé de <code>ANDROID_ID</code> et n’envoie que cette empreinte de 64 caractères par HTTPS pour mémoriser la date initiale ; après déverrouillage, ces appels cessent.</p>
 
         <h3>6. Conservation et suppression des données</h3>
-        <p>MICROBike conserve les trois derniers enregistrements manuels et les enregistrements automatiques des sept dates les plus récentes pour lesquelles un trajet a été enregistré. Vous pouvez supprimer les itinéraires importés dans ITINÉRAIRES. Pour effacer les données locales de l’application, effacez son stockage dans les paramètres Android ou désinstallez-la. Supprimez les copies GPX exportées ou partagées à leur destination ou depuis l’application qui les a reçues. L’empreinte à sens unique de l’appareil et la date de premier lancement dans la table optionnelle Cloudflare D1 sont conservées uniquement pour préserver le début de l’essai de 14 jours après réinstallation et ne permettent pas de vous identifier. Les services externes conservent les requêtes selon leurs propres règles. Pour demander la suppression d’un signalement volontaire, contactez le développeur par courriel à l’adresse ci-dessous.</p>
+        <p>MICROBike conserve les 3 derniers enregistrements manuels et les 7 dernières dates automatiques. Supprimez les trajets importés dans TRAJETS ou effacez toutes les données locales dans les paramètres Android ou en désinstallant l’application. Pour supprimer un signalement de bug, contactez le développeur ci-dessous.</p>
 
-        <h3>7. Protection de la vie privée des enfants</h3>
-        <p>MICROBike s’adresse aux conducteurs adultes (18+) et ne s’adresse pas aux enfants.</p>
+        <h3>7. Confidentialité des mineurs</h3>
+        <p>MICROBike est destinée aux conducteurs majeurs (18+) et ne s’adresse pas aux enfants.</p>
 
         <h3>8. Contact</h3>
         <p>Développeur : Robert Ambroziewicz<br>E-mail de contact : <a href="mailto:rambro@o2.pl">rambro@o2.pl</a></p>
 
-        <p><strong>Avertissement :</strong> MICROBike est un projet indépendant et n’est ni affiliée, ni approuvée, ni sponsorisée par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd. Le mode de projection Android Auto et la lecture de tension BLE/CCU sont des fonctions expérimentales ; voir <a href="#disclaimers">Fonctions expérimentales et services tiers</a>.</p>
+        <p><strong>Avertissement :</strong> MICROBike est un projet indépendant non affilié, soutenu ou sponsorisé par Yamaha Motor Co., Ltd., Google LLC ou Garmin Ltd.</p>
       </section>
     </main>
   </div>
 
-  <footer>MICROBike est un projet communautaire indépendant. Yamaha, Google, Android Auto et Garmin sont des marques de leurs propriétaires respectifs.</footer>
+  <footer>MICROBike est un projet communautaire indépendant. Yamaha, Google, Android Auto et Garmin sont des marques déposées de leurs propriétaires respectifs.</footer>
   <script>
     document.querySelectorAll('.shot img').forEach(function (img) {
       function showPlaceholder() {
