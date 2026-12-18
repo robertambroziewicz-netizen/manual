@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kapsamlı MICROBike kullanım kılavuzu: hızlı başlangıç, kurulum sihirbazı, uygulama izinleri, Android Auto ana birim sunucusu, dahili OpenStreetMap navigasyonu, Yamaha NMAX Tech Max / XMAX Tech Max gösterge bağlantısı ve tüm özellikler.">
+  <title>MICROBike · Yamaha NMAX Tech Max / XMAX Tech Max ekranında navigasyon</title>
+  <link rel="icon" href="microbike.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="pl" href="pl.html">
+  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="alternate" hreflang="tr" href="tr.html">
+  <link rel="alternate" hreflang="it" href="it.html">
+  <link rel="alternate" hreflang="es" href="es.html">
+  <link rel="alternate" hreflang="fr" href="fr.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+</head>
+<body>
+  <!--
+    Tüm diller için ortak ekran görüntüleri manual/images/ klasöründedir
+    (01-ekran-powitalny.png .. 22-ustawienia-glowne.png).
+  -->
+
+  <a class="skip-link" href="#content">Kılavuza geç</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <nav class="lang-switch" aria-label="Dil seçimi">
+        <a href="index.html" hreflang="en" lang="en">English</a>
+        <a href="pl.html" hreflang="pl" lang="pl">Polski</a>
+        <a href="de.html" hreflang="de" lang="de">Deutsch</a>
+        <a href="tr.html" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+        <a href="it.html" hreflang="it" lang="it">Italiano</a>
+        <a href="es.html" hreflang="es" lang="es">Español</a>
+        <a href="fr.html" hreflang="fr" lang="fr">Français</a>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <p class="brand">MICROBike</p>
+        <h1>Yamaha NMAX Tech Max / XMAX Tech Max ekranında navigasyon</h1>
+        <p class="intro">Telefonunuzda yerel olarak Android Auto alın veya dahili OpenStreetMap navigasyonunu kullanın, haritayı Yamaha NMAX Tech Max / XMAX Tech Max TFT göstergesine yansıtın ve navigasyonu, müziği ve aramaları gidondan yönetin.</p>
+        <div class="hero-actions">
+          <a class="button" href="#quick-start">Hızlı başlangıç (5 dakika)</a>
+          <a class="button-secondary" href="#stream-calibration">Tüm özellikler</a>
+        </div>
+      </div>
+      <img src="microbike.png" width="640" height="640" alt="MICROBike logosu" fetchpriority="high">
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="İçindekiler">
+      <p class="nav-group">Hızlı başlangıç</p>
+      <a href="#quick-start">1. Gereksinimler, izinler ve sihirbaz</a>
+      <a href="#aa-server">2. Android Auto sunucusu</a>
+      <a href="#cluster-connect">3. Göstergeye bağlanma</a>
+
+      <p class="nav-group">Tüm özellikler</p>
+      <a href="#osm-navigation">OpenStreetMap navigasyonu (OSM)</a>
+      <a href="#ride-routes">Rotalar ve GPX dosyaları</a>
+      <a href="#stream-calibration">Kokpit, Android Auto ve kalibrasyon</a>
+      <a href="#cluster-display">TFT göstergede neler görünür</a>
+      <a href="#handlebar-osd">Gidon düğmeleri ve OSD modları</a>
+      <a href="#moto-connect">Moto Connect ve Otomatik başlatma</a>
+      <a href="#display-settings">Ayarlar, temalar, ekran ve DPI</a>
+      <a href="#saved-places">Yerler, Ev, İş ve Park yeri</a>
+      <a href="#gps-stats">GPS, sürüş istatistikleri ve yatış açısı</a>
+      <a href="#battery-alerts">Telemetri, akü ve uyarılar</a>
+      <a href="#permissions">İzinler ve gizlilik</a>
+
+      <p class="nav-group">Destek</p>
+      <a href="#troubleshooting">Sorun giderme</a>
+      <a href="#disclaimers">Deneysel özellikler ve üçüncü taraf hizmetler</a>
+      <a href="#privacy-policy">Gizlilik Politikası</a>
+    </nav>
+
+    <main id="content" tabindex="-1">
+      <p class="part-heading">Bölüm 1 · Hızlı başlangıç</p>
+
+      <section id="quick-start">
+        <h2>1. Gereksinimler, ilk açılış, izinler ve kurulum sihirbazı</h2>
+        <p>Başlamadan önce şunlara ihtiyacınız vardır:</p>
+        <ul>
+          <li><strong>Android 12 veya daha yeni sürüme sahip bir telefon</strong> (API 31+).</li>
+          <li><strong>Kurulu ve etkin Android Auto</strong> (güncel Android telefonların çoğunda yerleşik gelir; AA modu için gereklidir).</li>
+          <li><strong>Kurulu MICROBike uygulaması</strong>.</li>
+          <li><strong>YCCU / Garmin CCU</strong> gösterge modülüne sahip <strong>Yamaha NMAX Tech Max veya XMAX Tech Max (2025/2026)</strong>. Android Auto önizlemesini ve OpenStreetMap navigasyonunu evde, skuter ve Bluetooth olmadan da telefonunuzda test edebilirsiniz.</li>
+        </ul>
+        <p>Android Auto iki harita kaynağından biridir. Android Auto olmadan dahili navigasyonu tercih ederseniz doğrudan <a href="#osm-navigation">OpenStreetMap navigasyonu (OSM)</a> bölümüne geçebilirsiniz.</p>
+        <p class="callout"><strong>Önce güvenlik:</strong> Tüm kurulum, Bluetooth eşleştirme ve harita merkezi kalibrasyon işlemlerini yalnızca dururken yapın.</p>
+        <p class="tip"><strong>Dil ve ekran görüntüleri:</strong> MICROBike Türkçe, İngilizce, Lehçe, Almanca, İtalyanca, İspanyolca ve Fransızca dillerine çevrilmiştir. Bu kılavuzdaki ekran görüntüleri tüm diller için ortak referans olarak İngilizce gösterilmektedir.</p>
+
+        <h3>Uygulama düzeni (alt kısımda 4 sekme)</h3>
+        <p>MICROBike ekranın altındaki dört sekmeden oluşur: <strong>Kokpit</strong> (AA veya OSM navigasyonu, hızlı hedefler çubuğu ve kompakt skuter bağlantı çubuğu), <strong>Rotalar</strong> (Yerler, sürüş kaydı ve GPX içe/dışa aktarma), <strong>Skuter</strong> (gösterge önizlemesi, Moto Connect, GPS/istatistikler ve ECU/akü Telemetrisi) ve <strong>Ayarlar</strong> (günlük ayarlar, açılır <em>Gelişmiş</em> bölümü, izinler, hata bildirimi ve kılavuz). Sağ üst köşede iki durum göstergesi bulunur: <strong>AA / OSM</strong> rozeti (Kokpit’e döner) ve <strong>Bluetooth simgesi</strong> (Skuter sekmesini açar).</p>
+
+        <ol class="steps">
+          <li><strong>Karşılama ekranını onaylayın.</strong> İlk açılışta güvenlik uyarılarını okuyup <kbd>Anladım ve kabul ediyorum</kbd> düğmesine dokunun.</li>
+          <li><strong>“Uygulama izinleri” adımını tamamlayın.</strong> Her izni hemen verebilir veya <kbd>Atla</kbd> ile geçip daha sonra <strong>Ayarlar → İZİNLER</strong> bölümünden değiştirebilirsiniz:
+            <ul>
+              <li><strong>Yakındaki cihazlar</strong> <span class="badge badge-req">gösterge için</span> — YCCU’yu bulup bağlanmak, telemetri ve akü voltajını okumak için gereklidir.</li>
+              <li><strong>Tam konum (GPS)</strong> <span class="badge badge-req">önerilen</span> — OSM navigasyonu, GPX kaydı, Android Auto için GPS hızı, sürüş istatistikleri, otomatik gündüz/gece teması ve dururken <strong>MENU</strong> modunu etkinleştirir.</li>
+              <li><strong>MICROBike bildirimleri</strong> <span class="badge badge-opt">Android 13+</span> — hızlı durdurma düğmeli kalıcı Bluetooth ve GPS bildirimlerini gösterir.</li>
+              <li><strong>Telefon durumu</strong> ve <strong>Bildirim erişimi (OSD)</strong> <span class="badge badge-opt">isteğe bağlı</span> — arayan bilgilerini, görüşme süresini, çalan parça adını ve seçili mesajları göstergede gösterir.</li>
+              <li><strong>Diğer uygulamaların üzerinde göster</strong> <span class="badge badge-opt">isteğe bağlı</span> — MICROBike arka planda çalışırken gösterge menüsünden rota (Ev, İş, Favoriler) ve sesli asistan başlatmayı sağlar.</li>
+            </ul>
+          </li>
+          <li><strong>“İlk kurulum” sihirbazını tamamlayın (4 adım: AA · Moto · GPS · Başla).</strong> İzinlerden hemen sonra sihirbaz Android Auto bağlantısını, skuter eşleştirme/bağlantısını (istenirse otomatik başlatma ile birlikte) ve harita/kayıt için GPS’i adım adım doğrular. İstediğiniz zaman Kokpit’teki başlık çubuğundan veya <strong>Ayarlar</strong> sekmesinin en üstündeki <kbd>Kurulum sihirbazını başlat</kbd> düğmesinden yeniden açabilirsiniz.</li>
+        </ol>
+
+        <div class="shot-grid">
+          <!-- SCREENSHOT: manual/images/01-ekran-powitalny.png -->
+          <figure class="shot">
+            <img src="images/01-ekran-powitalny.png"
+                 alt="MICROBike karşılama ekranı: Sürüş öncesi önemli bilgiler"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 01</span>
+              <code class="shot-file">images/01-ekran-powitalny.png</code>
+              <span class="shot-desc">İlk açılışta görünen güvenlik uyarısı ekranı.</span>
+            </div>
+            <figcaption><strong>Adım 1a.</strong> İlk açılış güvenlik uyarısı.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/02-uprawnienia-kreator.png -->
+          <figure class="shot">
+            <img src="images/02-uprawnienia-kreator.png"
+                 alt="MICROBike Uygulama izinleri kurulum sihirbazı"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 02</span>
+              <code class="shot-file">images/02-uprawnienia-kreator.png</code>
+              <span class="shot-desc">Adım adım “Uygulama izinleri” sihirbazı.</span>
+            </div>
+            <figcaption><strong>Adım 1b.</strong> Adım adım izin sihirbazı — her izin verilebilir veya atlanabilir.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/20-kreator-konfiguracji.png -->
+          <figure class="shot">
+            <img src="images/20-kreator-konfiguracji.png"
+                 alt="AA, Moto, GPS ve Başla adımlarını gösteren İlk kurulum sihirbazı"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 20</span>
+              <code class="shot-file">images/20-kreator-konfiguracji.png</code>
+              <span class="shot-desc">AA, Moto, GPS ve Başla adımlarını içeren 4 adımlı kurulum sihirbazı.</span>
+            </div>
+            <figcaption><strong>Adım 1c.</strong> AA, Moto Connect ve GPS durumunu doğrulayan <strong>İlk kurulum</strong> sihirbazı.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="aa-server">
+        <h2>2. Android Auto geliştirici sunucusunu başlatma</h2>
+        <p>MICROBike görüntüyü doğrudan telefonunuzdaki Android Auto’nun yerel ana birim sunucusundan alır. Android Auto geliştirici modunu yalnızca <strong>bir kez</strong> açmanız gerekir. Sunucu durdurulduğunda veya telefon yeniden başlatıldığında sürüşten önce tekrar başlatın.</p>
+
+        <ol class="steps">
+          <li><strong>MICROBike içinden Android Auto ayarlarını açın.</strong> <strong>Kokpit</strong> sekmesindeki <strong>NAVİGASYON AA</strong> kartında <kbd>SET</kbd> düğmesine dokunun (veya sihirbazdaki 1. adımı izleyin). Android Auto kurulu değilse önce <kbd>Google Play’i aç</kbd> düğmesine dokunun.</li>
+          <li><strong>Geliştirici modunu açın (tek seferlik).</strong> Android Auto ayarlarının en altına inin ve <strong>“Sürüm” öğesine 10 kez dokunun</strong> (veya “Sürüm ve izin bilgileri”).</li>
+          <li><strong>Uyarıyı onaylayın.</strong> <em>“Geliştirme ayarlarına izin verilsin mi?”</em> sorusunda <strong>Tamam</strong>’a dokunun.</li>
+          <li><strong>Ana birim sunucusunu başlatın.</strong> Sağ üst köşedeki <kbd>⋮</kbd> menüsünü açıp <strong>Ana birim sunucusunu başlat</strong> seçeneğine dokunun. Sunucunun çalıştığını gösteren bir bildirim görünür.</li>
+          <li><strong>MICROBike’a dönün.</strong> MICROBike sunucuyu otomatik algılar ve bağlanır (<strong>AA</strong> göstergesi yeşil/camgöbeği olur ve canlı harita açılır). Yansıtmayı daha önce elle durdurduysanız <kbd>BAŞLAT</kbd>’a dokunun.</li>
+        </ol>
+
+        <div class="shot-grid">
+          <!-- SCREENSHOT: manual/images/03-aa-przycisk-set.png -->
+          <figure class="shot">
+            <img src="images/03-aa-przycisk-set.png"
+                 alt="Kokpit sekmesinde BAŞLAT ve SET düğmeli NAVİGASYON AA kartı"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 03</span>
+              <code class="shot-file">images/03-aa-przycisk-set.png</code>
+              <span class="shot-desc">Kokpit’te BAŞLAT ve SET düğmelerini gösteren NAVİGASYON AA kartı.</span>
+            </div>
+            <figcaption><strong>Adım 2.1.</strong> <strong>NAVİGASYON AA</strong> kartında <kbd>SET</kbd> düğmesine dokunun.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/04-aa-ustawienia-wersja.png -->
+          <figure class="shot">
+            <img src="images/04-aa-ustawienia-wersja.png"
+                 alt="Android Auto ayarlarında Sürüm satırı"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 04</span>
+              <code class="shot-file">images/04-aa-ustawienia-wersja.png</code>
+              <span class="shot-desc">Android Auto ayarlarının alt kısmında “Sürüm” (10 kez dokunun).</span>
+            </div>
+            <figcaption><strong>Adım 2.2.</strong> En alta inin ve <strong>Sürüm</strong> satırına 10 kez dokunun.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/05-aa-tryb-programisty.png -->
+          <figure class="shot">
+            <img src="images/05-aa-tryb-programisty.png"
+                 alt="Android Auto geliştirme ayarları onay penceresi"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 05</span>
+              <code class="shot-file">images/05-aa-tryb-programisty.png</code>
+              <span class="shot-desc">“Geliştirme ayarlarına izin verilsin mi?” onay kutusu.</span>
+            </div>
+            <figcaption><strong>Adım 2.3.</strong> Tamam ile geliştirici ayarlarını onaylayın.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/06-aa-uruchom-serwer.png -->
+          <figure class="shot">
+            <img src="images/06-aa-uruchom-serwer.png"
+                 alt="Android Auto üç nokta menüsünde Ana birim sunucusunu başlat"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 06</span>
+              <code class="shot-file">images/06-aa-uruchom-serwer.png</code>
+              <span class="shot-desc">Sağ üst ⋮ menüsü → “Ana birim sunucusunu başlat”.</span>
+            </div>
+            <figcaption><strong>Adım 2.4.</strong> <kbd>⋮</kbd> menüsünü açıp <strong>Ana birim sunucusunu başlat</strong>’ı seçin.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/07-aa-podglad-live.png -->
+          <figure class="shot">
+            <img src="images/07-aa-podglad-live.png"
+                 alt="MICROBike Kokpit sekmesinde canlı Android Auto önizlemesi"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 07</span>
+              <code class="shot-file">images/07-aa-podglad-live.png</code>
+              <span class="shot-desc">Canlı Android Auto haritası, hızlı hedefler ve Moto Connect çubuğu.</span>
+            </div>
+            <figcaption><strong>Adım 2.5.</strong> MICROBike’a dönün — canlı önizleme otomatik başlar.</figcaption>
+          </figure>
+        </div>
+
+        <p class="tip"><strong>Bilgi:</strong> Android Auto sunucusu tamamen telefon içinde yerel olarak çalışır (<code>127.0.0.1</code>) — USB kablosu gerekmez.</p>
+        <p class="support-link"><a href="https://developer.android.com/training/cars/testing/dhu#running-dhu">Android Auto ana birim sunucusu resmi Google belgeleri</a></p>
+      </section>
+
+      <section id="cluster-connect">
+        <h2>3. Yamaha göstergesini eşleştirme ve bağlama</h2>
+        <ol class="steps">
+          <li><strong>Skuteri Android ayarlarında eşleştirin.</strong> Kontağı açın ve telefonunuzda Bluetooth’u etkinleştirin. Android Bluetooth ayarlarında adı <strong>YCCU</strong> ile başlayan gösterge modülünü eşleştirin.</li>
+          <li><strong>Çakışan uygulamaları kapatın.</strong> <strong>StreetCross</strong> uygulamasını kapatın (gösterge aynı anda yalnızca bir navigasyon bağlantısına izin verir). MICROBike telemetrisi yerine <strong>Yamaha MyRide</strong>’ı arka planda açık tutmak isterseniz <strong>Skuter → TELEMETRİ</strong> altında <em>Telemetri kaynağı</em> seçeneğini <strong>Fabrika / MyRide</strong> yapın.</li>
+          <li><strong>Aracınızı MICROBike’a ekleyin.</strong> <strong>Skuter</strong> sekmesini açın (veya sağ üstteki Bluetooth simgesine dokunun), <strong>MOTO CONNECT</strong> kartını genişletin ve <kbd>+ Araç ekle</kbd>’ye dokunun. Telefon 15 saniyeye kadar yakındaki YCCU cihazlarını tarar.</li>
+          <li><strong>Bulunan YCCU’yu seçin.</strong> Skuteriniz listeye kaydedilir (en fazla 3 araç) ve hemen bağlanır. Sonrasında <strong>Kokpit</strong> altındaki kompakt çubuktan tek dokunuşla <kbd>Bağlan</kbd> diyebilirsiniz.</li>
+          <li><strong>TFT ekranı kontrol edin.</strong> Kimlik doğrulama tamamlandığında göstergede MICROBike bekleme ekranı görünür ve Android Auto veya OSM ilk kareyi gönderdiğinde canlı navigasyon başlar.</li>
+        </ol>
+
+        <div class="shot-grid shot-grid--2">
+          <!-- SCREENSHOT: manual/images/08-bluetooth-parowanie-yccu.png -->
+          <figure class="shot">
+            <img src="images/08-bluetooth-parowanie-yccu.png"
+                 alt="Android Bluetooth ayarlarında eşleştirilmiş YCCU modülü"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 08</span>
+              <code class="shot-file">images/08-bluetooth-parowanie-yccu.png</code>
+              <span class="shot-desc">Android Bluetooth ayarlarında eşleştirilmiş “YCCU…” cihazı.</span>
+            </div>
+            <figcaption><strong>Adım 3.1.</strong> Android Bluetooth ayarlarında <strong>YCCU</strong> modülünü eşleştirin.</figcaption>
+          </figure>
+
+          <!-- SCREENSHOT: manual/images/09-moto-connect-polaczono.png -->
+          <figure class="shot">
+            <img src="images/09-moto-connect-polaczono.png"
+                 alt="Bağlı YCCU aracını gösteren MOTO CONNECT kartı"
+                 loading="lazy">
+            <div class="shot-placeholder" hidden>
+              <span class="shot-badge">Ekran görüntüsü 09</span>
+              <code class="shot-file">images/09-moto-connect-polaczono.png</code>
+              <span class="shot-desc">Kayıtlı YCCU ve yeşil “Bağlandı” durumlu MOTO CONNECT kartı.</span>
+            </div>
+            <figcaption><strong>Adım 3.4.</strong> <strong>MOTO CONNECT</strong> kartında bağlı araç.</figcaption>
+          </figure>
+        </div>
+
+        <p class="tip"><strong>Sürüşe hazır!</strong> AA modunda ilk yolculuktan önce önizleme içinde tercih ettiğiniz harita uygulamasını seçin (Google Maps, Waze, Yandex vb.), nişangah simgesiyle merkez noktasını kalibre edin ve isterseniz <strong>Kontakla otomatik başlat</strong> seçeneğini açın.</p>
+      </section>
+
+      <p class="part-heading">Bölüm 2 · Tüm özellikler</p>
+
+      <section id="osm-navigation">
+        <h2>OpenStreetMap navigasyonu (OSM)</h2>
+        <p>Kokpit başlığındaki <kbd>OSM</kbd> düğmesine dokunun (<kbd>AA</kbd> ile geri dönebilirsiniz) veya <strong>Ayarlar → Harita kaynağı</strong> altından <strong>OpenStreetMap</strong>’i seçin. OSM, Android Auto olmadan çalışır — vektör harita, arama ve rota hesaplama için internet kullanır ve Moto Connect bağlıyken görüntüyü doğrudan Yamaha TFT ekranına aktarır.</p>
+        <ol class="steps">
+          <li><strong>Hedef seçin.</strong> Tam konum iznini verin. <strong>Nereye?</strong> kutusuna yer yazın, son aramalardan seçin, haritadan bir noktaya dokunun veya hızlı etiketleri kullanın (<em>Yakıt, Ev, İş, Favoriler</em>). Ayrıca kayıtlı veya içe aktarılmış herhangi bir GPX rotasını da (en fazla 9 ana ara nokta, iki yönde de) takip edebilirsiniz.</li>
+          <li><strong>Profil seçin ve yola çıkın.</strong> Bir rota profili seçin (ör. tali yollar veya standart) ve <kbd>Rotayı başlat</kbd>’a dokunun. Aktif sürüş sırasında yakındaki bir yakıt istasyonunu ara durak olarak ekleyebilirsiniz.</li>
+          <li><strong>TFT dönüş okları ve sesli yönlendirme.</strong> OSM göstergede net vektör dönüş okları (150 m kala vurgulu), gündüz ve gece harita stilleri (gece 3B binalarla) gösterir ve geçilen rota bölümünü skuterin arkasından temizler. Ayrıca Yamaha’nın yerel <strong>Dönüşler</strong> ve <strong>Çoklu dönüş</strong> ekranlarını ile tahmini varış saatini (ETA) besler. Sesli yönlendirme için cihazda seçili dile ait sistem TTS sesi yüklü olmalıdır. <kbd>Yönlendirmeyi durdur</kbd> veya gösterge menüsünden rotayı bitirebilirsiniz.</li>
+        </ol>
+
+        <!-- SCREENSHOT: manual/images/19-osm-nawigacja.png -->
+        <figure class="shot">
+          <img src="images/19-osm-nawigacja.png"
+               alt="MICROBike Kokpit sekmesinde OpenStreetMap (OSM) navigasyon modu"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Ekran görüntüsü 19</span>
+            <code class="shot-file">images/19-osm-nawigacja.png</code>
+            <span class="shot-desc">Kokpit’te OpenStreetMap görünümü, kontroller ve hedef aramayı içeren NAVİGASYON OSM kartı.</span>
+          </div>
+          <figcaption><kbd>AA</kbd> geçiş düğmesi, kontrol çubuğu ve hedef aramasıyla dahili <strong>OpenStreetMap (OSM)</strong> navigasyonu.</figcaption>
+        </figure>
+      </section>
+
+      <section id="ride-routes">
+        <h2>Rotalar ve GPX dosyaları</h2>
+        <p>AA veya OSM modunda GPS izi kaydetmek için <strong>Rotalar</strong> sekmesindeki <strong>ROTALAR</strong> bölümünü açın. <kbd>Sürüşü kaydet</kbd> ile manuel kayıt başlatabilir veya isteğe bağlı <strong>Otomatik sürüş kaydı</strong>’nı açabilirsiniz (yaklaşık 11 km/sa üzerinde 5 sn hareketle başlar; skuter bağlantısı kesildiğinde, kontak kapandığında, GPS durduğunda veya 5 dk hareketsiz kalındığında biter). İzler sürüş sırasında, ekran kilitli olsa bile güvenli biçimde GPX 1.1 dosyasına yazılır.</p>
+        <p>Takvim sürüşleri tarihe göre gruplar (son 3 manuel kaydı ve otomatik kayıt içeren son 7 tarihi saklar). Ayrıca depolamadan veya Android <em>Paylaş</em> menüsünden GPX dosyaları içe aktarabilirsiniz (en fazla 8 MiB ve 100.000 nokta; seyrek GPX rotaları önizlemede yollardan geçirilir). Her tek sürüş, tüm gün veya içe aktarılmış GPX aynı eylemleri sunar: <strong>OSM’de navigasyon</strong> (Başlangıç → Bitiş veya Bitiş → Başlangıç), <strong>haritada göster</strong>, <strong>GPX dosyasını kaydet</strong> ve <strong>harici harita uygulamalarında aç</strong>.</p>
+
+        <!-- SCREENSHOT: manual/images/18-trasy-gpx.png -->
+        <figure class="shot">
+          <img src="images/18-trasy-gpx.png"
+               alt="Yerler, otomatik ve manuel sürüş kaydı ile takvimi gösteren Rotalar sekmesi"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Ekran görüntüsü 18</span>
+            <code class="shot-file">images/18-trasy-gpx.png</code>
+            <span class="shot-desc">Yerler, Otomatik sürüş kaydı, Sürüşü kaydet, takvim ve GPX içe aktarma içeren Rotalar sekmesi.</span>
+          </div>
+          <figcaption><strong>Rotalar</strong> sekmesi: <strong>Yerler</strong>, otomatik ve manuel sürüş kaydı, takvim ve <strong>GPX</strong> içe aktarma.</figcaption>
+        </figure>
+      </section>
+
+      <section id="stream-calibration">
+        <h2>Kokpit, Android Auto modu ve dokunmatik kalibrasyon</h2>
+        <p><strong>Kokpit</strong> sekmesi ana sürüş ekranınızdır. Üstte tam dokunmatik destekli <strong>NAVİGASYON AA</strong> kartı, AA modunda hemen altında tek dokunuşlu <strong>Hızlı Hedefler çubuğu</strong> (Ev, İş, Yakıt, Favoriler ve kayıtlıysa <code>[P]</code> Park yeri) ile gösterge durumunu, canlı akü voltajını ve hızlı <kbd>Bağlan</kbd> / <kbd>Bağlantıyı kes</kbd> düğmesini gösteren <strong>kompakt Moto Connect çubuğu</strong> yer alır.</p>
+        <p>Sağ üstteki iki gösterge her sekmeden durumu gösterir: <strong>AA / OSM</strong> rozeti (yeşil/camgöbeği = aktif, kehribar = bağlanıyor, kırmızı = hata, gri = durduruldu; dokununca Kokpit’e döner) ve <strong>Bluetooth simgesi</strong> (Yamaha gösterge durumu; Skuter sekmesini açar).</p>
+
+        <h3>Önizleme altındaki kontroller</h3>
+        <dl class="controls">
+          <dt>1. Satır: Tam ekran · <kbd>GM</kbd> · <kbd>↑</kbd> · <kbd>↓</kbd> · Mikrofon</dt>
+          <dd>
+            <ul>
+              <li><strong>Tam ekran</strong> — etkileşimli harita önizlemesini tam ekrana büyütür (akışı kesmeden dokunmatik ve ekran döndürmeyi destekler).</li>
+              <li><kbd>GM</kbd> — Google Maps’i (veya seçtiğiniz telefon harita uygulamasını) açar.</li>
+              <li><kbd>↑</kbd> ve <kbd>↓</kbd> — gidon düğmeleriyle tamamen aynı çoklu tıklama hareketlerini kullanan sanal oklar.</li>
+              <li><strong>Mikrofon</strong> — sesli asistanı başlatır (Android Auto veya OSM’de sistem asistanı).</li>
+            </ul>
+          </dd>
+          <dt>2. Satır (AA modu): <kbd>BAŞLAT</kbd> / <kbd>DURDUR</kbd> · <kbd>SET</kbd> · Nişangah · <kbd>?</kbd></dt>
+          <dd>
+            <ul>
+              <li><kbd>BAŞLAT</kbd> / <kbd>DURDUR</kbd> — Android Auto yansıtmasını başlatır veya elle durdurur. Aktif oturum beklenmedik biçimde koparsa MICROBike otomatik olarak en fazla 3 kez yeniden dener (elle <kbd>DURDUR</kbd> bunu iptal eder).</li>
+              <li><kbd>SET</kbd> — Android Auto ayarlarını açar.</li>
+              <li><strong>Nişangah simgesi (Merkezi kalibre et)</strong> — tek seferlik kalibrasyon modunu açar (kehribar vurgulu): harita uygulamanızdaki pusula / ortala düğmesine dokunarak konumunu kaydedin. Harita uygulamasını veya <strong>DPI</strong> ayarını değiştirdiğinizde yeniden kalibre edin.</li>
+              <li><kbd>?</kbd> — kartın içinde düğme açıklamasını açar.</li>
+            </ul>
+          </dd>
+        </dl>
+
+        <!-- SCREENSHOT: manual/images/10-kalibracja-wysrodkuj.png -->
+        <figure class="shot">
+          <img src="images/10-kalibracja-wysrodkuj.png"
+               alt="Merkezi kalibre et modundaki NAVİGASYON AA kartı"
+               loading="lazy">
+          <div class="shot-placeholder shot-placeholder--wide" hidden>
+            <span class="shot-badge">Ekran görüntüsü 10</span>
+            <code class="shot-file">images/10-kalibracja-wysrodkuj.png</code>
+            <span class="shot-desc">İki kontrol satırıyla aktif kalibrasyon modundaki NAVİGASYON AA kartı.</span>
+          </div>
+          <figcaption>Aktif <strong>Merkezi kalibre et</strong> modundaki <strong>NAVİGASYON AA</strong> (nişangah simgesiyle açılır).</figcaption>
+        </figure>
+      </section>
+
+      <section id="cluster-display">
+        <h2>Gösterge önizlemesi ve TFT ekranda görünenler</h2>
+        <p><strong>Skuter</strong> sekmesinin en üstündeki <strong>GÖSTERGE ÖNİZLEMESİ</strong> kartı varsayılan olarak açıktır ve Yamaha NMAX Tech Max / XMAX Tech Max TFT ekranına gönderilen tam kareyi, altındaki sanal <kbd>↑</kbd>, <kbd>↓</kbd> ve mikrofon düğmeleriyle birlikte gösterir. Önizlemeye dokunarak tam ekrana büyütebilirsiniz.</p>
+
+        <dl class="features">
+          <dt>MICROBike bekleme ekranı</dt>
+          <dd>Gösterge doğrulandığında ancak seçili kaynak (AA veya OSM) henüz görüntü göndermiyorsa veya yansıtma durdurulmuşsa TFT’de seçili kaynağa uygun MICROBike bekleme ekranı görünür ve ilk harita karesi geldiğinde otomatik kaybolur.</dd>
+
+          <dt>Sol yan telemetri çubuğu (güç)</dt>
+          <dd>Sol kenarda, göstergenin yerleşik oklarının üstünde ve altında iki canlı güç göstergesi bulunur:
+            <ul>
+              <li><strong>Üst — skuter akü voltajı</strong>, örn. <code>14.1V</code> (güncel okuma yoksa beyaz <code>--.-V</code>).</li>
+              <li><strong>Alt — telefon pil seviyesi</strong>, örn. <code>82%</code> (normal düzeyde yeşil; şarj olurken solda sarı şimşek simgesi; okuma yoksa beyaz <code>--%</code>).</li>
+              <li>Uyarı eşiğinin altında renk değişir; kritik durumlarda <strong>her 0,5 sn’de bir kırmızı yanıp söner</strong> (bkz. <a href="#battery-alerts">Telemetri, akü ve uyarılar</a>).</li>
+            </ul>
+          </dd>
+
+          <dt>Bağlamsal OSD kartı (sağ üst köşe)</dt>
+          <dd>Gidon modunu <strong>MEDYA</strong> veya <strong>MENU</strong>’ye geçirdiğinizde ya da bir <strong>ARAMA</strong> geldiğinde sağ üst köşede <kbd>↑</kbd> ve <kbd>↓</kbd> düğmelerinin o anki işlevini gösteren kompakt bir kart açılır. Ses değişikliklerinde altında <strong>12 bölmeli ses çubuğu</strong> görünür. MICROBike telemetrisi açıkken gelen aramalar isteğe bağlı olarak Yamaha’nın yerel arama ekranını kullanabilir (Ayarlar’dan seçilir) ve seçilen uygulama bildirimleri göstergenin yerel <strong>Mesajlar</strong> listesine iletilir.</dd>
+
+          <dt>Alt gösterge durum çubuğu</dt>
+          <dd>Haritanın altındaki standart etiketi canlı bağlamsal verilerle değiştirir (göstergenin karakter sınırına otomatik uyarlanır):
+            <ul>
+              <li><strong>HARİTA ve MENU modları:</strong> aktif sürüş süresi (<code>Süre:</code> &gt;2 km/sa hareket halindeyken) ve ortalama hız (<code>Ort:</code>). Telefon GPS’i kapalıysa boş kalır.</li>
+              <li><strong>MEDYA modu:</strong> <code>[PLAY]</code> veya <code>[PAUSE]</code> durumu ve çalan parça adı (Bildirim erişimi gerekir).</li>
+              <li><strong>ARAMA modu:</strong> arayan adı veya numarası ve aktif görüşme sayacı ya da gelen arama uyarısı.</li>
+              <li><strong>Şarj arızası uyarısı (en yüksek öncelik):</strong> güncel GPS hızı 30 km/sa üzerindeyken akü voltajı 13,8 V altındaysa alt çubuk mevcut voltajla birlikte <strong><code>! ŞARJ YOK.</code></strong> uyarısını gösterir.</li>
+            </ul>
+          </dd>
+        </dl>
+
+        <!-- SCREENSHOT: manual/images/11-podglad-licznika-tft.png -->
+        <figure class="shot">
+          <img src="images/11-podglad-licznika-tft.png"
+               alt="Canlı harita karesi ve gidon düğmeleriyle Skuter sekmesindeki Gösterge önizlemesi"
+               loading="lazy">
+          <div class="shot-placeholder shot-placeholder--wide" hidden>
+            <span class="shot-badge">Ekran görüntüsü 11</span>
+            <code class="shot-file">images/11-podglad-licznika-tft.png</code>
+            <span class="shot-desc">Skuter sekmesinde TFT karesi, alt durum çubuğu ve sanal gidon düğmeleri.</span>
+          </div>
+          <figcaption><strong>Skuter</strong> sekmesinin üstündeki <strong>GÖSTERGE ÖNİZLEMESİ</strong>: canlı TFT karesi ve sanal gidon düğmeleri.</figcaption>
+        </figure>
+      </section>
+
+      <section id="handlebar-osd">
+        <h2>Gidon düğmeleri ve bağlamsal OSD modları</h2>
+        <p>Gidondaki fiziksel <kbd>↑</kbd> ve <kbd>↓</kbd> düğmeleri (ve ekrandaki sanal oklar), dört bağlamsal modda <strong>650 ms</strong> penceresi içinde çoklu tıklama hareketlerini algılar.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>OSD modu</th>
+                <th><kbd>↑</kbd> (1×)</th>
+                <th><kbd>↓</kbd> (1×)</th>
+                <th>Otomatik dönüş</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HARİTA</strong> (varsayılan, 1× sabit)</td>
+                <td><strong>Uzaklaştır</strong> (AA ve OSM’de)</td>
+                <td><strong>Geri + ortala</strong> (AA) / <strong>Merkez ve yakınlaştırmayı sıfırla</strong> (OSM)</td>
+                <td>Varsayılan mod</td>
+              </tr>
+              <tr>
+                <td><strong>MEDYA</strong></td>
+                <td>Sonraki parça (3×: ses +%12)</td>
+                <td>Oynat / Duraklat (3×: ses −%12)</td>
+                <td><strong>20 sn</strong> hareketsizlik → HARİTA</td>
+              </tr>
+              <tr>
+                <td><strong>MENU</strong> (AA Ana Ekran)</td>
+                <td>Sonraki öğe (döner +1)</td>
+                <td>Öğe seç</td>
+                <td><strong>60 sn</strong> sonra veya hareket edince → HARİTA</td>
+              </tr>
+              <tr>
+                <td><strong>ARAMA</strong> (gelen)</td>
+                <td><strong>Cevapla</strong></td>
+                <td><strong>Reddet</strong></td>
+                <td>Bittiğinde / reddedilince → HARİTA</td>
+              </tr>
+              <tr>
+                <td><strong>ARAMA</strong> (aktif görüşme)</td>
+                <td><strong>Sesi artır</strong> (hemen +%10 arama sesi)</td>
+                <td><strong>Sesi azalt</strong> (hemen −%10 arama sesi)</td>
+                <td>Görüşme bitince → HARİTA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><small><strong>HARİTA</strong> modunda tek tıklamalar (<kbd>↑ 1×</kbd> ve <kbd>↓ 1×</kbd>) temel sürüş kontrollerinin her zaman öngörülebilir kalması için aktif harita kaynağına göre sabittir.</small></p>
+
+        <h3>Genel ve özelleştirilebilir hareketler</h3>
+        <dl class="controls">
+          <dt><kbd>↑</kbd> çift tıklama (2×) — sabit</dt>
+          <dd>ARAMA modu dışında OSD modları arasında geçiş yapar: AA modunda <strong>HARİTA → MEDYA → MENU → ARAMA</strong> (OSM’de <strong>HARİTA ↔ MEDYA</strong>; ARAMA yalnızca aktif/gelen arama sırasında görünür).</dd>
+          <dt><kbd>↓</kbd> çift tıklama (2×) — özelleştirilebilir</dt>
+          <dd>ARAMA modu dışında seçtiğiniz eylemi çalıştırır — varsayılan olarak <strong>Sesli asistan</strong>. Atama AA ve OSM arasında ortaktır.</dd>
+          <dt><kbd>↑</kbd> veya <kbd>↓</kbd> üçlü tıklama (3×)</dt>
+          <dd><strong>MEDYA</strong> modunda medya sesini <strong>%12’lik adımlarla</strong> ayarlar (OSD altında 12 bölmeli çubuk görünür). <strong>HARİTA</strong> ve <strong>MENU</strong>’de varsayılan olarak kapalıdır (<em>Eylem yok</em>) ve ayarlardan atanabilir. Not: 3× hareket atamak, eşleşen 2× hareketine 650 ms bekleme ekler.</dd>
+        </dl>
+
+        <h3>Önemli kontrol ayrıntıları</h3>
+        <ul>
+          <li><strong>Yakınlaştırma döngüsü (atanabilir):</strong> ardışık tetiklemelerde iki kez uzaklaştırır, üçüncüde geri + ortala uygular.</li>
+          <li><strong>MENU modu (yalnızca dururken, AA modu):</strong> güvenlik için yalnızca <strong>Telefon GPS’i açıkken ve 0 km/sa ölçerken</strong> kullanılabilir. Hareket edildiğinde, GPS kesildiğinde veya kapatıldığında otomatik olarak navigasyona döner.</li>
+          <li><strong>Özelleştirme (Ayarlar → Gelişmiş → Gidon düğmeleri):</strong> sabit HARİTA eylemlerini gösterir ve <kbd>↓ 2×</kbd>, <kbd>↑ 3×</kbd>, <kbd>↓ 3×</kbd> atamalarını düzenlemenizi sağlar. <kbd>Varsayılan düğmeleri geri yükle</kbd> ile sıfırlayabilirsiniz.</li>
+        </ul>
+
+        <!-- SCREENSHOT: manual/images/12-przyciski-kierownicy.png -->
+        <figure class="shot">
+          <img src="images/12-przyciski-kierownicy.png"
+               alt="Ayarlar -> Gelişmiş altında Gidon düğmeleri bölümü"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Ekran görüntüsü 12</span>
+            <code class="shot-file">images/12-przyciski-kierownicy.png</code>
+            <span class="shot-desc">Sabit 1× HARİTA eylemlerini ve düzenlenebilir 2×/3× atamalarını gösteren Gidon düğmeleri paneli.</span>
+          </div>
+          <figcaption><strong>Ayarlar → Gelişmiş → Gidon düğmeleri</strong> altında gidon hareketlerini özelleştirme.</figcaption>
+        </figure>
+      </section>
+
+      <section id="moto-connect">
+        <h2>Moto Connect ve Kontakla otomatik başlatma</h2>
+        <h3>Moto Connect (kayıtlı araçlar)</h3>
+        <p><strong>MOTO CONNECT</strong> kartı <strong>Skuter</strong> sekmesinde bulunur (hızlı Bağlan/Bağlantıyı kes ayrıca <strong>Kokpit</strong> alt çubuğunda da vardır):</p>
+        <ul>
+          <li>En fazla <strong>3 YCCU aracı</strong> kaydedin ve tek dokunuşla yeniden bağlanın.</li>
+          <li><kbd>X</kbd> düğmesi aracı Android Bluetooth eşleştirmesini silmeden MICROBike listesinden kaldırır.</li>
+          <li><kbd>Bağlantıyı kes</kbd> aktif gösterge oturumunu sonlandırır (açıksa Otomatik başlatmayı da kapatır).</li>
+        </ul>
+
+        <h3>Kontakla otomatik başlat</h3>
+        <p><strong>Kontakla otomatik başlat</strong> (<strong>Skuter → MOTO CONNECT</strong> içinde ve İlk kurulum sihirbazının 2. adımında) hafif bir Bluetooth bekleme hizmeti çalıştırarak skuterinizin kontağını açtığınızda MICROBike’ın otomatik bağlanmasını sağlar.</p>
+        <ul>
+          <li><strong>Varsayılan olarak kapalıdır:</strong> kayıtlı bir araç seçip anahtarı açıkça etkinleştirin.</li>
+          <li><strong>Çalışma biçimi:</strong> bildirimli bir ön plan hizmeti yaklaşık 30 saniyede bir (deneme başına en fazla 8 sn) yeniden dener. Bluetooth olayları (Bluetooth’un açılması veya YCCU’nun görünmesi) sonraki denemeyi hızlandırır.</li>
+          <li><strong>Telefon yeniden başlatıldıktan sonra:</strong> ekran kilidi açıldığında bekleme otomatik devam eder (sistem pil kurallarına bağlı olarak). Durdurulduysa <kbd>Beklemeyi sürdür</kbd> düğmesini kullanın.</li>
+          <li><strong>AA sunucu ön koşulu:</strong> Bluetooth otomatik kurulur; AA modunda <strong>Android Auto ana birim sunucusu zaten çalışıyor olmalıdır</strong>. Arka planda yansıtma yalnızca YCCU doğrulaması başarılı olduktan sonra başlar.</li>
+        </ul>
+        <p class="callout"><strong>Önemli:</strong> <kbd>Bağlantıyı kes</kbd> Otomatik başlatmayı kapatır. Uygulamaların YCCU modülü için çakışmaması adına <strong>StreetCross</strong>’u açmadan önce Otomatik başlatmayı kapatın. <strong>Yamaha MyRide</strong>’ı MICROBike ile birlikte kullanmak istiyorsanız <strong>Skuter → TELEMETRİ</strong> altında <em>Telemetri kaynağı</em>nı <strong>Fabrika / MyRide</strong> yapın.</p>
+
+        <!-- SCREENSHOT: manual/images/13-autostart-po-zaplonie.png -->
+        <figure class="shot">
+          <img src="images/13-autostart-po-zaplonie.png"
+               alt="Skuter sekmesinde MOTO CONNECT ve Kontakla otomatik başlat kartı"
+               loading="lazy">
+          <div class="shot-placeholder shot-placeholder--wide" hidden>
+            <span class="shot-badge">Ekran görüntüsü 13</span>
+            <code class="shot-file">images/13-autostart-po-zaplonie.png</code>
+            <span class="shot-desc">Kayıtlı araç ve Kontakla otomatik başlat anahtarını gösteren MOTO CONNECT kartı.</span>
+          </div>
+          <figcaption><strong>Skuter → MOTO CONNECT</strong> altında kayıtlı araç ve <strong>Kontakla otomatik başlat</strong>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="display-settings">
+        <h2>Ayarlar, uygulama temaları, ekran modu ve DPI</h2>
+        <p><strong>Ayarlar</strong> sekmesi günlük tercihleri en üstte tutar; teknik Android Auto ve gidon seçeneklerini açılır <strong>Gelişmiş</strong> bölümünde gruplar.</p>
+
+        <h3>Günlük ayarlar</h3>
+        <dl class="features">
+          <dt>Kurulum sihirbazını başlat</dt>
+          <dd>4 adımlı İlk kurulum sihirbazını (AA, Moto Connect, GPS, Başla) istediğiniz zaman yeniden açar.</dd>
+
+          <dt>Harita kaynağı</dt>
+          <dd><strong>Android Auto</strong> ile dahili <strong>OpenStreetMap</strong> arasında seçim yapın (Kokpit’ten de doğrudan değiştirilebilir).</dd>
+
+          <dt>Parlaklık (gündüz / gece harita teması)</dt>
+          <dd>
+            <ul>
+              <li><strong>Açık</strong> — gündüz harita temasını zorlar (AA ve OSM’de).</li>
+              <li><strong>Koyu</strong> — gece harita temasını zorlar (OSM’de 3B binalı koyu stili açar).</li>
+              <li><strong>Otomatik</strong> — son GPS konumunuz ve telefon saatinden şafak ve alacakaranlığı yerel olarak hesaplar (hemen ve 10 dakikada bir, tamamen çevrimdışı). <strong>Tam konum</strong> izni gerektirir; GPS yoksa gündüz kullanılır.</li>
+            </ul>
+          </dd>
+
+          <dt>Uygulama teması</dt>
+          <dd>Yamaha’dan ilham alan beş renk teması: varsayılan <strong>Avio Blue</strong>, <strong>MICROBike Camgöbeği</strong>, <strong>Crystal Graphite</strong>, açık <strong>Ceramic Grey</strong> ve <strong>Dark Magma</strong>.</dd>
+
+          <dt>Hız birimi</dt>
+          <dd>GPS istatistikleri, 0–100 km/sa / 0–60 mil/sa ölçümü ve gösterge alt çubuğu için <strong>km/sa</strong> ile <strong>mil/sa</strong> arasında geçiş yapar.</dd>
+
+          <dt>Gelen aramalar ve Göstergede mesajlar</dt>
+          <dd>MICROBike telemetrisi açıkken gelen aramaların harita üzerinde <strong>OSD kartı</strong> olarak mı yoksa Yamaha’nın <strong>Yerel ekranında</strong> mı görüneceğini seçin. <strong>Göstergede mesajlar</strong> altından hangi uygulamaların (örn. SMS/MMS/RCS, WhatsApp, Messenger, Signal, Telegram) yeni bildirimlerini göstergenin yerel mesaj listesine ileteceğini belirleyin (varsayılan olarak kapalı; Bildirim erişimi gerekir).</dd>
+
+          <dt>Güç uyarıları ve tam sürüm</dt>
+          <dd>Telefon pili (%10–%50) ve skuter aküsü (12,0–12,5 V) uyarı eşiklerini ayarlayın; 14 günlük ücretsiz denemeyi veya Google Play tek seferlik tam sürüm kilidini (promosyon kodları desteklenir) yönetin.</dd>
+        </dl>
+
+        <!-- SCREENSHOT: manual/images/22-ustawienia-glowne.png -->
+        <figure class="shot">
+          <img src="images/22-ustawienia-glowne.png"
+               alt="Kurulum sihirbazı, Harita kaynağı, Parlaklık ve Avio Blue temasını gösteren Ayarlar sekmesi"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Ekran görüntüsü 22</span>
+            <code class="shot-file">images/22-ustawienia-glowne.png</code>
+            <span class="shot-desc">Ayarlar sekmesinin üst kısmı: Kurulum sihirbazı, Harita kaynağı, Parlaklık ve Uygulama teması.</span>
+          </div>
+          <figcaption><strong>Ayarlar</strong> sekmesindeki günlük seçenekler: sihirbaz, harita kaynağı, parlaklık ve Yamaha temaları.</figcaption>
+        </figure>
+
+        <h3>“Gelişmiş” bölümü</h3>
+        <dl class="features">
+          <dt>Skuter ekran modu (Android Auto)</dt>
+          <dd>
+            <ul>
+              <li><strong>Çubuksuz</strong> (varsayılan) — sol Android Auto uygulama çubuğunu kırparak haritanın TFT ekranda maksimum alanı doldurmasını sağlar.</li>
+              <li><strong>Tam ekran</strong> — sol uygulama çubuğu dahil tüm Android Auto ekranını orantılı olarak gönderir.</li>
+            </ul>
+          </dd>
+
+          <dt>Ekran yoğunluğu (DPI)</dt>
+          <dd><strong>120, 140, 160 (varsayılan) ve 180 DPI</strong> arasında seçim yapın. Daha yüksek DPI yazıları ve düğmeleri büyütür; daha düşük DPI daha fazla harita alanı gösterir. Kaydırıcı bırakıldığında Android Auto kısa süre yeniden bağlanır — ardından merkez kalibrasyonunuzu kontrol edin.</dd>
+
+          <dt>Gidon düğmeleri</dt>
+          <dd>Sabit HARİTA tıklamalarını görüntüler ve <kbd>↓ 2×</kbd>, <kbd>↑ 3×</kbd>, <kbd>↓ 3×</kbd> atamalarını özelleştirir.</dd>
+
+          <dt>Telefon haritası</dt>
+          <dd>İsteğe bağlı <strong>Harita uygulamasını telefonda da aç</strong> seçeneği, Android Auto bağlandığında telefonunuzda seçili harita uygulamasını otomatik açar (<strong>Google Maps, Yanosik, Waze, Organic Maps, OsmAnd ve OsmAnd+</strong> desteklenir). Android Auto içindeki aktif uygulamayı değiştirmez.</dd>
+        </dl>
+
+        <!-- SCREENSHOT: manual/images/14-ustawienia-obrazu-dpi.png -->
+        <figure class="shot">
+          <img src="images/14-ustawienia-obrazu-dpi.png"
+               alt="Ayarlar içinde Skuter ekran modu ve DPI kaydırıcısını gösteren Gelişmiş bölümü"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Ekran görüntüsü 14</span>
+            <code class="shot-file">images/14-ustawienia-obrazu-dpi.png</code>
+            <span class="shot-desc">Skuter ekran modu ve DPI kaydırıcısı (120–180) açık Gelişmiş bölümü.</span>
+          </div>
+          <figcaption>Açık <strong>Gelişmiş</strong> bölümü: skuter ekran modu ve <strong>DPI</strong> yoğunluk kaydırıcısı.</figcaption>
+        </figure>
+      </section>
+
+      <section id="saved-places">
+        <h2>Yerler: Ev, İş, Favoriler ve son park konumu</h2>
+        <p>Tüm kayıtlı hedefleri <strong>Rotalar → YERLER</strong> altında yönetin ve AA modunda <strong>Kokpit</strong> üzerindeki <strong>Hızlı Hedefler çubuğundan</strong> tek dokunuşla başlatın. AA modunda hedefler Google Maps’te açılır; OSM modunda dahili navigasyon doğrudan yönlendirir.</p>
+
+        <h3>En hızlı yol: doğrudan Google Maps’ten paylaşın</h3>
+        <ol class="steps">
+          <li><strong>Google Maps</strong>’te herhangi bir hedef veya pin açın.</li>
+          <li><strong>Paylaş</strong>’a dokunun ve <strong>MICROBike</strong>’ı seçin.</li>
+          <li><strong>GOOGLE MAPS’TEN YER</strong> ekranında gerekirse ad veya adresi düzenleyin, ardından <strong>Ev olarak kaydet</strong>, <strong>İş olarak kaydet</strong>, <strong>Favorilere ekle</strong> (en fazla 5 yer) veya hemen <strong>Buraya git</strong> seçeneğine dokunun.</li>
+        </ol>
+
+        <!-- SCREENSHOT: manual/images/15-google-maps-udostepnij.png -->
+        <figure class="shot">
+          <img src="images/15-google-maps-udostepnij.png"
+               alt="Google Maps’ten yer paylaşıldıktan sonraki MICROBike ekranı"
+               loading="lazy">
+          <div class="shot-placeholder" hidden>
+            <span class="shot-badge">Ekran görüntüsü 15</span>
+            <code class="shot-file">images/15-google-maps-udostepnij.png</code>
+            <span class="shot-desc">Paylaş → MICROBike sonrası Ev, İş, Favoriler veya Navigasyon ekranı.</span>
+          </div>
+          <figcaption>Hedefleri doğrudan Google Maps’ten Ev, İş veya Favoriler olarak kaydetme.</figcaption>
+        </figure>
+
+        <h3>Kayıtlı yerler, gösterge menüleri ve park pini</h3>
+        <ul>
+          <li><strong>Ev ve İş:</strong> adresleri <strong>Rotalar → YERLER</strong> altından elle girin veya Google Maps’ten paylaşın. Aynı hedefler hem Kokpit çubuğundan hem de Yamaha göstergesinin <em>Ev / İş</em> menüsünden çalışır.</li>
+          <li><strong>Favori yerler (en fazla 5) ve yakıt istasyonları:</strong> eksiksiz kayıtlar göstergenin <strong>Favoriler</strong> menüsüne senkronize olur; <strong>Yakıt istasyonları</strong> yakındaki en fazla 5 gerçek istasyonu listeler (çevrimdışı yedek ile). Aktif GPS ile her iki liste göstergede hesaplanan <strong>mesafe</strong> ve <strong>yönü</strong> gösterir.</li>
+          <li><strong>Son park konumu <code>[P]</code>:</strong> MICROBike telemetrisi açıkken doğru bir GPS sinyaliyle kontağı kapattığınızda MICROBike park ettiğiniz yeri otomatik hatırlar. <em>YERLER</em> bölümünde veya Kokpit çubuğunda <strong><code>[P]</code></strong> simgesine dokunmak skuter pinini ve yürüyüş rotasını gösteren haritayı açar.</li>
+          <li><strong>Rotayı durdur:</strong> göstergede rotayı durdur seçildiğinde OSM yönlendirmesi durur veya Google Maps’ten aktif navigasyonu kapatması istenir.</li>
+        </ul>
+        <p class="tip"><strong>İpucu:</strong> MICROBike arka plandayken gösterge menüsünden seçilen AA rotalarının açılabilmesi için isteğe bağlı <strong>Diğer uygulamaların üzerinde göster</strong> iznini verin.</p>
+      </section>
+
+      <section id="gps-stats">
+        <h2>GPS, sürüş istatistikleri ve yatış açısı</h2>
+        <p><strong>Skuter</strong> sekmesindeki <strong>GPS, İSTATİSTİKLER</strong> kartı telefonunuzun GPS alıcısını ve hareket sensörlerini kullanır (tam konum izni verildiğinde otomatik açılır; <kbd>Telefon GPS</kbd> kapatıldığında bu tercih hatırlanır).</p>
+        <ul>
+          <li><strong>Hız ve mesafe:</strong> yolculuk mesafesi, en yüksek hız (<code>Vmax</code>), ortalama sürüş hızı (<code>Vavg</code>) ile toplam, hareket (&gt;2 km/sa) ve durma süresi.</li>
+          <li><strong>Dinamikler ve yatış:</strong> <code>0–100 km/sa</code> (veya <code>0–60 mil/sa</code>) hızlanma ölçümü, tepe ivmelenme/frenleme (<code>g</code>), canlı yatış açısı ve sol/sağ maksimum yatış. Telefonu dik ve ileri bakacak şekilde sabitleyin, durun, <kbd>0° kalibre et</kbd>’e dokunun ve GPS açıkken harekete geçin.</li>
+          <li><strong>Rakım:</strong> anlık rakım, <code>ALT min</code>, <code>ALT max</code> ve yükseklik farkı. İstediğiniz zaman <kbd>Sürüş istatistiklerini sıfırla</kbd> ile sıfırlayabilirsiniz.</li>
+          <li><strong>Android Auto hızı, MENU ve şarj kontrolü:</strong> güncel GPS okumaları (≤5 sn) Android Auto hıza duyarlı yakınlaştırmayı besler, 0 km/sa hızda <strong>MENU</strong> modunu açar ve 30 km/sa üzerinde şarj arızası uyarısını etkinleştirir.</li>
+        </ul>
+
+        <!-- SCREENSHOT: manual/images/16-gps-i-akumulator.png -->
+        <figure class="shot">
+          <img src="images/16-gps-i-akumulator.png"
+               alt="Skuter sekmesinde Hız, mesafe, dinamikler ve yatışı gösteren GPS, İSTATİSTİKLER kartı"
+               loading="lazy">
+          <div class="shot-placeholder shot-placeholder--wide" hidden>
+            <span class="shot-badge">Ekran görüntüsü 16</span>
+            <code class="shot-file">images/16-gps-i-akumulator.png</code>
+            <span class="shot-desc">Telefon GPS anahtarı, Hız ve mesafe ile Dinamikler ve yatış bloklarını gösteren kart.</span>
+          </div>
+          <figcaption><strong>Skuter</strong> sekmesinde <strong>GPS, İSTATİSTİKLER</strong>: hız, mesafe, dinamikler ve yatış açısı.</figcaption>
+        </figure>
+      </section>
+
+      <section id="battery-alerts">
+        <h2>Araç telemetrisi, skuter aküsü ve güç uyarıları</h2>
+        <p><strong>Skuter</strong> sekmesindeki <strong>TELEMETRİ</strong> kartı skuterinizin CCU modülüyle Bluetooth Low Energy üzerinden haberleşir — araç parametreleri için <strong>GPS konumu gerekmez</strong>.</p>
+
+        <ul>
+          <li><strong>Telemetri kaynağı (MICROBike / Fabrika / MyRide):</strong>
+            <ul>
+              <li><strong>MICROBike</strong> (varsayılan) — gösterge doğrulandıktan sonra sürekli bir CCU BLE oturumu yürütür: canlı akü voltajı, motor devri (RPM), ECU hızı, gaz kelebeği %, emme ve atmosfer basıncı, soğutma/hava sıcaklığı, ODO ve DTC arıza kodlarını okur; ayrıca saat/dil senkronizasyonu, göstergede hava durumu, yerel arama/mesajlar ve kontak kapanma algılamasını (otomatik GPX kaydını bitirme ve park yerini kaydetme) yönetir.</li>
+              <li><strong>Fabrika / MyRide</strong> — fabrika <strong>Yamaha MyRide</strong> uygulamasının arka planda kesintisiz bağlı kalması için MICROBike’ın CCU BLE oturumunu derhal durdurur.</li>
+            </ul>
+          </li>
+          <li><strong>Manuel okuma:</strong> sürekli oturum dışında kontak açık ve araç bağlıyken istediğiniz zaman <kbd>Parametreleri oku</kbd> düğmesine dokunabilirsiniz.</li>
+          <li><strong>Özel uyarı eşikleri:</strong> <strong>Ayarlar → Göstergede güç uyarıları</strong> altından düzenleyin:
+            <ul>
+              <li><strong>Telefon pili eşiği:</strong> %10 ile %50 arası %10’luk adımlarla (varsayılan <strong>%20</strong>, şarj olmuyorken).</li>
+              <li><strong>Skuter aküsü eşiği:</strong> 12,0 V ile 12,5 V arası 0,1 V adımlarla (varsayılan <strong>12,4 V</strong>).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>TFT ekranında kritik yanıp sönen uyarılar</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Durum</th>
+                <th>Tetikleyici</th>
+                <th>TFT ekran davranışı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kritik düşük skuter aküsü</strong></td>
+                <td>Voltaj ≤ <strong>11,5 V</strong></td>
+                <td>Skuter voltaj göstergesi <span class="badge badge-warn">kırmızı yanıp söner</span> (0,5 sn arayla).</td>
+              </tr>
+              <tr>
+                <td><strong>Sürüş sırasında şarj etmiyor</strong></td>
+                <td>Güncel GPS &gt; <strong>30 km/sa</strong> ve voltaj &lt; <strong>13,8 V</strong></td>
+                <td>Skuter voltajı <span class="badge badge-warn">kırmızı yanıp söner</span> ve alt çubuk voltajla birlikte <strong><code>! ŞARJ YOK.</code></strong> gösterir.</td>
+              </tr>
+              <tr>
+                <td><strong>Kritik düşük telefon pili</strong></td>
+                <td>Seviye ≤ <strong>%10</strong> (şarj olmuyor)</td>
+                <td>Telefon pil göstergesi <span class="badge badge-warn">kırmızı yanıp söner</span> (0,5 sn arayla).</td>
+              </tr>
+              <tr>
+                <td><strong>Normal / şarj oluyor</strong></td>
+                <td>Uyarı eşiklerinin üzerinde</td>
+                <td>Sabit görünüm; telefon pili <span class="badge badge-ok">yeşil</span> (şarj olurken sarı şimşek simgesiyle).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SCREENSHOT: manual/images/21-telemetria.png -->
+        <figure class="shot">
+          <img src="images/21-telemetria.png"
+               alt="Telemetri kaynağı seçici ve Parametreleri oku düğmesini gösteren TELEMETRİ kartı"
+               loading="lazy">
+          <div class="shot-placeholder shot-placeholder--wide" hidden>
+            <span class="shot-badge">Ekran görüntüsü 21</span>
+            <code class="shot-file">images/21-telemetria.png</code>
+            <span class="shot-desc">MICROBike / Fabrika / MyRide seçicisi ve Parametreleri oku düğmesini içeren TELEMETRİ kartı.</span>
+          </div>
+          <figcaption><strong>Skuter</strong> sekmesindeki <strong>TELEMETRİ</strong> kartı (üstte GPS <strong>Rakım</strong> bloğu görünür).</figcaption>
+        </figure>
+      </section>
+
+      <section id="permissions">
+        <h2>Uygulama izinleri, dil ve gizlilik</h2>
+        <p>Tüm izinleri istediğiniz zaman <strong>Ayarlar → İZİNLER</strong> (<kbd>İzinleri yönet</kbd>) altından gözden geçirebilirsiniz.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>İzin</th>
+                <th>Amaç</th>
+                <th>Olmadan neler çalışır</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Yakındaki cihazlar</strong></td>
+                <td>Yamaha YCCU göstergesini bulma ve bağlanma, Otomatik başlatma ve CCU telemetri / akü voltajı ölçümü.</td>
+                <td>Android Auto önizlemesi ve OSM navigasyonu telefonda çalışmaya devam eder.</td>
+              </tr>
+              <tr>
+                <td><strong>Tam konum (GPS)</strong></td>
+                <td>OSM yönlendirmesi, GPX kaydı, park pini, Android Auto GPS hızı, sürüş istatistikleri, Otomatik gündüz/gece, dururken MENU, şarj uyarısı ve gösterge hava durumu.</td>
+                <td>Harita yansıtma ve gösterge bağlantısı normal çalışır; Açık/Koyu tema elle seçilebilir.</td>
+              </tr>
+              <tr>
+                <td><strong>MICROBike bildirimleri</strong> (Android 13+)</td>
+                <td>Durdurma düğmeli kalıcı Bluetooth ve GPS hizmet bildirimleri.</td>
+                <td>Hizmetler bildirim çubuğunda görünmeden çalışmaya devam edebilir.</td>
+              </tr>
+              <tr>
+                <td><strong>Telefon durumu</strong></td>
+                <td>Göstergede çalan ve aktif aramaların daha doğru algılanması. Kişilere veya arama geçmişine erişmez.</td>
+                <td>MICROBike aramaları telefonun ses modundan algılamaya geçer.</td>
+              </tr>
+              <tr>
+                <td><strong>Bildirim erişimi (OSD)</strong></td>
+                <td>Arayan adı/numarası, parça adı, oynat/duraklat durumu ve seçili mesajları göstergede gösterir.</td>
+                <td>ARAMA ve MEDYA genel etiketlerle çalışır; gösterge mesajları kapalı kalır.</td>
+              </tr>
+              <tr>
+                <td><strong>Diğer uygulamaların üzerinde göster</strong></td>
+                <td>MICROBike arka plandayken gösterge menüsünden rota (Ev, İş, Favoriler) ve sesli asistan başlatır.</td>
+                <td>Gösterge bağlantısı ve uygulama açıkken rota başlatma normal çalışır.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Gizlilik ve uygulama dili</h3>
+        <ul>
+          <li>Yerel veriler, GPX dosyaları ve OSM / hava durumu ağ istekleri <a href="#privacy-policy">gizlilik politikasında</a> açıklanmaktadır.</li>
+          <li><strong>Uygulama dili:</strong> Türkçe, İngilizce, Lehçe, Almanca, İtalyanca, İspanyolca ve Fransızca (Android 13+: <em>Ayarlar → Uygulamalar → MICROBike → Dil</em>).</li>
+        </ul>
+      </section>
+
+      <p class="part-heading">Bölüm 3 · Destek</p>
+
+      <section id="troubleshooting">
+        <h2>Sorun giderme</h2>
+
+        <details>
+          <summary>Android Auto önizlemesi açılmıyor veya bağlanıyor aşamasında kalıyor</summary>
+          <p>Android Auto’da ana birim sunucusunun çalıştığından emin olun (Android Auto ayarları → <kbd>⋮</kbd> → <strong>Ana birim sunucusunu başlat</strong>). Zaten çalışıyorsa <strong>Ana birim sunucusunu durdur</strong> deyip yeniden başlatın, MICROBike’ta <strong>Kokpit</strong> sekmesine dönün ve <kbd>BAŞLAT</kbd>’a dokunun.</p>
+        </details>
+
+        <details>
+          <summary>MICROBike, YCCU göstergesini bulamıyor veya bağlanamıyor</summary>
+          <p>Dört noktayı kontrol edin: skuter kontağı açık olmalı, <strong>YCCU</strong> Android Bluetooth ayarlarında eşleştirilmiş olmalı, MICROBike’a <strong>Yakındaki cihazlar</strong> izni verilmiş olmalı ve <strong>StreetCross</strong> tamamen kapalı olmalıdır (MICROBike telemetrisi kullanıyorsanız <strong>Yamaha MyRide</strong> da kapalı olmalıdır). Ardından <strong>Skuter → MOTO CONNECT</strong> altında yeniden deneyin.</p>
+        </details>
+
+        <details>
+          <summary>Ekran kapatılınca yansıtma duruyor (özellikle Xiaomi / MIUI / HyperOS)</summary>
+          <p>Agresif pil tasarrufu ekran kilitlendikten kısa süre sonra Android Auto veya MICROBike’ı uyutabilir:</p>
+          <ol class="steps">
+            <li>Telefon <strong>Ayarlar → Uygulamalar → Android Auto</strong> (Uygulama bilgisi) ekranını açın.</li>
+            <li>Varsa <strong>Arka planda otomatik başlatma</strong> seçeneğini açın.</li>
+            <li><strong>Pil tasarrufu / Pil</strong> bölümüne girip <strong>Kısıtlama yok</strong>’u seçin.</li>
+            <li>Sistem MICROBike’ı da durduruyorsa (örn. Otomatik başlatma beklemesinde) aynı adımları <strong>MICROBike</strong> için tekrarlayın.</li>
+          </ol>
+          <p>Menü adları MIUI, HyperOS ve diğer üreticilerde (Samsung, Huawei, OnePlus) küçük farklılıklar gösterebilir.</p>
+          <!-- SCREENSHOT: manual/images/17-xiaomi-bateria.png -->
+          <figure class="shot">
+            <img src="images/17-xiaomi-bateria.png"
+                 alt="Kısıtlama yok ve Otomatik başlatma açık Xiaomi pil ayarları"
+                 loading="lazy">
+            <div class="shot-placeholder shot-placeholder--wide" hidden>
+              <span class="shot-badge">Ekran görüntüsü 17</span>
+              <code class="shot-file">images/17-xiaomi-bateria.png</code>
+              <span class="shot-desc">Xiaomi uygulama ayarları: Otomatik başlatma açık ve Pil “Kısıtlama yok”.</span>
+            </div>
+            <figcaption>Xiaomi (MIUI / HyperOS) için örnek pil yapılandırması.</figcaption>
+          </figure>
+          <p class="support-link"><a href="https://www.mi.com/global/support/faq/details/KA-538010/">Pil kısıtlamaları hakkında Xiaomi destek kılavuzu</a></p>
+        </details>
+
+        <details>
+          <summary>Ortala hareketi (↓ 1× / Geri + ortala) haritadaki düğmeyi ıskalıyor</summary>
+          <p>Farklı navigasyon uygulamaları ve DPI ayarları ortala düğmesini farklı konumlara yerleştirir. Dururken <strong>Kokpit</strong> önizlemesinde haritayı açın, nişangah simgesine (<strong>Merkezi kalibre et</strong>) dokunun ve aktif harita alanındaki pusula/ortala simgesinin tam ortasına dokunun (siyah kenar boşluklarına değil).</p>
+        </details>
+
+        <details>
+          <summary>Gidon düğmesiyle MENU (AA Ana Ekran) moduna geçilemiyor</summary>
+          <p><strong>MENU</strong> modu yalnızca Android Auto modunda çalışır ve hareket halindeyken güvenlik nedeniyle engellenir. Üç koşulun tamamı sağlanmalıdır: <strong>Tam konum</strong> izni verilmiş olmalı, <strong>Telefon GPS</strong> açık olmalı (<strong>Skuter</strong> sekmesinde) ve güncel <strong>0 km/sa</strong> GPS okuması bulunmalıdır. Kapalı garajda GPS sinyali yokken MENU kullanılamaz.</p>
+        </details>
+
+        <details>
+          <summary>Göstergede arayan adı, parça adı veya mesajlar görünmüyor</summary>
+          <p><strong>Ayarlar → İZİNLER → İzinleri yönet</strong> bölümünü açın ve MICROBike için <strong>Bildirim erişimi (OSD)</strong> iznini etkinleştirin. <strong>Telefon durumu</strong> izni de arama algılamasını iyileştirir. Gösterge mesajları için ayrıca <strong>Ayarlar → Göstergede mesajlar</strong> altından mesajlaşma uygulamalarınızı seçin ve <em>Telemetri kaynağı</em>nın <strong>MICROBike</strong> olduğundan emin olun.</p>
+        </details>
+
+        <details>
+          <summary>Skuter akü voltajı veya CCU telemetri okuması başarısız oluyor / zaman aşımına uğruyor</summary>
+          <p><strong>Skuter → TELEMETRİ</strong> altında <em>Telemetri kaynağı</em>nın <strong>MICROBike</strong> olduğunu doğrulayın (<em>Fabrika / MyRide</em> değil). Kontağın açık, aracın <strong>MOTO CONNECT</strong>’te bağlı ve <strong>Yamaha MyRide</strong> ile <strong>StreetCross</strong>’un tamamen kapalı olduğundan emin olup <kbd>Parametreleri oku</kbd>’ya dokunun.</p>
+        </details>
+
+        <details>
+          <summary>Ev / İş / Favori yeni rota başlatmak yerine ara durak ekliyor</summary>
+          <p>Google Maps’te zaten aktif bir rota varsa ve otomatik kapatılamıyorsa, Android Auto önizlemesinde veya Google Maps’te mevcut navigasyonu elle sonlandırıp yeni hedefinizi tekrar seçin.</p>
+        </details>
+
+        <details>
+          <summary>Hata nasıl bildirilir veya geri bildirim nasıl gönderilir?</summary>
+          <p><strong>Ayarlar</strong> sekmesinin en altında <strong>Geliştiriciye hata bildir</strong>’e dokunun. Ne yapmaya çalıştığınızı, ne olduğunu ve ne zaman gerçekleştiğini (en fazla 1.500 karakter) açıklayın — telefon modeli ve Android sürümü faydalı olur. Yalnızca yazdığınız metin gönderilir (günlük veya araç verisi gönderilmez); parola veya kişisel veri eklemeyin.</p>
+        </details>
+      </section>
+
+      <section id="disclaimers">
+        <h2>Deneysel özellikler, üçüncü taraf hizmetler ve uyarılar</h2>
+        <ul>
+          <li><strong>Deneysel özellikler:</strong> <strong>Android Auto yansıtma modu</strong> (Android Auto geliştirici ayarlarında yerel ana birim sunucusunun elle etkinleştirilmesini gerektirir) ve <strong>skuter telemetri / akü voltajı okuması (BLE/CCU)</strong> deneysel özelliklerdir. CCU değerleri yalnızca bilgi amaçlıdır; her iki özellik de telefon modeline, Android sürümüne, Android Auto uygulamasına ve gösterge yazılımına bağlıdır.</li>
+          <li><strong>Üçüncü taraf OSM ve hava durumu hizmetleri:</strong> OpenStreetMap navigasyonu, GPX harita önizlemeleri ve isteğe bağlı gösterge hava durumu bağımsız halka açık hizmetleri kullanır — <strong>OpenFreeMap</strong> (Hyperknot Software Kft.), <strong>Valhalla</strong> (FOSSGIS e.V.), <strong>Photon</strong> (Komoot) ve <strong>Open-Meteo</strong> — ve SLA garantisi olmadan sunulur. İşletmeciler hız sınırı getirebilir, kesinti yaşayabilir, API’leri değiştirebilir veya hizmeti sonlandırabilir.</li>
+          <li><strong>Harici uygulamalar, işletim sistemi ve araç güncellemeleri:</strong> MICROBike; Android Auto, harici navigasyon uygulamaları (Google Maps, Waze, Yanosik vb.), Android işletim sistemi ve skuterin YCCU / Garmin CCU yazılımı ile birlikte çalışır. Bu sağlayıcıların yaptığı değişiklik veya güncellemeler geliştiricinin kontrolü dışındadır ve bazı özellikleri kısıtlayabilir.</li>
+          <li><strong>Üçüncü taraf kullanılabilirlik garantisi yoktur:</strong> Yürürlükteki yasaların izin verdiği ölçüde MICROBike, üçüncü taraf hizmetlerin kesintisiz çalışacağını veya dış güncellemeler sonrasında uyumluluğun süreceğini garanti etmez. Zorunlu tüketici hakları saklıdır.</li>
+          <li><strong>Bağımsız yazılım:</strong> MICROBike bağımsız bir projedir; Yamaha Motor Co., Ltd., Google LLC veya Garmin Ltd. ile bağlantılı değildir ve bu şirketler tarafından onaylanmamış veya desteklenmemiştir.</li>
+        </ul>
+      </section>
+
+      <section id="privacy-policy">
+        <h2>Gizlilik Politikası — MICROBike</h2>
+        <p class="lead">Sürüm 1.0 için güncellendi</p>
+        <p>MICROBike, motosiklet ve skuter sürücüleri için bağımsız bir uygulamadır. Kullanıcı hesabı, reklam, analitik veya izleme aracı olmadan çalışır.</p>
+
+        <h3>1. Telefonunuzdaki ve göstergedeki veriler</h3>
+        <p>Uygulama; ayarları, kayıtlı yerleri, son park konumunu, son OSM aramalarını ve eşleştirilmiş araç bilgilerini yalnızca telefonunuzda yerel olarak saklar. MICROBike bağlı göstergeye Bluetooth üzerinden navigasyon kareleri, OSD bilgileri ve seçilen bildirimleri gönderir. Arama, medya ve iletilen mesaj üst verileri yalnızca bellekte işlenir. Sürüş kaydı etkinken GPS noktaları ve zaman damgaları yerel bir GPX dosyasına yazılır. İçe aktarılan GPX dosyaları onayınızdan sonra yerel olarak kaydedilir.</p>
+
+        <h3>2. Android İzinleri ve Amaçları</h3>
+        <ul>
+          <li><strong>Yakındaki Cihazlar (Bluetooth):</strong> Yalnızca skuterinizin uyumlu göstergesine (YCCU) bağlanarak navigasyon kareleri, sürüş telemetrisi ve CCU/akü verilerini göstermek için kullanılır.</li>
+          <li><strong>Tam Konum (GPS — isteğe bağlı):</strong> OSM yönlendirmesi, GPX kaydı, park yerini kaydetme, Android Auto’ya hız iletme, sürüş istatistikleri, durma algılama, otomatik gündüz/gece temaları ve isteğe bağlı gösterge hava durumu için kullanılır. GPS hizmeti navigasyon veya kayıt sırasında ekran kilitliyken de çalışabilir. Ağ istekleri Bölüm 4’te açıklanmıştır.</li>
+          <li><strong>Bildirimler (Android 13+ — isteğe bağlı):</strong> Yalnızca Bluetooth veya GPS hizmetleri etkinken yerel ön plan durum bildirimlerini göstermek için kullanılır.</li>
+          <li><strong>Bildirim Erişimi ve Telefon Durumu (isteğe bağlı):</strong> Gelen arayan bilgilerini, çalan parça adlarını ve isteğe bağlı olarak seçilen uygulama bildirimlerini gösterge mesaj listesine iletmek için yalnızca bellekte işlenir. Uygulama hiçbir zaman kişilerinizi veya arama kayıtlarınızı okumaz ve bildirim içeriğini saklamaz.</li>
+          <li><strong>Diğer Uygulamaların Üzerinde Göster (isteğe bağlı):</strong> Yalnızca MICROBike arka planda çalışırken gidondan tetiklendiğinde seçili harita uygulamasını veya sesli asistanı başlatmak için kullanılır.</li>
+        </ul>
+
+        <h3>3. Gönüllü Hata Bildirimleri</h3>
+        <p>Uygulama içindeki isteğe bağlı “Geliştiriciye hata bildir” özelliğini kullanırsanız, sorunu inceleyebilmek için yalnızca açıkça yazdığınız metin (en fazla 1.500 karakter) iletilir. Otomatik tanılama günlüğü, GPS koordinatı veya araç kimliği eklenmez. Lütfen hata bildirimlerine kişisel veri veya parola yazmayın. Cloudflare Workers aktarıcısı kullanıldığında metin raporları yöneten bir Discord kanalına iletilir.</p>
+
+        <h3>4. OSM navigasyonu, hava durumu hizmetleri ve diğer uygulamalar</h3>
+        <p>Telefonunuz bir GPX dosyası veya park haritası önizlerken de HTTPS üzerinden harita kaynakları yükler. OSM navigasyon modunda ve isteğe bağlı CCU gösterge hava durumunda arama, rota ve hava durumu için ayrı istekler yapılır:</p>
+        <ul>
+          <li>Valhalla (FOSSGIS e.V. halka açık sunucusu), motosiklet rotalarını veya park ettiğiniz skutere yürüyüş rotasını hesaplamak için başlangıç, hedef ve ara nokta koordinatlarını alır.</li>
+          <li>Photon (Komoot halka açık sunucusu), arama metninizi (adres veya yer adı) ya da yakındaki yakıt istasyonlarını / gösterge hava durumu şehir adını bulmak için mevcut koordinatlarınızı alır.</li>
+          <li>OpenFreeMap (Hyperknot Software Kft.) harita stillerini, döşemelerini ve kaynaklarını sağlar. İstenen döşeme kimlikleri ekrandaki bölgeyi gösterir; ağ istekleri IP adresinizi sağlayıcılara görünür kılar. Bkz. <a href="https://openfreemap.org/privacy/">OpenFreeMap Gizlilik Politikası</a>.</li>
+          <li>Open-Meteo, gösterge hava durumu verilerini sağlamak için mevcut GPS koordinatlarınızı (MICROBike telemetrisi etkinken en fazla 20 dakikada veya 10 km’de bir) alır.</li>
+        </ul>
+        <p>Harici bir harita uygulamasında rota başlattığınızda MICROBike seçtiğiniz hedefi o uygulamaya aktarır. Android Auto ve Google Maps, Waze, Yanosik gibi harici uygulamalar verileri kendi gizlilik politikalarına göre işler.</p>
+
+        <h3>5. 14 günlük deneme süresi ve Google Play satın alımları</h3>
+        <p>Yeni kurulumlar TFT gösterge yansıtması için 14 günlük sınırsız deneme süresi içerir; ardından Google Play Billing üzerinden tam sürümü (tek seferlik satın alma veya promosyon kodu) açmadığınız sürece ücretsiz 15 dakika aktif yansıtma / 10 dakika mola döngüsüne geçer. Cloudflare Workers + D1 deneme hizmeti kullanıldığında uygulama, Android’in uygulamaya özel cihaz kimliğinin (<code>ANDROID_ID</code>) tuzlanmış tek yönlü SHA-256 özetini telefonda hesaplar ve ilk görülme zaman damgasını saklamak için HTTPS üzerinden yalnızca bu 64 karakterlik özeti gönderir. Ad, e-posta, konum veya ham cihaz kimliği iletilmez. Tam sürüm açıldığında uygulama bu hizmetle iletişimi durdurur. Satın almalar ve promosyon kodları doğrudan Google Play tarafından işlenir.</p>
+
+        <h3>6. Veri Saklama ve Silme</h3>
+        <p>MICROBike son üç manuel kaydı ve kayıt içeren son yedi tarihteki otomatik kayıtları saklar. İçe aktarılan rotaları ROTALAR sekmesinden silebilirsiniz. Uygulamanın yerel verilerini silmek için Android ayarlarından depolamayı temizleyin veya uygulamayı kaldırın. Dışa aktarılan veya paylaşılan GPX kopyalarını seçtiğiniz konumdan silin. İsteğe bağlı Cloudflare D1 deneme tablosundaki tek yönlü cihaz özeti ve ilk görülme zaman damgası yalnızca yeniden kurulumlarda 14 günlük deneme başlangıç tarihini korumak için tutulur ve kimliğinizi belirleyemez. Gönüllü bir hata bildiriminin silinmesini talep etmek için aşağıdaki e-posta adresinden geliştiriciyle iletişime geçin.</p>
+
+        <h3>7. Çocukların Gizliliği</h3>
+        <p>MICROBike yetişkin sürücüler (18+) için tasarlanmıştır ve çocuklara yönelik değildir.</p>
+
+        <h3>8. İletişim</h3>
+        <p>Geliştirici: Robert Ambroziewicz<br>İletişim e-postası: <a href="mailto:rambro@o2.pl">rambro@o2.pl</a></p>
+
+        <p><strong>Sorumluluk reddi:</strong> MICROBike bağımsız bir projedir; Yamaha Motor Co., Ltd., Google LLC veya Garmin Ltd. ile bağlantılı değildir. Android Auto yansıtma modu ve BLE/CCU telemetri / akü voltajı okuması deneysel özelliklerdir; bkz. <a href="#disclaimers">Deneysel özellikler ve üçüncü taraf hizmetler</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>MICROBike bağımsız bir topluluk projesidir. Yamaha, Google, Android Auto ve Garmin ilgili sahiplerinin ticari markalarıdır.</footer>
+  <script>
+    document.querySelectorAll('.shot img').forEach(function (img) {
+      function showPlaceholder() {
+        img.hidden = true;
+        if (img.nextElementSibling) img.nextElementSibling.hidden = false;
+      }
+      img.addEventListener('error', showPlaceholder);
+      if (img.complete && img.naturalWidth === 0) showPlaceholder();
+    });
+    document.querySelectorAll('.lang-switch a[href]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.location.hash && link.getAttribute('href').indexOf('#') === -1) {
+          link.setAttribute('href', link.getAttribute('href') + window.location.hash);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

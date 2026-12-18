@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guide complet MICROBike : démarrage rapide, assistant de configuration, autorisations, serveur développeur Android Auto, navigation OpenStreetMap, connexion au compteur Yamaha NMAX 125 Tech Max et toutes les fonctions.">
-  <title>MICROBike · Navigation sur le compteur Yamaha NMAX / XMAX</title>
+  <meta name="description" content="Guide complet MICROBike : démarrage rapide, assistant de configuration, autorisations, serveur développeur Android Auto, navigation OpenStreetMap, connexion au compteur Yamaha NMAX Tech Max / XMAX Tech Max et toutes les fonctions.">
+  <title>MICROBike · Navigation sur le compteur Yamaha NMAX Tech Max / XMAX Tech Max</title>
   <link rel="icon" href="microbike.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="pl" href="pl.html">
+  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="alternate" hreflang="tr" href="tr.html">
   <link rel="alternate" hreflang="it" href="it.html">
   <link rel="alternate" hreflang="es" href="es.html">
   <link rel="alternate" hreflang="fr" href="fr.html">
@@ -27,6 +29,8 @@
       <nav class="lang-switch" aria-label="Choix de la langue">
         <a href="index.html" hreflang="en" lang="en">English</a>
         <a href="pl.html" hreflang="pl" lang="pl">Polski</a>
+        <a href="de.html" hreflang="de" lang="de">Deutsch</a>
+        <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a>
         <a href="it.html" hreflang="it" lang="it">Italiano</a>
         <a href="es.html" hreflang="es" lang="es">Español</a>
         <a href="fr.html" hreflang="fr" lang="fr" aria-current="page">Français</a>
@@ -35,8 +39,8 @@
     <div class="hero-inner">
       <div>
         <p class="brand">MICROBike</p>
-        <h1>Navigation sur le compteur Yamaha NMAX / XMAX</h1>
-        <p class="intro">Recevez Android Auto localement sur votre téléphone ou utilisez la navigation OpenStreetMap intégrée, projetez la carte sur l’écran TFT du Yamaha NMAX 125 Tech Max et pilotez navigation, musique et appels depuis le guidon.</p>
+        <h1>Navigation sur le compteur Yamaha NMAX Tech Max / XMAX Tech Max</h1>
+        <p class="intro">Recevez Android Auto localement sur votre téléphone ou utilisez la navigation OpenStreetMap intégrée, projetez la carte sur l’écran TFT du Yamaha NMAX Tech Max / XMAX Tech Max et pilotez navigation, musique et appels depuis le guidon.</p>
         <div class="hero-actions">
           <a class="button" href="#quick-start">Démarrage rapide (5 min)</a>
           <a class="button-secondary" href="#stream-calibration">Toutes les fonctions</a>
@@ -82,11 +86,11 @@
           <li><strong>Un smartphone sous Android 12 ou plus récent</strong> (API 31+).</li>
           <li><strong>Android Auto installé et activé</strong> (préinstallé sur la plupart des appareils récents ; requis pour le mode AA).</li>
           <li><strong>L’application MICROBike installée</strong>.</li>
-          <li><strong>Un Yamaha NMAX 125 Tech Max (2025/2026)</strong> équipé du module <strong>YCCU / Garmin CCU</strong>. Vous pouvez également tester l’aperçu Android Auto et la navigation OpenStreetMap chez vous sans scooter ni Bluetooth.</li>
+          <li><strong>Un Yamaha NMAX Tech Max ou XMAX Tech Max (2025/2026)</strong> équipé du module <strong>YCCU / Garmin CCU</strong>. Vous pouvez également tester l’aperçu Android Auto et la navigation OpenStreetMap chez vous sans scooter ni Bluetooth.</li>
         </ul>
         <p>Android Auto est l’une des deux sources de carte. Si vous préférez la navigation intégrée sans Android Auto, consultez <a href="#osm-navigation">Navigation OpenStreetMap (OSM)</a>.</p>
         <p class="callout"><strong>Sécurité avant tout :</strong> effectuez toujours la configuration, l’appairage Bluetooth et la calibration du point de centrage à l’arrêt.</p>
-        <p class="tip"><strong>Langue et captures :</strong> MICROBike est traduite en français, anglais, polonais, italien et espagnol. Les captures de ce guide sont présentées en anglais comme référence commune.</p>
+        <p class="tip"><strong>Langue et captures :</strong> MICROBike est traduite en français, anglais, polonais, allemand, turc, italien et espagnol. Les captures de ce guide sont présentées en anglais comme référence commune.</p>
 
         <h3>Organisation de l’interface (4 onglets en bas)</h3>
         <p>MICROBike s’articule autour de quatre onglets : <strong>Cockpit</strong> (navigation AA ou OSM, barre de destinations rapides et barre compacte Moto Connect), <strong>Trajets</strong> (Lieux, enregistrement des trajets et import/export GPX), <strong>Scooter</strong> (aperçu du compteur TFT, Moto Connect, GPS/statistiques et Télémétrie ECU/batterie) et <strong>Réglages</strong> (options quotidiennes, section dépliable Avancé, autorisations, signalement de bug et guide). En haut à droite, la pastille <strong>AA / OSM</strong> ramène au Cockpit et l’<strong>icône Bluetooth</strong> ouvre l’onglet Scooter.</p>
@@ -345,7 +349,7 @@
 
       <section id="cluster-display">
         <h2>Aperçu du compteur et affichage sur l’écran TFT Yamaha</h2>
-        <p>En haut de l’onglet <strong>Scooter</strong>, la carte d’<strong>aperçu du compteur</strong> est ouverte par défaut et montre le cadre exact envoyé au TFT du Yamaha NMAX, avec les touches virtuelles <kbd>↑</kbd>, <kbd>↓</kbd> et micro en dessous. Touchez l’aperçu pour l’agrandir en plein écran.</p>
+        <p>En haut de l’onglet <strong>Scooter</strong>, la carte d’<strong>aperçu du compteur</strong> est ouverte par défaut et montre le cadre exact envoyé au TFT du Yamaha NMAX Tech Max / XMAX Tech Max, avec les touches virtuelles <kbd>↑</kbd>, <kbd>↓</kbd> et micro en dessous. Touchez l’aperçu pour l’agrandir en plein écran.</p>
 
         <dl class="features">
           <dt>Écran d’attente MICROBike</dt>
@@ -721,7 +725,7 @@
         <h3>Confidentialité et langue</h3>
         <ul>
           <li>Les données locales, fichiers GPX et requêtes OSM/météo sont détaillés dans la <a href="#privacy-policy">politique de confidentialité</a>.</li>
-          <li><strong>Langue de l’application :</strong> Français, anglais, polonais, italien et espagnol (Android 13+ : <em>Paramètres → Applications → MICROBike → Langue</em>).</li>
+          <li><strong>Langue de l’application :</strong> Français, anglais, polonais, allemand, turc, italien et espagnol (Android 13+ : <em>Paramètres → Applications → MICROBike → Langue</em>).</li>
         </ul>
       </section>
 
